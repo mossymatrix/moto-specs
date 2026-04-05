@@ -1,31 +1,75 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import bikes from "../data/bikes.json";
+import SearchBar from "../components/SearchBar";
 import BikeSelector from "../components/BikeSelector";
 import ComparisonCharts from "../components/ComparisonCharts";
 import ComparisonTable from "../components/ComparisonTable";
+import SelectedBikesBar from "../components/SelectedBikesBar";
+import ResultsSummary from "../components/ResultsSummary";
+import { normalizeText, getSearchScore } from "../lib/search";
 
 export default function Home() {
   const [selectedBikeIds, setSelectedBikeIds] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
+  const [showAllResults, setShowAllResults] = useState(false);
 
   function handleBikeToggle(bikeId) {
-    if (selectedBikeIds.includes(bikeId)) {
-      setSelectedBikeIds(selectedBikeIds.filter((id) => id !== bikeId));
-      return;
-    }
+    setSelectedBikeIds((prevIds) => {
+      if (prevIds.includes(bikeId)) {
+        return prevIds.filter((id) => id !== bikeId);
+      }
 
-    if (selectedBikeIds.length >= 4) {
-      alert("You can compare up to 4 motorcycles.");
-      return;
-    }
+      if (prevIds.length >= 4) {
+        alert("You can compare up to 4 motorcycles.");
+        return prevIds;
+      }
 
-    setSelectedBikeIds([...selectedBikeIds, bikeId]);
+      return [...prevIds, bikeId];
+    });
   }
 
   function clearSelection() {
     setSelectedBikeIds([]);
   }
+
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      setDebouncedSearchTerm(searchTerm);
+    }, 300);
+
+    return () => clearTimeout(timeoutId);
+  }, [searchTerm]);
+
+  useEffect(() => {
+    setShowAllResults(false);
+  }, [debouncedSearchTerm]);
+
+  const normalizedSearch = normalizeText(debouncedSearchTerm);
+
+  const matchingBikes =
+    normalizedSearch === ""
+      ? []
+      : bikes
+          .map((bike) => ({
+            bike,
+            score: getSearchScore(bike, normalizedSearch),
+          }))
+          .filter((item) => item.score > 0)
+          .sort((a, b) => {
+            if (b.score !== a.score) return b.score - a.score;
+
+            const nameA = `${a.bike.make} ${a.bike.model}`;
+            const nameB = `${b.bike.make} ${b.bike.model}`;
+            return nameA.localeCompare(nameB);
+          })
+          .map((item) => item.bike);
+
+  const visibleBikes = showAllResults
+    ? matchingBikes
+    : matchingBikes.slice(0, 8);
 
   const selectedBikes = bikes.filter((bike) =>
     selectedBikeIds.includes(bike.id)
@@ -51,10 +95,26 @@ export default function Home() {
         )}
       </div>
 
+      <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+
+      <SelectedBikesBar
+        selectedBikes={selectedBikes}
+        handleBikeToggle={handleBikeToggle}
+      />
+
+      <ResultsSummary
+        searchTerm={searchTerm}
+        totalResults={matchingBikes.length}
+        visibleCount={visibleBikes.length}
+        showAllResults={showAllResults}
+        setShowAllResults={setShowAllResults}
+      />
+
       <BikeSelector
-        bikes={bikes}
+        bikes={visibleBikes}
         selectedBikeIds={selectedBikeIds}
         handleBikeToggle={handleBikeToggle}
+        searchTerm={searchTerm}
       />
 
       <ComparisonTable selectedBikes={selectedBikes} />
