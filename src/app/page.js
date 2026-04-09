@@ -75,17 +75,21 @@ export default function Home() {
     selectedBikeIds.includes(bike.id)
   );
 
+  const hasSearch = searchTerm.trim() !== "";
+  const hasSelected = selectedBikes.length > 0;
+
   return (
     <main className="p-8 max-w-7xl mx-auto">
       <div className="flex flex-col gap-4 mb-8 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-3xl font-bold mb-2">Motorcycle Compare</h1>
           <p className="text-gray-600">
-            Select up to 4 motorcycles to compare side by side.
+            Search motorcycles, compare specs, and view visual charts side by
+            side.
           </p>
         </div>
 
-        {selectedBikeIds.length > 0 && (
+        {hasSelected && (
           <button
             onClick={clearSelection}
             className="border rounded-lg px-4 py-2 text-sm font-medium hover:bg-gray-100 transition"
@@ -95,31 +99,37 @@ export default function Home() {
         )}
       </div>
 
+      {hasSelected && (
+        <SelectedBikesBar
+          selectedBikes={selectedBikes}
+          handleBikeToggle={handleBikeToggle}
+        />
+      )}
+
       <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
 
-      <SelectedBikesBar
-        selectedBikes={selectedBikes}
-        handleBikeToggle={handleBikeToggle}
-      />
+      {hasSearch && (
+        <>
+          <ResultsSummary
+            searchTerm={searchTerm}
+            totalResults={matchingBikes.length}
+            visibleCount={visibleBikes.length}
+            showAllResults={showAllResults}
+            setShowAllResults={setShowAllResults}
+          />
 
-      <ResultsSummary
-        searchTerm={searchTerm}
-        totalResults={matchingBikes.length}
-        visibleCount={visibleBikes.length}
-        showAllResults={showAllResults}
-        setShowAllResults={setShowAllResults}
-      />
+          <BikeSelector
+            bikes={visibleBikes}
+            selectedBikeIds={selectedBikeIds}
+            handleBikeToggle={handleBikeToggle}
+            searchTerm={searchTerm}
+          />
+        </>
+      )}
 
-      <BikeSelector
-        bikes={visibleBikes}
-        selectedBikeIds={selectedBikeIds}
-        handleBikeToggle={handleBikeToggle}
-        searchTerm={searchTerm}
-      />
+      {hasSelected && <ComparisonTable selectedBikes={selectedBikes} />}
 
-      <ComparisonTable selectedBikes={selectedBikes} />
-
-      <ComparisonCharts selectedBikes={selectedBikes} />
+      {hasSelected && <ComparisonCharts selectedBikes={selectedBikes} />}
     </main>
   );
 }
