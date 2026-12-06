@@ -9,7 +9,7 @@ A search-first motorcycle specification comparison application. The goal is to m
 - View horsepower, torque and wet-weight charts for multiple selections.
 - Retain selected motorcycles when changing or clearing the search.
 
-The application is an early prototype. The 18 motorcycle records are sample data, not a verified specification database. Some records are incomplete or contain repeated values.
+The application is an early prototype using 18 replacement v1 records in src/data/bikes.verified.json. The filename and verification flags do not establish factual accuracy; independent source review is incomplete. Missing specifications remain null. The original flat bikes.json is retired from the UI and retained as a historical fixture.
 
 ## Technology
 
@@ -40,7 +40,7 @@ Use npm run start to serve a successful production build. On Windows, consider k
 src/
   app/          App Router pages, layout and global styles
   components/   Search, selection, comparison table and charts
-  data/         Prototype motorcycle JSON records
+  data/         Replacement motorcycle records and schema
   lib/          Search and measurement utilities
 AGENTS.md       Development instructions for AI coding agents
 ```
@@ -53,17 +53,17 @@ The comparison limit is four motorcycles. The initial homepage shows the title, 
 
 ## Data policy
 
-Treat current records as unverified fixtures. Before expanding the database, agree on a documented schema with explicit units, model-year and trim identity, market distinctions, missing-value handling and source provenance. Prefer manufacturer documentation and clearly distinguish claimed and measured specifications. Never invent missing values or silently equate unknown values with zero.
+Treat the legacy records as unverified fixtures. The replacement data uses the v1 contract, with explicit units, model-year and trim identity, market distinctions, missing-value handling and source provenance. Prefer manufacturer documentation and clearly distinguish claimed and measured specifications. Never invent missing values or silently equate unknown values with zero.
 
 ## Data contract v1.0.0
 
-The initial schema is available in [bike.schema.json](src/data/bike.schema.json), with a [synthetic template](src/data/bike.template.json), [category taxonomy](src/data/categories.json), [data dictionary](src/data/DATA_DICTIONARY.md) and [collection guide](src/data/DATA_COLLECTION.md). These files are for review before migration; the application still consumes legacy bikes.json. Dataset validation and regression tests are implemented; verified sample records and UI migration are pending.
+The initial schema is available in [bike.schema.json](src/data/bike.schema.json), with a [synthetic template](src/data/bike.template.json), [category taxonomy](src/data/categories.json), [data dictionary](src/data/DATA_DICTIONARY.md) and [collection guide](src/data/DATA_COLLECTION.md). The application consumes bikes.verified.json directly. Dataset validation, unit utilities and presentation regression tests are implemented. Source auditing remains incomplete.
 
 ## Categories and display units
 
 [categories.json](src/data/categories.json) is the extensible source of truth for motorcycle classifications, including off-road enduro, hard enduro and cross-country. Structural schema validation and category membership validation are separate.
 
-Records store canonical units. [units.json](src/data/units.json) defines conversions and [unit-presets.json](src/data/unit-presets.json) defines the planned default mixed US display (cc, mm for engine dimensions and trail, hp/kW, Nm/lb-ft, inches for other dimensions, pounds, US gallons and mph) and metric display. Future individual preferences can override display groups without duplicating data. The legacy UI has not yet been migrated to these configurations.
+Records store canonical units. [units.json](src/data/units.json) defines conversions and [unit-presets.json](src/data/unit-presets.json) defines the planned default mixed US display (cc, mm for engine dimensions and trail, hp/kW, Nm/lb-ft, inches for other dimensions, pounds, US gallons and mph) and metric display. Future individual preferences can override display groups without duplicating data. The comparison UI and search cards use these configurations; the US/Metric selector is session state only.
 
 ## Development roadmap
 
@@ -83,8 +83,12 @@ Run `npm run test:data` for synthetic regression tests. Run `npm run validate:da
 
 ## Measurement utilities
 
-`src/lib/units.mjs` implements bidirectional conversions, mixed US and metric presets, per-group overrides, formatted specifications, chart values and derived power-to-weight ratios. Run `npm run test:units` for conversion tests or `npm test` for all data and unit tests. Use a current Node.js LTS release supporting JSON import attributes. The legacy comparison interface does not yet consume these helpers. Missing numeric values display as N/A; preserve unrounded canonical numbers for comparisons and calculate power-to-weight only after confirming comparable source definitions.
+`src/lib/units.mjs` implements bidirectional conversions, mixed US and metric presets, per-group overrides, formatted specifications, chart values and derived power-to-weight ratios. Run `npm run test:units` for conversion tests or `npm test` for all data and unit tests. Use a current Node.js LTS release supporting JSON import attributes. The comparison interface consumes these helpers via src/lib/bike-display.mjs. Missing numeric values display as N/A; preserve unrounded canonical numbers for comparisons and calculate power-to-weight only after confirming comparable source definitions.
 
 ## Record identity and verification
 
 Generate each new record's permanent UUID v4 with `node -p "require('node:crypto').randomUUID()"`; retain it when editing the record. Slugs remain separate and unique. The initial schema omits dedicated power/torque basis, power/torque location and wet-weight definition fields. Helpful measurement context belongs in source evidence notes, not mandatory metadata. Source evidence and factual review remain required for publication.
+
+## Migration checks
+
+Run `npm run validate:data -- src/data/bikes.verified.json --publish`, `npm test`, `npm run lint` and `npm run build`. The publication validator is a structural gate, not factual verification. The UI excludes unknown chart measurements, displays N/A for unavailable values, provides source references, and retains up to four selections in selection order. Do not use the legacy bikes.json as a fallback.
