@@ -62,3 +62,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## Data validation commands
 
 Run `npm run test:data` when data rules change. Validate v1 JSON arrays with `npm run validate:data -- path/to/records.json`; add `--publish` for publication checks. Never treat a passing result as proof of source accuracy. Keep regression tests aligned with schema changes; the dependency-free checker supports the current schema keyword subset only. Do not validate the legacy flat bikes.json as if it were v1 or publish synthetic fixtures.
+
+## Measurement utility
+
+Use src/lib/units.mjs for conversion, formatting and chart values; do not repeat conversion constants in UI components. Run `npm run test:units` after changes to measurement configuration or helpers, and `npm test` for all regression tests. Keep display group mapping aligned with unit-presets.json. Use unrounded values for numerical comparisons and the primary configured unit for charts. Missing/nonfinite numbers must not become zero. Power-to-weight requires positive inputs and caller-confirmed comparable power basis/location and wet-weight definitions. The UI migration and preference persistence are pending.
