@@ -259,11 +259,7 @@
         "power_rpm",
         "torque_nm",
         "torque_rpm",
-        "top_speed_kph",
-        "power_basis",
-        "torque_basis",
-        "power_location",
-        "torque_location"
+        "top_speed_kph"
       ],
       "properties": {
         "power_kw": {
@@ -305,38 +301,6 @@
           ],
           "minimum": 0,
           "description": "Reported top speed"
-        },
-        "power_basis": {
-          "enum": [
-            "manufacturer_claim",
-            "independent_measurement",
-            null
-          ],
-          "description": "Power provenance basis"
-        },
-        "torque_basis": {
-          "enum": [
-            "manufacturer_claim",
-            "independent_measurement",
-            null
-          ],
-          "description": "Torque provenance basis"
-        },
-        "power_location": {
-          "enum": [
-            "crankshaft",
-            "rear_wheel",
-            null
-          ],
-          "description": "Power measurement location"
-        },
-        "torque_location": {
-          "enum": [
-            "crankshaft",
-            "rear_wheel",
-            null
-          ],
-          "description": "Torque measurement location"
         }
       }
     },
@@ -678,7 +642,6 @@
       "required": [
         "dry_weight_kg",
         "wet_weight_kg",
-        "wet_weight_definition",
         "fuel_capacity_l",
         "payload_kg",
         "battery_capacity_kwh"
@@ -699,14 +662,6 @@
           ],
           "minimum": 0,
           "description": "Reported wet or curb weight"
-        },
-        "wet_weight_definition": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "minLength": 1,
-          "description": "Fuel and fluid inclusion for reported wet weight"
         },
         "fuel_capacity_l": {
           "type": [
