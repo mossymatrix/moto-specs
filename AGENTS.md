@@ -50,3 +50,11 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Test initial page, search/no results, selection/removal, four-bike limit, missing specifications, one-bike and multi-bike states, mobile layouts and keyboard navigation as relevant.
 - Report actual checks performed, failures, untested behavior and assumptions. Do not claim tests passed when they were not run.
 - Keep README.md and these project instructions aligned with agreed product decisions. Preserve generated Next.js instruction blocks.
+
+## Data contract and display units
+
+- Review src/data/bike.schema.json, bike.template.json, categories.json, units.json, unit-presets.json, DATA_DICTIONARY.md and DATA_COLLECTION.md before modifying motorcycle data. The initial v1.0.0 contract is pending review and migration; do not publish drafts or import the synthetic template.
+- Assign permanent UUID v4 IDs and separate unique slugs. Validate dataset uniqueness, model-year ranges, sources and category membership in addition to structural JSON Schema validation.
+- categories.json is the single source of truth; do not duplicate category enums in the structural schema. Add reviewed categories/subcategories as needed, preserve stable IDs and validate parent-child membership. Enduro and hard enduro belong under off_road by default; classify road-legal dual-purpose models by intended use.
+- Store canonical units once and retain source units in evidence. Use units.json and unit-presets.json for display conversions. Default to mixed US display: cc, engine dimensions and trail in mm, hp/kW, Nm/lb-ft, other dimensions/travel in inches, lb, US gal, mph and service miles. Support metric as a separate preset; future per-group overrides must not mutate records. Keep tire notation and nominal rim inches conventional. Use a single primary unit per chart and label it; calculations use unrounded canonical values. Distinguish US gallons from Imperial gallons and hp from PS.
+- Preserve the Next.js-generated blocks above. Update documentation with configuration changes. Automated validation and UI migration are still pending.
