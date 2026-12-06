@@ -92,7 +92,7 @@ export function powerToWeight(powerKw, wetWeightKg) {
   return finite(ratio) ? ratio : null;
 }
 
-/** Caller must establish comparable power basis/location and wet-weight definitions. */
+/** Caller should review measurement compatibility using available source evidence. */
 export function getPowerToWeight(powerKw, wetWeightKg, options) {
   const powerUnit = getDisplayUnits("power", options)[0];
   const weightUnit = getDisplayUnits("weight", options)[0];
