@@ -1,0 +1,11 @@
+# Motorcycle data collection
+
+1. Identify exact model year, market and trim. Prefer manufacturer specifications, official brochures and manuals for that identity.
+2. Create a draft from bike.template.json, generating a new UUID and unique slug; check existing records first.
+3. Record sources with local IDs (s1, s2...), title, URL or document/page locator, and access date. A URL alone is not proof of model identity.
+4. Enter only supported specifications. Normalize units using DATA_DICTIONARY.md; preserve original reported value/unit and measurement conditions in evidence. Evidence field paths use JSON Pointer, e.g. /performance/power_kw, with source_ids referencing the sources list. For complex fields use notes to preserve context. Record evidence for identity and each populated specification.
+5. Resolve conflicting sources by market, trim, year and measurement method; document unresolved conflicts and leave affected values null. Do not mix manufacturer crankshaft output with dyno rear-wheel output as if equivalent. Independent tests are useful if clearly identified.
+6. Verify every grouped model year. Use single-year records if equivalence is uncertain. Review source coverage and validation before setting verified status and date.
+7. Run structural and dataset checks before publishing. Keep draft records separate from public data. Do not scrape or reproduce copyrighted descriptions verbatim beyond necessary factual specs; respect source terms.
+
+The existing 18 bikes.json records are unverified fixtures. Do not promote them automatically. The template is synthetic and must never appear in search results. Automated validation and migration are follow-up implementation tasks.
