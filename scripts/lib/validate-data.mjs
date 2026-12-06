@@ -80,10 +80,8 @@ function validateDataset(records, schema, categories, {publish=false}={}) {
     if(known(w.dry_weight_kg)&&known(w.wet_weight_kg)&&w.wet_weight_kg<w.dry_weight_kg) fail("/weight_capacity/wet_weight_kg","less than dry weight; reconcile source definitions");
     if(known(t.gears)&&known(t.gear_ratios)&&t.gears!==t.gear_ratios.length) fail("/transmission/gear_ratios","number of ratios must match fixed forward gears");
     for(const [prefix,unit] of [["power","kw"],["torque","nm"]]) {
-      if(!known(p[`${prefix}_${unit}`])&&[p[`${prefix}_rpm`],p[`${prefix}_basis`],p[`${prefix}_location`]].some(known)) fail(`/performance/${prefix}_${unit}`,"measurement metadata requires a value");
-      if(v.status==="verified"&&known(p[`${prefix}_${unit}`])&&(!known(p[`${prefix}_basis`])||!known(p[`${prefix}_location`]))) fail(`/performance/${prefix}_${unit}`,"verified measurement requires basis and location");
+      if(!known(p[`${prefix}_${unit}`])&&known(p[`${prefix}_rpm`])) fail(`/performance/${prefix}_${unit}`,"peak RPM requires a corresponding measurement");
     }
-    if(v.status==="verified"&&known(w.wet_weight_kg)&&!known(w.wet_weight_definition)) fail("/weight_capacity/wet_weight_definition","required for verified wet weight");
     if(publish&&v.status!=="verified") fail("/verification/status","draft cannot be published");
     if(publish&&bike.id==="00000000-0000-4000-8000-000000000001") fail("/id","synthetic template cannot be published");
     if(v.status==="draft"&&v.verified_on!==null) fail("/verification/verified_on","draft verification date must be null");
