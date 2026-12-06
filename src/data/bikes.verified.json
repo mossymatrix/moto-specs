@@ -664,7 +664,7 @@
           "id": "s1",
           "kind": "manufacturer",
           "title": "2023 Ténéré 700 US specifications",
-          "url": "https://yamahamotorsports.com/models/23-tenere-700/specs",
+          "url": "https://www.yamahamotorsports.com/models/23-tenere-700/specs",
           "locator": "Engine, chassis, dimensions",
           "accessed_on": "2026-12-06"
         },
@@ -1138,7 +1138,7 @@
     },
     "wheels": {
       "front_tire": "110/70-17",
-      "rear_tire": null,
+      "rear_tire": "150/60R17 66H",
       "front_rim_in": 17,
       "rear_rim_in": 17
     },
@@ -1186,6 +1186,14 @@
           "title": "2023 Kawasaki Ninja lineup announcement",
           "url": "https://content2.kawasaki.com/ContentStorage/KMC/PressReleases/719/f4ae6ba4-cf53-4aa2-9d03-59034e7c7b60.pdf",
           "locator": "Sport model introduction",
+          "accessed_on": "2026-12-06"
+        },
+        {
+          "id": "s3",
+          "kind": "manufacturer",
+          "title": "2023 Ninja 400 tire parts catalog",
+          "url": "https://www.kawasaki.com/en-us/owner-center/parts/310156/2023/EX400HPFNL",
+          "locator": "Rear tire, part 41009-0774",
           "accessed_on": "2026-12-06"
         }
       ],
@@ -1585,9 +1593,18 @@
           "original_value": 3.7,
           "original_unit": "US gal",
           "notes": null
+        },
+        {
+          "field": "/wheels/rear_tire",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": "150/60R17 66H",
+          "original_unit": null,
+          "notes": "Factory parts catalog resolves conflicting 150/70 designation in some sales listings."
         }
       ],
-      "notes": "US non-ABS variant. Peak power, torque and dry weight not listed. Rear tire recorded as printed in manufacturer sheet. Rear tire designation withheld pending corroboration of the sheet's value."
+      "notes": "US non-ABS variant. Rear tire confirmed using factory parts catalog. Peak power, torque and dry weight remain unknown."
     }
   },
   {
@@ -2830,6 +2847,14 @@
           "url": "https://www.cycleworld.com/ktm/790-adventure/",
           "locator": "US model guide",
           "accessed_on": "2026-12-06"
+        },
+        {
+          "id": "s4",
+          "kind": "other",
+          "title": "2024 KTM 790 Adventure Specs and Price",
+          "url": "https://www.cyclenews.com/2023/11/article/2024-ktm-790-adventure-specs-and-price/",
+          "locator": "US model launch and specification table",
+          "accessed_on": "2026-12-06"
         }
       ],
       "evidence": [
@@ -2900,7 +2925,8 @@
           "field": "/engine/configuration",
           "source_ids": [
             "s2",
-            "s3"
+            "s3",
+            "s4"
           ],
           "original_value": "parallel twin",
           "original_unit": null,
@@ -2930,7 +2956,8 @@
           "field": "/engine/displacement_cc",
           "source_ids": [
             "s2",
-            "s3"
+            "s3",
+            "s4"
           ],
           "original_value": 799,
           "original_unit": "cc",
@@ -2950,7 +2977,8 @@
           "field": "/transmission/gears",
           "source_ids": [
             "s2",
-            "s3"
+            "s3",
+            "s4"
           ],
           "original_value": 6,
           "original_unit": null,
@@ -2995,7 +3023,8 @@
         {
           "field": "/suspension/front_travel_mm",
           "source_ids": [
-            "s1"
+            "s1",
+            "s4"
           ],
           "original_value": 200,
           "original_unit": "mm",
@@ -3004,7 +3033,8 @@
         {
           "field": "/suspension/rear_travel_mm",
           "source_ids": [
-            "s1"
+            "s1",
+            "s4"
           ],
           "original_value": 200,
           "original_unit": "mm",
@@ -3040,7 +3070,8 @@
         {
           "field": "/weight_capacity/fuel_capacity_l",
           "source_ids": [
-            "s1"
+            "s1",
+            "s4"
           ],
           "original_value": 20,
           "original_unit": "L",
