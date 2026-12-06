@@ -1,0 +1,100 @@
+{
+  "us": {
+    "label": "US",
+    "displacement": [
+      "cc"
+    ],
+    "power": [
+      "hp",
+      "kW"
+    ],
+    "torque": [
+      "Nm",
+      "lb-ft"
+    ],
+    "engine_dimensions": [
+      "mm"
+    ],
+    "chassis_dimensions": [
+      "in"
+    ],
+    "trail": [
+      "mm"
+    ],
+    "suspension_travel": [
+      "in"
+    ],
+    "weight": [
+      "lb"
+    ],
+    "fuel_capacity": [
+      "US gal"
+    ],
+    "speed": [
+      "mph"
+    ],
+    "service_distance": [
+      "mi"
+    ],
+    "rim": [
+      "in"
+    ],
+    "angle": [
+      "deg"
+    ],
+    "rpm": [
+      "rpm"
+    ],
+    "energy": [
+      "kWh"
+    ]
+  },
+  "metric": {
+    "label": "Metric",
+    "displacement": [
+      "cc"
+    ],
+    "power": [
+      "kW"
+    ],
+    "torque": [
+      "Nm"
+    ],
+    "engine_dimensions": [
+      "mm"
+    ],
+    "chassis_dimensions": [
+      "mm"
+    ],
+    "trail": [
+      "mm"
+    ],
+    "suspension_travel": [
+      "mm"
+    ],
+    "weight": [
+      "kg"
+    ],
+    "fuel_capacity": [
+      "L"
+    ],
+    "speed": [
+      "km/h"
+    ],
+    "service_distance": [
+      "km"
+    ],
+    "rim": [
+      "in"
+    ],
+    "angle": [
+      "deg"
+    ],
+    "rpm": [
+      "rpm"
+    ],
+    "energy": [
+      "kWh"
+    ]
+  }
+}
