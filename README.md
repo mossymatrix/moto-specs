@@ -41,7 +41,7 @@ src/
   app/          App Router pages, layout and global styles
   components/   Search, selection, comparison table and charts
   data/         Prototype motorcycle JSON records
-  lib/          Search utilities
+  lib/          Search and measurement utilities
 AGENTS.md       Development instructions for AI coding agents
 ```
 
@@ -80,3 +80,7 @@ Keep master stable. Use core-refinement for the current stabilization work and f
 ## Data validation
 
 Run `npm run test:data` for synthetic regression tests. Run `npm run validate:data -- path/to/records.json` for a JSON array of v1 records, or add `--publish` to require verified, nonempty data. Both return a nonzero exit code on failure. The legacy bikes.json is not a v1 dataset. The dependency-free checker implements the current schema's keywords, not the full JSON Schema standard. Passing checks does not prove source accuracy; human review remains required.
+
+## Measurement utilities
+
+`src/lib/units.mjs` implements bidirectional conversions, mixed US and metric presets, per-group overrides, formatted specifications, chart values and derived power-to-weight ratios. Run `npm run test:units` for conversion tests or `npm test` for all data and unit tests. Use a current Node.js LTS release supporting JSON import attributes. The legacy comparison interface does not yet consume these helpers. Missing numeric values display as N/A; preserve unrounded canonical numbers for comparisons and calculate power-to-weight only after confirming comparable source definitions.
