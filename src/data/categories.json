@@ -5,44 +5,53 @@
   ],
   "cruiser": [
     "standard",
-    "power",
-    "touring"
+    "bobber",
+    "power_cruiser",
+    "touring_cruiser"
   ],
   "sport": [
+    "sport",
     "supersport",
-    "superbike",
-    "sport"
+    "superbike"
   ],
   "naked": [
     "standard",
     "streetfighter",
-    "modern_classic"
+    "hypernaked"
   ],
   "touring": [
     "sport_touring",
-    "luxury",
-    "standard"
+    "luxury_touring"
   ],
   "dual_sport": [
-    "dual_sport"
+    "trail",
+    "street_oriented"
   ],
   "off_road": [
-    "motocross",
     "enduro",
+    "hard_enduro",
+    "motocross",
+    "cross_country",
     "trials",
     "trail"
   ],
   "supermoto": [
-    "supermoto"
+    "street",
+    "competition"
+  ],
+  "classic_retro": [
+    "modern_classic",
+    "cafe_racer",
+    "scrambler"
   ],
   "scooter": [
-    "scooter",
+    "standard",
     "maxi_scooter"
   ],
   "underbone": [
-    "underbone"
+    "standard"
   ],
   "other": [
-    "other"
+    "unclassified"
   ]
 }
