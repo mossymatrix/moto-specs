@@ -37,10 +37,10 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Motorcycle data
 
-- Existing bikes.json records are unverified prototype fixtures. Do not publish them as authoritative or silently fill missing values.
+- Legacy bikes.json records are retired unverified prototype fixtures. The active development dataset is bikes.verified.json; its source audit is incomplete. Do not fall back to legacy values. Do not publish them as authoritative or silently fill missing values.
 - Before expanding data, agree on the schema, stable identity, model years, trims, market, units, source provenance and validation rules.
 - Prefer manufacturer specifications and official manuals; distinguish manufacturer claims from measured results. Record sources and uncertainty. Never fabricate specifications.
-- Treat missing numeric values as unknown (use null in the future agreed schema); exclude unknown or invalid values from calculations, extrema and charts. Only calculate power-to-weight using valid positive weight and compatible units.
+- Treat missing numeric values as unknown (use null in the v1 schema); exclude unknown or invalid values from calculations, extrema and charts. Only calculate power-to-weight using valid positive weight and compatible units.
 
 ## Workflow and verification
 
@@ -53,11 +53,11 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Data contract and display units
 
-- Review src/data/bike.schema.json, bike.template.json, categories.json, units.json, unit-presets.json, DATA_DICTIONARY.md and DATA_COLLECTION.md before modifying motorcycle data. The initial v1.0.0 contract is pending review and migration; do not publish drafts or import the synthetic template.
+- Review src/data/bike.schema.json, bike.template.json, categories.json, units.json, unit-presets.json, DATA_DICTIONARY.md and DATA_COLLECTION.md before modifying motorcycle data. The initial v1.0.0 contract is integrated into the development UI; do not publish drafts or import the synthetic template.
 - Assign permanent UUID v4 IDs using Node's crypto.randomUUID() and separate unique slugs. Never regenerate an existing record's ID. Validate dataset uniqueness, model-year ranges, sources and category membership in addition to structural JSON Schema validation.
 - categories.json is the single source of truth; do not duplicate category enums in the structural schema. Add reviewed categories/subcategories as needed, preserve stable IDs and validate parent-child membership. Enduro and hard enduro belong under off_road by default; classify road-legal dual-purpose models by intended use.
 - Store canonical units once and retain source units in evidence. Use units.json and unit-presets.json for display conversions. Default to mixed US display: cc, engine dimensions and trail in mm, hp/kW, Nm/lb-ft, other dimensions/travel in inches, lb, US gal, mph and service miles. Support metric as a separate preset; future per-group overrides must not mutate records. Keep tire notation and nominal rim inches conventional. Use a single primary unit per chart and label it; calculations use unrounded canonical values. Distinguish US gallons from Imperial gallons and hp from PS.
-- Preserve the Next.js-generated blocks above. Update documentation with configuration changes. The project-specific validator is implemented; UI migration is pending.
+- Preserve the Next.js-generated blocks above. Update documentation with configuration changes. The project-specific validator and initial UI migration are implemented.
 
 ## Data validation commands
 
@@ -65,6 +65,8 @@ Run `npm run test:data` when data rules change. Validate v1 JSON arrays with `np
 
 ## Measurement utility
 
-Use src/lib/units.mjs for conversion, formatting and chart values; do not repeat conversion constants in UI components. Run `npm run test:units` after changes to measurement configuration or helpers, and `npm test` for all regression tests. Keep display group mapping aligned with unit-presets.json. Use unrounded values for numerical comparisons and the primary configured unit for charts. Missing/nonfinite numbers must not become zero. Power-to-weight requires positive inputs and caller-reviewed compatible measurements; consult evidence notes when relevant. The UI migration and preference persistence are pending.
+Use src/lib/units.mjs for conversion, formatting and chart values; do not repeat conversion constants in UI components. Run `npm run test:units` after changes to measurement configuration or helpers, and `npm test` for all regression tests. Keep display group mapping aligned with unit-presets.json. Use unrounded values for numerical comparisons and the primary configured unit for charts. Missing/nonfinite numbers must not become zero. Power-to-weight requires positive inputs and caller-reviewed compatible measurements; consult evidence notes when relevant. The UI uses the unit helpers via src/lib/bike-display.mjs. US/Metric preferences are session state; persistence and per-group controls are pending.
 
 Do not reintroduce the removed power_basis, torque_basis, power_location, torque_location or wet_weight_definition fields without approval. Measurement context may be recorded in evidence notes when readily available; missing context is not a verification failure. Preserve source evidence and human review requirements.
+
+Keep source references and the development-data limitation visible in comparisons until factual source review is complete. Use npm test to exercise nested presentation, missing values and unit conversion; validate the active dataset separately. Never imply that passing structural validation proves factual accuracy.
