@@ -1,3 +1,6 @@
+import { formatSpec } from "../lib/units.mjs";
+import { bikeIdentity, categoryLabel } from "../lib/bike-display.mjs";
+
 function highlightMatch(text, searchTerm) {
   const safeSearch = (searchTerm || "").trim();
 
@@ -27,12 +30,14 @@ export default function BikeSelector({
   selectedBikeIds,
   handleBikeToggle,
   searchTerm,
+  preset = "us",
 }) {
   const trimmedSearch = (searchTerm || "").trim();
 
   return (
     <section className="mb-10">
       <h2 className="text-xl font-semibold mb-4">Select Bikes</h2>
+      {selectedBikeIds.length >= 4 && <p role="status" className="mb-3 text-sm">Four-bike limit reached. Remove a bike to add another.</p>}
 
       {trimmedSearch === "" ? (
         <p className="text-gray-600">
@@ -56,6 +61,7 @@ export default function BikeSelector({
                   <input
                     type="checkbox"
                     checked={isSelected}
+                    disabled={!isSelected && selectedBikeIds.length >= 4}
                     onChange={() => handleBikeToggle(bike.id)}
                     className="mt-1"
                   />
@@ -66,10 +72,10 @@ export default function BikeSelector({
                       {highlightMatch(bike.model, trimmedSearch)}
                     </h3>
                     <p className="text-sm text-gray-600">
-                      {bike.year} • {bike.category}
+                      {bikeIdentity(bike)} • {categoryLabel(bike.category)}
                     </p>
                     <p className="text-sm text-gray-600">
-                      {bike.engine_cc}cc • {bike.horsepower} hp
+                      {formatSpec(bike.engine.displacement_cc, "displacement", { preset })} • {formatSpec(bike.performance.power_kw, "power", { preset })}
                     </p>
                   </div>
                 </div>
