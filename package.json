@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "validate:data": "node scripts/validate-data.mjs",
-    "test:data": "node --test tests/validate-data.test.mjs"
+    "test:data": "node --test tests/validate-data.test.mjs",
+    "test:units": "node --test tests/units.test.mjs",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "next": "16.5.0",
