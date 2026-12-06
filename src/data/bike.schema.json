@@ -1,0 +1,1241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mossymatrix.com/schemas/moto-specs/bike-v1.json",
+  "title": "Moto Specs motorcycle record v1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "slug",
+    "make",
+    "model",
+    "trim",
+    "market",
+    "year_start",
+    "year_end",
+    "category",
+    "subcategory",
+    "engine",
+    "performance",
+    "transmission",
+    "chassis",
+    "suspension",
+    "brakes",
+    "wheels",
+    "dimensions",
+    "weight_capacity",
+    "features",
+    "maintenance",
+    "verification"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "make": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trim": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Manufacturer variant; null for base or unspecified, clarify in notes"
+    },
+    "market": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "ISO 3166-1 alpha-2 market country code"
+    },
+    "year_start": {
+      "type": "integer",
+      "minimum": 1885,
+      "maximum": 2200
+    },
+    "year_end": {
+      "type": "integer",
+      "minimum": 1885,
+      "maximum": 2200
+    },
+    "category": {
+      "enum": [
+        "adventure",
+        "cruiser",
+        "sport",
+        "naked",
+        "touring",
+        "dual_sport",
+        "off_road",
+        "supermoto",
+        "scooter",
+        "underbone",
+        "other"
+      ]
+    },
+    "subcategory": {
+      "enum": [
+        "adventure",
+        "adventure_touring",
+        "standard",
+        "power",
+        "touring",
+        "supersport",
+        "superbike",
+        "sport",
+        "streetfighter",
+        "modern_classic",
+        "sport_touring",
+        "luxury",
+        "dual_sport",
+        "motocross",
+        "enduro",
+        "trials",
+        "trail",
+        "supermoto",
+        "scooter",
+        "maxi_scooter",
+        "underbone",
+        "other",
+        null
+      ]
+    },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "configuration",
+        "cycle",
+        "cylinders",
+        "displacement_cc",
+        "bore_mm",
+        "stroke_mm",
+        "compression_ratio",
+        "valvetrain",
+        "cooling",
+        "lubrication",
+        "induction",
+        "induction_details",
+        "ignition",
+        "starting",
+        "exhaust",
+        "emissions"
+      ],
+      "properties": {
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Engine description"
+        },
+        "configuration": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Cylinder or motor configuration"
+        },
+        "cycle": {
+          "enum": [
+            "two_stroke",
+            "four_stroke",
+            "electric",
+            null
+          ],
+          "description": "Operating cycle"
+        },
+        "cylinders": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "Cylinder count"
+        },
+        "displacement_cc": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Engine displacement, cubic centimetres"
+        },
+        "bore_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Cylinder bore"
+        },
+        "stroke_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Piston stroke"
+        },
+        "compression_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "Compression ratio as numeric X in X:1"
+        },
+        "valvetrain": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Valve arrangement"
+        },
+        "cooling": {
+          "enum": [
+            "air",
+            "liquid",
+            "oil",
+            "air_oil",
+            "air_liquid",
+            null
+          ],
+          "description": "Cooling system"
+        },
+        "lubrication": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Lubrication system"
+        },
+        "induction": {
+          "enum": [
+            "fuel_injected",
+            "carbureted",
+            null
+          ],
+          "description": "Fuel delivery"
+        },
+        "induction_details": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Fuel system details"
+        },
+        "ignition": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Ignition system"
+        },
+        "starting": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Starting system"
+        },
+        "exhaust": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Exhaust system"
+        },
+        "emissions": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Reported emissions standard"
+        }
+      }
+    },
+    "performance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "power_kw",
+        "power_rpm",
+        "torque_nm",
+        "torque_rpm",
+        "top_speed_kph",
+        "power_basis",
+        "torque_basis",
+        "power_location",
+        "torque_location"
+      ],
+      "properties": {
+        "power_kw": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Peak power in kW"
+        },
+        "power_rpm": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "RPM at peak power"
+        },
+        "torque_nm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Peak torque in Nm"
+        },
+        "torque_rpm": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "RPM at peak torque"
+        },
+        "top_speed_kph": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Reported top speed"
+        },
+        "power_basis": {
+          "enum": [
+            "manufacturer_claim",
+            "independent_measurement",
+            null
+          ],
+          "description": "Power provenance basis"
+        },
+        "torque_basis": {
+          "enum": [
+            "manufacturer_claim",
+            "independent_measurement",
+            null
+          ],
+          "description": "Torque provenance basis"
+        },
+        "power_location": {
+          "enum": [
+            "crankshaft",
+            "rear_wheel",
+            null
+          ],
+          "description": "Power measurement location"
+        },
+        "torque_location": {
+          "enum": [
+            "crankshaft",
+            "rear_wheel",
+            null
+          ],
+          "description": "Torque measurement location"
+        }
+      }
+    },
+    "transmission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "gearbox",
+        "gears",
+        "clutch",
+        "drive",
+        "final_drive",
+        "gear_ratios",
+        "quick_shifter"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "manual",
+            "automatic",
+            "semi_automatic",
+            null
+          ],
+          "description": "Transmission type"
+        },
+        "gearbox": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Gearbox description"
+        },
+        "gears": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "Number of fixed forward gears"
+        },
+        "clutch": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Clutch description"
+        },
+        "drive": {
+          "enum": [
+            "chain",
+            "belt",
+            "shaft",
+            "direct",
+            "gear",
+            null
+          ],
+          "description": "Final drive type"
+        },
+        "final_drive": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Final drive specification"
+        },
+        "gear_ratios": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "minItems": 1
+        },
+        "quick_shifter": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Quickshifter fitted as standard"
+        }
+      }
+    },
+    "chassis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frame",
+        "wheelbase_mm",
+        "rake_deg",
+        "trail_mm"
+      ],
+      "properties": {
+        "frame": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Frame description"
+        },
+        "wheelbase_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Wheelbase"
+        },
+        "rake_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 90
+        },
+        "trail_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Trail"
+        }
+      }
+    },
+    "suspension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "front",
+        "rear",
+        "front_travel_mm",
+        "rear_travel_mm",
+        "front_adjustability",
+        "rear_adjustability"
+      ],
+      "properties": {
+        "front": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Front suspension"
+        },
+        "rear": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Rear suspension"
+        },
+        "front_travel_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Front wheel travel"
+        },
+        "rear_travel_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Rear wheel travel"
+        },
+        "front_adjustability": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Front adjustments"
+        },
+        "rear_adjustability": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Rear adjustments"
+        }
+      }
+    },
+    "brakes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "front",
+        "rear",
+        "abs"
+      ],
+      "properties": {
+        "front": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Front brake description"
+        },
+        "rear": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Rear brake description"
+        },
+        "abs": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "ABS fitted as standard"
+        }
+      }
+    },
+    "wheels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "front_tire",
+        "rear_tire",
+        "front_rim_in",
+        "rear_rim_in"
+      ],
+      "properties": {
+        "front_tire": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Front tire designation as reported"
+        },
+        "rear_tire": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Rear tire designation as reported"
+        },
+        "front_rim_in": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Nominal front rim diameter in inches"
+        },
+        "rear_rim_in": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Nominal rear rim diameter in inches"
+        }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seat_height_mm",
+        "seat_height_max_mm",
+        "ground_clearance_mm",
+        "length_mm",
+        "width_mm",
+        "height_mm"
+      ],
+      "properties": {
+        "seat_height_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Standard seat height"
+        },
+        "seat_height_max_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Upper end of adjustable standard seat height"
+        },
+        "ground_clearance_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Ground clearance"
+        },
+        "length_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Overall length"
+        },
+        "width_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Overall width"
+        },
+        "height_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Overall height"
+        }
+      }
+    },
+    "weight_capacity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dry_weight_kg",
+        "wet_weight_kg",
+        "wet_weight_definition",
+        "fuel_capacity_l",
+        "payload_kg",
+        "battery_capacity_kwh"
+      ],
+      "properties": {
+        "dry_weight_kg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Reported dry weight"
+        },
+        "wet_weight_kg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Reported wet or curb weight"
+        },
+        "wet_weight_definition": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Fuel and fluid inclusion for reported wet weight"
+        },
+        "fuel_capacity_l": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Total fuel capacity"
+        },
+        "payload_kg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Reported payload"
+        },
+        "battery_capacity_kwh": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Reported battery capacity"
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "traction_control",
+        "riding_modes",
+        "cruise_control"
+      ],
+      "properties": {
+        "traction_control": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Traction control standard"
+        },
+        "riding_modes": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "cruise_control": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Cruise control standard"
+        }
+      }
+    },
+    "maintenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_oil",
+        "spark_plug",
+        "service_interval_km",
+        "service_interval_months"
+      ],
+      "properties": {
+        "engine_oil": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Recommended engine oil specification"
+        },
+        "spark_plug": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Recommended spark plug"
+        },
+        "service_interval_km": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Reported regular service interval; consult manual"
+        },
+        "service_interval_months": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "Reported regular time interval"
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "verified_on",
+        "sources",
+        "evidence",
+        "notes"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "draft",
+            "verified"
+          ]
+        },
+        "verified_on": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "title",
+              "url",
+              "locator",
+              "accessed_on"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^s[1-9][0-9]*$"
+              },
+              "kind": {
+                "enum": [
+                  "manufacturer",
+                  "manual",
+                  "independent_test",
+                  "other"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
+              "locator": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "description": "Page, section or document identifier"
+              },
+              "accessed_on": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "field",
+              "source_ids",
+              "original_value",
+              "original_unit",
+              "notes"
+            ],
+            "properties": {
+              "field": {
+                "type": "string",
+                "pattern": "^/[A-Za-z0-9_]+(?:/[A-Za-z0-9_]+)*$"
+              },
+              "source_ids": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^s[1-9][0-9]*$"
+                }
+              },
+              "original_value": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              },
+              "original_unit": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "description": "Reported unit if applicable"
+              },
+              "notes": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "description": "Conversion, conditions or conflicts"
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Identity, limitations or unresolved differences"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "adventure"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "enum": [
+              "adventure",
+              "adventure_touring",
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "cruiser"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "enum": [
+              "standard",
+              "power",
+              "touring",
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "sport"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "enum": [
+              "supersport",
+              "superbike",
+              "sport",
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "naked"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "enum": [
+              "standard",
+              "streetfighter",
+              "modern_classic",
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "touring"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "enum": [
+              "sport_touring",
+              "luxury",
+              "standard",
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "dual_sport"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "enum": [
+              "dual_sport",
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "off_road"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "enum": [
+              "motocross",
+              "enduro",
+              "trials",
+              "trail",
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "supermoto"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "enum": [
+              "supermoto",
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "scooter"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "enum": [
+              "scooter",
+              "maxi_scooter",
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "underbone"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "enum": [
+              "underbone",
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "other"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "enum": [
+              "other",
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verification": {
+            "properties": {
+              "status": {
+                "const": "verified"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "verification": {
+            "properties": {
+              "verified_on": {
+                "type": "string",
+                "format": "date"
+              },
+              "sources": {
+                "minItems": 1
+              },
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
