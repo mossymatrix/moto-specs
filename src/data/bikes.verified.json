@@ -1,0 +1,1593 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "id": "e8ed2a9f-483f-49db-8c12-42c92431660d",
+    "slug": "2023-kawasaki-klr-650-non-abs-us",
+    "make": "Kawasaki",
+    "model": "KLR 650",
+    "trim": "Non-ABS",
+    "market": "US",
+    "year_start": 2023,
+    "year_end": 2023,
+    "category": "dual_sport",
+    "subcategory": null,
+    "engine": {
+      "description": null,
+      "configuration": "single cylinder",
+      "cycle": "four_stroke",
+      "cylinders": 1,
+      "displacement_cc": 652,
+      "bore_mm": 100,
+      "stroke_mm": 83,
+      "compression_ratio": 9.8,
+      "valvetrain": "DOHC",
+      "cooling": null,
+      "lubrication": null,
+      "induction": "fuel_injected",
+      "induction_details": "40 mm throttle body",
+      "ignition": "CDI",
+      "starting": null,
+      "exhaust": null,
+      "emissions": null
+    },
+    "performance": {
+      "power_kw": null,
+      "power_rpm": null,
+      "torque_nm": 53.012481778529995,
+      "torque_rpm": 4500,
+      "top_speed_kph": null
+    },
+    "transmission": {
+      "type": "manual",
+      "gearbox": null,
+      "gears": 5,
+      "clutch": "Wet multi-plate",
+      "drive": "chain",
+      "final_drive": "Sealed chain",
+      "gear_ratios": null,
+      "quick_shifter": null
+    },
+    "chassis": {
+      "frame": "Tubular semi-double-cradle",
+      "wheelbase_mm": 1539.24,
+      "rake_deg": 30,
+      "trail_mm": 121.91999999999999
+    },
+    "suspension": {
+      "front": "41 mm telescopic fork",
+      "rear": "Uni-Trak single shock",
+      "front_travel_mm": 200.66,
+      "rear_travel_mm": 185.42,
+      "front_adjustability": null,
+      "rear_adjustability": "Rebound damping and spring preload"
+    },
+    "brakes": {
+      "front": "300 mm disc, two-piston caliper",
+      "rear": "240 mm disc, single-piston caliper",
+      "abs": false
+    },
+    "wheels": {
+      "front_tire": "90/90-21",
+      "rear_tire": "130/80-17",
+      "front_rim_in": 21,
+      "rear_rim_in": 17
+    },
+    "dimensions": {
+      "seat_height_mm": 871.2199999999999,
+      "seat_height_max_mm": null,
+      "ground_clearance_mm": 210.82,
+      "length_mm": 2280.9199999999996,
+      "width_mm": 970.28,
+      "height_mm": 1465.58
+    },
+    "weight_capacity": {
+      "dry_weight_kg": null,
+      "wet_weight_kg": 206.928839194,
+      "fuel_capacity_l": 23.091011882399997,
+      "payload_kg": null,
+      "battery_capacity_kwh": null
+    },
+    "features": {
+      "traction_control": null,
+      "riding_modes": null,
+      "cruise_control": null
+    },
+    "maintenance": {
+      "engine_oil": null,
+      "spark_plug": null,
+      "service_interval_km": null,
+      "service_interval_months": null
+    },
+    "verification": {
+      "status": "verified",
+      "verified_on": "2026-12-06",
+      "sources": [
+        {
+          "id": "s1",
+          "kind": "manufacturer",
+          "title": "2023 KLR 650 US specification sheet",
+          "url": "https://www.kawasaki.com/en-us/products/ProductSpecSheetPDF/2023-klr650",
+          "locator": "Page 1",
+          "accessed_on": "2026-12-06"
+        },
+        {
+          "id": "s2",
+          "kind": "manufacturer",
+          "title": "2023 Kawasaki motorcycle lineup announcement",
+          "url": "https://content2.kawasaki.com/ContentStorage/KMC/PressReleases/719/6688f161-3256-45c3-a6ab-37f21b4f85aa.pdf",
+          "locator": "Page 4, Dual-Sport",
+          "accessed_on": "2026-12-06"
+        }
+      ],
+      "evidence": [
+        {
+          "field": "/make",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Kawasaki",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/model",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "KLR 650",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/trim",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Non-ABS",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/market",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "US",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/year_start",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 2023,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/year_end",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 2023,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/category",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "DUAL-SPORT",
+          "original_unit": null,
+          "notes": "Manufacturer classification"
+        },
+        {
+          "field": "/engine/configuration",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "single cylinder",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/cycle",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "4-stroke",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/cylinders",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 1,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/displacement_cc",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 652,
+          "original_unit": "cc",
+          "notes": null
+        },
+        {
+          "field": "/engine/bore_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 100,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/engine/stroke_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 83,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/engine/compression_ratio",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "9.8:1",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/valvetrain",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "DOHC",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/induction",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "DFI",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/induction_details",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 40,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/engine/ignition",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "CDI",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/performance/torque_nm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 39.1,
+          "original_unit": "lb-ft",
+          "notes": "Measurement location unspecified. Manufacturer-reported torque"
+        },
+        {
+          "field": "/performance/torque_rpm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 4500,
+          "original_unit": "rpm",
+          "notes": null
+        },
+        {
+          "field": "/transmission/type",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "manual",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/gears",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 5,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/clutch",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Wet multi-plate",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/drive",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "chain",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/final_drive",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Sealed chain",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/chassis/frame",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Tubular semi-double-cradle",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/chassis/rake_deg",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 30,
+          "original_unit": "deg",
+          "notes": null
+        },
+        {
+          "field": "/suspension/front",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "41 mm telescopic fork",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/suspension/rear",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Uni-Trak single shock",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/suspension/rear_adjustability",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Rebound damping and spring preload",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/brakes/front",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "300 mm disc, two-piston caliper",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/brakes/rear",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "240 mm disc, single-piston caliper",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/brakes/abs",
+          "source_ids": [
+            "s1",
+            "s2"
+          ],
+          "original_value": false,
+          "original_unit": null,
+          "notes": "Standard non-ABS version"
+        },
+        {
+          "field": "/wheels/front_tire",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "90/90-21",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/wheels/rear_tire",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "130/80-17",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/wheels/front_rim_in",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 21,
+          "original_unit": "in",
+          "notes": "From tire designation"
+        },
+        {
+          "field": "/wheels/rear_rim_in",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 17,
+          "original_unit": "in",
+          "notes": "From tire designation"
+        },
+        {
+          "field": "/weight_capacity/wet_weight_kg",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 456.2,
+          "original_unit": "lb",
+          "notes": "Operating fluids, fuel above 90% capacity and supplied tools; excludes extra California equipment"
+        },
+        {
+          "field": "/weight_capacity/fuel_capacity_l",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 6.1,
+          "original_unit": "US gal",
+          "notes": null
+        },
+        {
+          "field": "/chassis/wheelbase_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 60.6,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/chassis/trail_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 4.8,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/suspension/front_travel_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 7.9,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/suspension/rear_travel_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 7.3,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/seat_height_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 34.3,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/ground_clearance_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 8.3,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/length_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 89.8,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/width_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 38.2,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/height_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 57.7,
+          "original_unit": "in",
+          "notes": "Windscreen high; low 56.3 in"
+        }
+      ],
+      "notes": "US standard non-ABS model. Screen height recorded in high position. Peak power and dry weight not provided by consulted sources. Category mapped to dual_sport."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "id": "b1d4eb5a-2ef9-4d11-b8d5-b2474bc95a82",
+    "slug": "2023-yamaha-tenere-700-standard-us",
+    "make": "Yamaha",
+    "model": "Ténéré 700",
+    "trim": "Standard",
+    "market": "US",
+    "year_start": 2023,
+    "year_end": 2023,
+    "category": "adventure",
+    "subcategory": null,
+    "engine": {
+      "description": null,
+      "configuration": "inline twin",
+      "cycle": "four_stroke",
+      "cylinders": 2,
+      "displacement_cc": 689,
+      "bore_mm": 80,
+      "stroke_mm": 68.6,
+      "compression_ratio": 11.5,
+      "valvetrain": "DOHC, 8 valves",
+      "cooling": "liquid",
+      "lubrication": null,
+      "induction": "fuel_injected",
+      "induction_details": null,
+      "ignition": null,
+      "starting": null,
+      "exhaust": null,
+      "emissions": null
+    },
+    "performance": {
+      "power_kw": null,
+      "power_rpm": null,
+      "torque_nm": null,
+      "torque_rpm": null,
+      "top_speed_kph": null
+    },
+    "transmission": {
+      "type": null,
+      "gearbox": null,
+      "gears": 6,
+      "clutch": "Wet multi-plate",
+      "drive": "chain",
+      "final_drive": null,
+      "gear_ratios": null,
+      "quick_shifter": null
+    },
+    "chassis": {
+      "frame": null,
+      "wheelbase_mm": 1595.12,
+      "rake_deg": 27,
+      "trail_mm": 104.13999999999999
+    },
+    "suspension": {
+      "front": "43 mm inverted fork",
+      "rear": "Single shock",
+      "front_travel_mm": 210.82,
+      "rear_travel_mm": 200.66,
+      "front_adjustability": "Fully adjustable",
+      "rear_adjustability": "Remote preload and rebound damping"
+    },
+    "brakes": {
+      "front": "Two 282 mm hydraulic discs",
+      "rear": "245 mm hydraulic disc",
+      "abs": true
+    },
+    "wheels": {
+      "front_tire": "90/90R21",
+      "rear_tire": "150/70R18",
+      "front_rim_in": 21,
+      "rear_rim_in": 18
+    },
+    "dimensions": {
+      "seat_height_mm": 873.7599999999999,
+      "seat_height_max_mm": null,
+      "ground_clearance_mm": 238.76,
+      "length_mm": 2369.8199999999997,
+      "width_mm": 904.24,
+      "height_mm": 1455.4199999999998
+    },
+    "weight_capacity": {
+      "dry_weight_kg": null,
+      "wet_weight_kg": 205.02375124000002,
+      "fuel_capacity_l": 15.8987294928,
+      "payload_kg": null,
+      "battery_capacity_kwh": null
+    },
+    "features": {
+      "traction_control": null,
+      "riding_modes": null,
+      "cruise_control": null
+    },
+    "maintenance": {
+      "engine_oil": null,
+      "spark_plug": null,
+      "service_interval_km": null,
+      "service_interval_months": null
+    },
+    "verification": {
+      "status": "verified",
+      "verified_on": "2026-12-06",
+      "sources": [
+        {
+          "id": "s1",
+          "kind": "manufacturer",
+          "title": "2023 Ténéré 700 US specifications",
+          "url": "https://yamahamotorsports.com/models/23-tenere-700/specs",
+          "locator": "Engine, chassis, dimensions",
+          "accessed_on": "2026-12-06"
+        },
+        {
+          "id": "s2",
+          "kind": "manufacturer",
+          "title": "2023 Ténéré 700 US model overview",
+          "url": "https://www.yamahamotorsports.com/models/23-tenere-700",
+          "locator": "Engine and adventure model overview",
+          "accessed_on": "2026-12-06"
+        }
+      ],
+      "evidence": [
+        {
+          "field": "/make",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Yamaha",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/model",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Ténéré 700",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/trim",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Standard",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/market",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "US",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/year_start",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 2023,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/year_end",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 2023,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/category",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "adventure",
+          "original_unit": null,
+          "notes": "Project classification based on manufacturer model positioning."
+        },
+        {
+          "field": "/engine/configuration",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "inline twin-cylinder",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/cylinders",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 2,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/cycle",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "4-stroke",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/displacement_cc",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 689,
+          "original_unit": "cc",
+          "notes": null
+        },
+        {
+          "field": "/engine/bore_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 80,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/engine/stroke_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 68.6,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/engine/compression_ratio",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "11.5:1",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/valvetrain",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "DOHC, 8 valves",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/cooling",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "liquid",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/induction",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "fuel_injected",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/gears",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 6,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/clutch",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Wet multi-plate",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/drive",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "chain",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/suspension/front",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "43 mm inverted fork",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/suspension/front_adjustability",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Fully adjustable",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/suspension/rear",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Single shock",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/suspension/rear_adjustability",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Remote preload and rebound damping",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/brakes/front",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Two 282 mm hydraulic discs",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/brakes/rear",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "245 mm hydraulic disc",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/brakes/abs",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": true,
+          "original_unit": null,
+          "notes": "Selectable ABS"
+        },
+        {
+          "field": "/wheels/front_tire",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "90/90R21",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/wheels/rear_tire",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "150/70R18",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/wheels/front_rim_in",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 21,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/wheels/rear_rim_in",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 18,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/chassis/rake_deg",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 27,
+          "original_unit": "deg",
+          "notes": null
+        },
+        {
+          "field": "/chassis/trail_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 4.1,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/chassis/wheelbase_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 62.8,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/suspension/front_travel_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 8.3,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/suspension/rear_travel_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 7.9,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/seat_height_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 34.4,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/ground_clearance_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 9.4,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/length_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 93.3,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/width_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 35.6,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/height_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 57.3,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/weight_capacity/wet_weight_kg",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 452,
+          "original_unit": "lb",
+          "notes": "Standard equipment, fluids and full fuel tank; excludes accessories."
+        },
+        {
+          "field": "/weight_capacity/fuel_capacity_l",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 4.2,
+          "original_unit": "US gal",
+          "notes": null
+        }
+      ],
+      "notes": "US standard model. Peak power, torque and dry weight not listed in US specification page."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "id": "32dbe9f1-130d-4a17-98e3-855a1c5c7be4",
+    "slug": "2023-kawasaki-ninja-400-non-abs-us",
+    "make": "Kawasaki",
+    "model": "Ninja 400",
+    "trim": "Non-ABS",
+    "market": "US",
+    "year_start": 2023,
+    "year_end": 2023,
+    "category": "sport",
+    "subcategory": null,
+    "engine": {
+      "description": null,
+      "configuration": "parallel twin",
+      "cycle": "four_stroke",
+      "cylinders": 2,
+      "displacement_cc": 399,
+      "bore_mm": 70,
+      "stroke_mm": 51.8,
+      "compression_ratio": 11.5,
+      "valvetrain": "DOHC",
+      "cooling": "liquid",
+      "lubrication": null,
+      "induction": "fuel_injected",
+      "induction_details": "Two 32 mm throttle bodies",
+      "ignition": "TCBI with digital advance",
+      "starting": null,
+      "exhaust": null,
+      "emissions": null
+    },
+    "performance": {
+      "power_kw": null,
+      "power_rpm": null,
+      "torque_nm": null,
+      "torque_rpm": null,
+      "top_speed_kph": null
+    },
+    "transmission": {
+      "type": null,
+      "gearbox": null,
+      "gears": 6,
+      "clutch": null,
+      "drive": "chain",
+      "final_drive": "Sealed chain",
+      "gear_ratios": null,
+      "quick_shifter": null
+    },
+    "chassis": {
+      "frame": "High-tensile steel trellis",
+      "wheelbase_mm": 1369.06,
+      "rake_deg": 24.7,
+      "trail_mm": 91.44
+    },
+    "suspension": {
+      "front": "41 mm hydraulic telescopic fork",
+      "rear": "Horizontal back-link",
+      "front_travel_mm": 119.38,
+      "rear_travel_mm": 129.54,
+      "front_adjustability": null,
+      "rear_adjustability": "Spring preload"
+    },
+    "brakes": {
+      "front": "310 mm semi-floating petal disc, two-piston caliper",
+      "rear": "220 mm petal disc, single-piston caliper",
+      "abs": false
+    },
+    "wheels": {
+      "front_tire": "110/70-17",
+      "rear_tire": null,
+      "front_rim_in": 17,
+      "rear_rim_in": 17
+    },
+    "dimensions": {
+      "seat_height_mm": 784.8599999999999,
+      "seat_height_max_mm": null,
+      "ground_clearance_mm": 139.7,
+      "length_mm": 1988.8199999999997,
+      "width_mm": 711.1999999999999,
+      "height_mm": 1120.1399999999999
+    },
+    "weight_capacity": {
+      "dry_weight_kg": null,
+      "wet_weight_kg": 164.01900099200003,
+      "fuel_capacity_l": 14.0060236008,
+      "payload_kg": null,
+      "battery_capacity_kwh": null
+    },
+    "features": {
+      "traction_control": null,
+      "riding_modes": null,
+      "cruise_control": null
+    },
+    "maintenance": {
+      "engine_oil": null,
+      "spark_plug": null,
+      "service_interval_km": null,
+      "service_interval_months": null
+    },
+    "verification": {
+      "status": "verified",
+      "verified_on": "2026-12-06",
+      "sources": [
+        {
+          "id": "s1",
+          "kind": "manufacturer",
+          "title": "2023 Ninja 400 US specification sheet",
+          "url": "https://www.kawasaki.com/en-us/products/ProductSpecSheetPDF/2023-ninja-400-abs",
+          "locator": "Page 1; non-ABS variant",
+          "accessed_on": "2026-12-06"
+        },
+        {
+          "id": "s2",
+          "kind": "manufacturer",
+          "title": "2023 Kawasaki Ninja lineup announcement",
+          "url": "https://content2.kawasaki.com/ContentStorage/KMC/PressReleases/719/f4ae6ba4-cf53-4aa2-9d03-59034e7c7b60.pdf",
+          "locator": "Sport model introduction",
+          "accessed_on": "2026-12-06"
+        }
+      ],
+      "evidence": [
+        {
+          "field": "/make",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Kawasaki",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/model",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Ninja 400",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/trim",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Non-ABS",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/market",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "US",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/year_start",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 2023,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/year_end",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 2023,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/category",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "sport",
+          "original_unit": null,
+          "notes": "Project classification based on manufacturer model positioning."
+        },
+        {
+          "field": "/engine/configuration",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "parallel twin",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/cylinders",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 2,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/cycle",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "4-stroke",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/displacement_cc",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 399,
+          "original_unit": "cc",
+          "notes": null
+        },
+        {
+          "field": "/engine/bore_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 70,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/engine/stroke_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 51.8,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/engine/compression_ratio",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "11.5:1",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/valvetrain",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "DOHC",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/cooling",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "liquid",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/induction",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "fuel_injected",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/induction_details",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Two 32 mm throttle bodies",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/ignition",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "TCBI with digital advance",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/gears",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 6,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/drive",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "chain",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/final_drive",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Sealed chain",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/chassis/frame",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "High-tensile steel trellis",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/chassis/rake_deg",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 24.7,
+          "original_unit": "deg",
+          "notes": null
+        },
+        {
+          "field": "/suspension/front",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "41 mm hydraulic telescopic fork",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/suspension/rear",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Horizontal back-link",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/suspension/rear_adjustability",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Spring preload",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/brakes/front",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "310 mm semi-floating petal disc, two-piston caliper",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/brakes/rear",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "220 mm petal disc, single-piston caliper",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/brakes/abs",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": false,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/wheels/front_tire",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "110/70-17",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/wheels/front_rim_in",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 17,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/wheels/rear_rim_in",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 17,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/chassis/trail_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 3.6,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/chassis/wheelbase_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 53.9,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/suspension/front_travel_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 4.7,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/suspension/rear_travel_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 5.1,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/seat_height_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 30.9,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/ground_clearance_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 5.5,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/length_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 78.3,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/width_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 28,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/height_mm",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 44.1,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/weight_capacity/wet_weight_kg",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 361.6,
+          "original_unit": "lb",
+          "notes": "Non-ABS curb weight; fuel above 90%, fluids and supplied tools; California equipment adds about 2.2 lb."
+        },
+        {
+          "field": "/weight_capacity/fuel_capacity_l",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 3.7,
+          "original_unit": "US gal",
+          "notes": null
+        }
+      ],
+      "notes": "US non-ABS variant. Peak power, torque and dry weight not listed. Rear tire recorded as printed in manufacturer sheet. Rear tire designation withheld pending corroboration of the sheet's value."
+    }
+  }
+]
