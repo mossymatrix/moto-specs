@@ -15,3 +15,38 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+# Moto Specs project instructions
+
+## Scope and product decisions
+
+- Build a reliable motorcycle specification comparison website using the existing Next.js App Router, React, JavaScript, Tailwind CSS and Recharts stack.
+- Keep the homepage search-first: show title, description and search initially. Reveal results only when relevant; retain selections across searches.
+- Limit active comparisons to four motorcycles. Do not add filters or change the limit without approval.
+- Show the specification table for one or more selected motorcycles, followed by charts only for two or more. Avoid empty comparison sections.
+- Prioritize accuracy, accessibility, responsiveness, simplicity and neutral comparisons. A lower or higher specification is not universally better.
+
+## Implementation
+
+- Preserve the existing src/app, src/components, src/data and src/lib organization. Prefer small, focused components and reusable pure helpers.
+- Keep state updater functions pure; avoid unnecessary effects and renders. Maintain the existing debounced, normalized make/model search unless a change is agreed.
+- Use clear accessible labels, keyboard operability, visible focus states, sufficient contrast and semantic table markup. Keep horizontal table scrolling contained on narrow screens; ensure chart labels are legible.
+- Handle empty results, missing fields, invalid numbers, ties and selection limits explicitly. Do not show NaN, Infinity, misleading zeroes or winner highlights for a single bike.
+- Keep changes scoped; avoid unrelated refactors, new dependencies or framework upgrades without a justified need and user approval. Follow the generated Next.js instructions above.
+- Do not introduce secrets, credentials, or generated dependency/build directories into Git.
+
+## Motorcycle data
+
+- Existing bikes.json records are unverified prototype fixtures. Do not publish them as authoritative or silently fill missing values.
+- Before expanding data, agree on the schema, stable identity, model years, trims, market, units, source provenance and validation rules.
+- Prefer manufacturer specifications and official manuals; distinguish manufacturer claims from measured results. Record sources and uncertainty. Never fabricate specifications.
+- Treat missing numeric values as unknown (use null in the future agreed schema); exclude unknown or invalid values from calculations, extrema and charts. Only calculate power-to-weight using valid positive weight and compatible units.
+
+## Workflow and verification
+
+- Keep master stable; work on core-refinement for current stabilization. Use focused branches and descriptive commits for later work. Do not merge or deploy without user approval.
+- Inspect relevant files and installed framework documentation before implementation. Use the lockfile and npm ci for reproducible installs.
+- Run npm run lint and npm run build when available; review npm audit findings for dependency changes. Avoid npm audit fix --force without explicit review.
+- Test initial page, search/no results, selection/removal, four-bike limit, missing specifications, one-bike and multi-bike states, mobile layouts and keyboard navigation as relevant.
+- Report actual checks performed, failures, untested behavior and assumptions. Do not claim tests passed when they were not run.
+- Keep README.md and these project instructions aligned with agreed product decisions. Preserve generated Next.js instruction blocks.
