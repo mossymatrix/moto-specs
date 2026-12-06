@@ -84,3 +84,7 @@ Run `npm run test:data` for synthetic regression tests. Run `npm run validate:da
 ## Measurement utilities
 
 `src/lib/units.mjs` implements bidirectional conversions, mixed US and metric presets, per-group overrides, formatted specifications, chart values and derived power-to-weight ratios. Run `npm run test:units` for conversion tests or `npm test` for all data and unit tests. Use a current Node.js LTS release supporting JSON import attributes. The legacy comparison interface does not yet consume these helpers. Missing numeric values display as N/A; preserve unrounded canonical numbers for comparisons and calculate power-to-weight only after confirming comparable source definitions.
+
+## Record identity and verification
+
+Generate each new record's permanent UUID v4 with `node -p "require('node:crypto').randomUUID()"`; retain it when editing the record. Slugs remain separate and unique. The initial schema omits dedicated power/torque basis, power/torque location and wet-weight definition fields. Helpful measurement context belongs in source evidence notes, not mandatory metadata. Source evidence and factual review remain required for publication.
