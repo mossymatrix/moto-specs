@@ -1,3 +1,5 @@
+import { bikeIdentity } from "../lib/bike-display.mjs";
+
 export default function SelectedBikesBar({
   selectedBikes,
   handleBikeToggle,
@@ -15,11 +17,12 @@ export default function SelectedBikesBar({
             className="flex items-center gap-2 px-3 py-1 bg-white border rounded-full text-sm"
           >
             <span>
-              {bike.make} {bike.model}
+              {bike.make} {bike.model} — {bikeIdentity(bike)}
             </span>
 
             <button
               onClick={() => handleBikeToggle(bike.id)}
+              aria-label={`Remove ${bike.make} ${bike.model} ${bikeIdentity(bike)}`}
               className="text-gray-500 hover:text-black"
             >
               ✕
