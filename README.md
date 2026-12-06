@@ -55,10 +55,14 @@ The comparison limit is four motorcycles. The initial homepage shows the title, 
 
 Treat current records as unverified fixtures. Before expanding the database, agree on a documented schema with explicit units, model-year and trim identity, market distinctions, missing-value handling and source provenance. Prefer manufacturer documentation and clearly distinguish claimed and measured specifications. Never invent missing values or silently equate unknown values with zero.
 
+## Data contract v1.0.0
+
+The initial schema is available in [bike.schema.json](src/data/bike.schema.json), with a [synthetic template](src/data/bike.template.json), [category taxonomy](src/data/categories.json), [data dictionary](src/data/DATA_DICTIONARY.md) and [collection guide](src/data/DATA_COLLECTION.md). These files are for review before migration; the application still consumes legacy bikes.json. Automated dataset validation and verified sample records are pending.
+
 ## Development roadmap
 
-1. Stabilize existing behavior, missing data, search, accessibility, responsive layout and theme contrast.
-2. Finalize and validate the data schema and verification process.
+1. Review the versioned data contract, implement validation and collect verified sample records.
+2. Migrate the data and stabilize missing data, search, accessibility, responsive layout and theme contrast.
 3. Improve comparisons, chart presentation and unit handling.
 4. Expand verified data and add individual motorcycle pages.
 5. Establish branding, SEO, testing and deployment for a public beta.
