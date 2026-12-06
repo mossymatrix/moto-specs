@@ -1,7 +1,7 @@
 # Motorcycle data collection
 
 1. Identify exact model year, market and trim. Prefer manufacturer specifications, official brochures and manuals for that identity.
-2. Create a draft from bike.template.json, generating a new UUID and unique slug; check existing records first.
+2. Create a draft from bike.template.json, generating a new UUID with `node -p "require('node:crypto').randomUUID()"` and a unique slug; check existing records first.
 3. Record sources with local IDs (s1, s2...), title, URL or document/page locator, and access date. A URL alone is not proof of model identity.
 4. Enter only supported specifications. Normalize units using DATA_DICTIONARY.md; preserve original reported value/unit and measurement conditions in evidence. Evidence field paths use JSON Pointer, e.g. /performance/power_kw, with source_ids referencing the sources list. For complex fields use notes to preserve context. Record evidence for identity and each populated specification.
 5. Resolve conflicting sources by market, trim, year and measurement method; document unresolved conflicts and leave affected values null. Do not mix manufacturer crankshaft output with dyno rear-wheel output as if equivalent. Independent tests are useful if clearly identified.
@@ -11,3 +11,5 @@
 The existing 18 bikes.json records are unverified fixtures. Do not promote them automatically. The template is synthetic and must never appear in search results. Automated validation is implemented; migration remains pending.
 
 Validate draft arrays with `npm run validate:data -- path/to/records.json`; add `--publish` before approving publication. Run `npm run test:data` after validator or schema changes. Passing checks do not establish factual accuracy or replace manual source review.
+
+Do not require separate measurement-method metadata. Preserve useful reported conditions in evidence notes when available, without inventing missing information. Keep assigned UUIDs unchanged on subsequent edits.
