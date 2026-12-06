@@ -35,11 +35,7 @@
       "power_rpm": null,
       "torque_nm": 53.012481778529995,
       "torque_rpm": 4500,
-      "top_speed_kph": null,
-      "power_basis": null,
-      "torque_basis": "manufacturer_claim",
-      "power_location": null,
-      "torque_location": null
+      "top_speed_kph": null
     },
     "transmission": {
       "type": "manual",
@@ -87,7 +83,6 @@
     "weight_capacity": {
       "dry_weight_kg": null,
       "wet_weight_kg": 206.928839194,
-      "wet_weight_definition": "Operating fluids, fuel above 90% capacity and supplied tools; excludes extra California equipment",
       "fuel_capacity_l": 23.091011882399997,
       "payload_kg": null,
       "battery_capacity_kwh": null
@@ -294,7 +289,7 @@
           ],
           "original_value": 39.1,
           "original_unit": "lb-ft",
-          "notes": "Measurement location unspecified"
+          "notes": "Measurement location unspecified. Manufacturer-reported torque"
         },
         {
           "field": "/performance/torque_rpm",
@@ -303,15 +298,6 @@
           ],
           "original_value": 4500,
           "original_unit": "rpm",
-          "notes": null
-        },
-        {
-          "field": "/performance/torque_basis",
-          "source_ids": [
-            "s1"
-          ],
-          "original_value": "manufacturer_claim",
-          "original_unit": null,
           "notes": null
         },
         {
@@ -475,16 +461,7 @@
           ],
           "original_value": 456.2,
           "original_unit": "lb",
-          "notes": null
-        },
-        {
-          "field": "/weight_capacity/wet_weight_definition",
-          "source_ids": [
-            "s1"
-          ],
-          "original_value": "Operating fluids, fuel above 90% capacity and supplied tools; excludes extra California equipment",
-          "original_unit": null,
-          "notes": null
+          "notes": "Operating fluids, fuel above 90% capacity and supplied tools; excludes extra California equipment"
         },
         {
           "field": "/weight_capacity/fuel_capacity_l",
@@ -577,7 +554,7 @@
           "notes": "Windscreen high; low 56.3 in"
         }
       ],
-      "notes": "Standard US non-ABS model; excludes S, Adventure and Traveler. Torque location not specified in source; remains draft pending review of verification rule. Height with screen high; low is 56.3 in. California equipment adds approximately 2.2 lb. No supported peak power or dry weight."
+      "notes": "Standard US non-ABS model; excludes S, Adventure and Traveler. Manufacturer-reported torque retained. Draft pending source and record review. Height with screen high; low is 56.3 in. California equipment adds approximately 2.2 lb. No supported peak power or dry weight."
     }
   }
 ]
