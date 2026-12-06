@@ -38,14 +38,11 @@ export default function Home() {
   useEffect(() => {
     const timeoutId = setTimeout(() => {
       setDebouncedSearchTerm(searchTerm);
+      setShowAllResults(false);
     }, 300);
 
     return () => clearTimeout(timeoutId);
   }, [searchTerm]);
-
-  useEffect(() => {
-    setShowAllResults(false);
-  }, [debouncedSearchTerm]);
 
   const normalizedSearch = normalizeText(debouncedSearchTerm);
 
