@@ -1,0 +1,48 @@
+{
+  "adventure": [
+    "adventure",
+    "adventure_touring"
+  ],
+  "cruiser": [
+    "standard",
+    "power",
+    "touring"
+  ],
+  "sport": [
+    "supersport",
+    "superbike",
+    "sport"
+  ],
+  "naked": [
+    "standard",
+    "streetfighter",
+    "modern_classic"
+  ],
+  "touring": [
+    "sport_touring",
+    "luxury",
+    "standard"
+  ],
+  "dual_sport": [
+    "dual_sport"
+  ],
+  "off_road": [
+    "motocross",
+    "enduro",
+    "trials",
+    "trail"
+  ],
+  "supermoto": [
+    "supermoto"
+  ],
+  "scooter": [
+    "scooter",
+    "maxi_scooter"
+  ],
+  "underbone": [
+    "underbone"
+  ],
+  "other": [
+    "other"
+  ]
+}
