@@ -59,6 +59,12 @@ Treat current records as unverified fixtures. Before expanding the database, agr
 
 The initial schema is available in [bike.schema.json](src/data/bike.schema.json), with a [synthetic template](src/data/bike.template.json), [category taxonomy](src/data/categories.json), [data dictionary](src/data/DATA_DICTIONARY.md) and [collection guide](src/data/DATA_COLLECTION.md). These files are for review before migration; the application still consumes legacy bikes.json. Automated dataset validation and verified sample records are pending.
 
+## Categories and display units
+
+[categories.json](src/data/categories.json) is the extensible source of truth for motorcycle classifications, including off-road enduro, hard enduro and cross-country. Structural schema validation and category membership validation are separate.
+
+Records store canonical units. [units.json](src/data/units.json) defines conversions and [unit-presets.json](src/data/unit-presets.json) defines the planned default mixed US display (cc, mm for engine dimensions and trail, hp/kW, Nm/lb-ft, inches for other dimensions, pounds, US gallons and mph) and metric display. Future individual preferences can override display groups without duplicating data. The legacy UI has not yet been migrated to these configurations.
+
 ## Development roadmap
 
 1. Review the versioned data contract, implement validation and collect verified sample records.
