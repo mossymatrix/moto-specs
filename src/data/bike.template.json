@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0.0",
+  "id": "00000000-0000-4000-8000-000000000001",
+  "slug": "2023-example-make-example-model-us",
+  "make": "Example Make",
+  "model": "Example Model",
+  "trim": null,
+  "market": "US",
+  "year_start": 2023,
+  "year_end": 2023,
+  "category": "other",
+  "subcategory": null,
+  "engine": {
+    "description": null,
+    "configuration": null,
+    "cycle": null,
+    "cylinders": null,
+    "displacement_cc": null,
+    "bore_mm": null,
+    "stroke_mm": null,
+    "compression_ratio": null,
+    "valvetrain": null,
+    "cooling": null,
+    "lubrication": null,
+    "induction": null,
+    "induction_details": null,
+    "ignition": null,
+    "starting": null,
+    "exhaust": null,
+    "emissions": null
+  },
+  "performance": {
+    "power_kw": null,
+    "power_rpm": null,
+    "torque_nm": null,
+    "torque_rpm": null,
+    "top_speed_kph": null,
+    "power_basis": null,
+    "torque_basis": null,
+    "power_location": null,
+    "torque_location": null
+  },
+  "transmission": {
+    "type": null,
+    "gearbox": null,
+    "gears": null,
+    "clutch": null,
+    "drive": null,
+    "final_drive": null,
+    "gear_ratios": null,
+    "quick_shifter": null
+  },
+  "chassis": {
+    "frame": null,
+    "wheelbase_mm": null,
+    "rake_deg": null,
+    "trail_mm": null
+  },
+  "suspension": {
+    "front": null,
+    "rear": null,
+    "front_travel_mm": null,
+    "rear_travel_mm": null,
+    "front_adjustability": null,
+    "rear_adjustability": null
+  },
+  "brakes": {
+    "front": null,
+    "rear": null,
+    "abs": null
+  },
+  "wheels": {
+    "front_tire": null,
+    "rear_tire": null,
+    "front_rim_in": null,
+    "rear_rim_in": null
+  },
+  "dimensions": {
+    "seat_height_mm": null,
+    "seat_height_max_mm": null,
+    "ground_clearance_mm": null,
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null
+  },
+  "weight_capacity": {
+    "dry_weight_kg": null,
+    "wet_weight_kg": null,
+    "wet_weight_definition": null,
+    "fuel_capacity_l": null,
+    "payload_kg": null,
+    "battery_capacity_kwh": null
+  },
+  "features": {
+    "traction_control": null,
+    "riding_modes": null,
+    "cruise_control": null
+  },
+  "maintenance": {
+    "engine_oil": null,
+    "spark_plug": null,
+    "service_interval_km": null,
+    "service_interval_months": null
+  },
+  "verification": {
+    "status": "draft",
+    "verified_on": null,
+    "sources": [],
+    "evidence": [],
+    "notes": "Synthetic template only; never import into production data. Generate a fresh UUID."
+  }
+}
