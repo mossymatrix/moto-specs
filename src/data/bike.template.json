@@ -34,11 +34,7 @@
     "power_rpm": null,
     "torque_nm": null,
     "torque_rpm": null,
-    "top_speed_kph": null,
-    "power_basis": null,
-    "torque_basis": null,
-    "power_location": null,
-    "torque_location": null
+    "top_speed_kph": null
   },
   "transmission": {
     "type": null,
@@ -86,7 +82,6 @@
   "weight_capacity": {
     "dry_weight_kg": null,
     "wet_weight_kg": null,
-    "wet_weight_definition": null,
     "fuel_capacity_l": null,
     "payload_kg": null,
     "battery_capacity_kwh": null
