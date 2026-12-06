@@ -1,0 +1,84 @@
+{
+  "displacement": {
+    "canonical": "cc",
+    "units": {
+      "cc": 1,
+      "cu_in": 16.387064
+    }
+  },
+  "power": {
+    "canonical": "kW",
+    "units": {
+      "kW": 1,
+      "hp": 0.7456998716,
+      "PS": 0.73549875
+    }
+  },
+  "torque": {
+    "canonical": "Nm",
+    "units": {
+      "Nm": 1,
+      "lb-ft": 1.3558179483
+    }
+  },
+  "length": {
+    "canonical": "mm",
+    "units": {
+      "mm": 1,
+      "in": 25.4
+    }
+  },
+  "weight": {
+    "canonical": "kg",
+    "units": {
+      "kg": 1,
+      "lb": 0.45359237
+    }
+  },
+  "capacity": {
+    "canonical": "L",
+    "units": {
+      "L": 1,
+      "US gal": 3.785411784,
+      "Imp gal": 4.54609
+    }
+  },
+  "speed": {
+    "canonical": "km/h",
+    "units": {
+      "km/h": 1,
+      "mph": 1.609344
+    }
+  },
+  "distance": {
+    "canonical": "km",
+    "units": {
+      "km": 1,
+      "mi": 1.609344
+    }
+  },
+  "rim": {
+    "canonical": "in",
+    "units": {
+      "in": 1
+    }
+  },
+  "angle": {
+    "canonical": "deg",
+    "units": {
+      "deg": 1
+    }
+  },
+  "rpm": {
+    "canonical": "rpm",
+    "units": {
+      "rpm": 1
+    }
+  },
+  "energy": {
+    "canonical": "kWh",
+    "units": {
+      "kWh": 1
+    }
+  }
+}
