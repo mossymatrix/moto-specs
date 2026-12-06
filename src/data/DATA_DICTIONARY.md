@@ -47,3 +47,7 @@ schema_version is the contract version, not model year. Document changes, update
 ## Implemented validator
 
 Run `npm run test:data` and `npm run validate:data -- path/to/records.json [--publish]`. The checker covers the current schema's keyword subset plus dataset rules; it is not a general JSON Schema 2020-12 engine. Source accuracy, source coverage across years, measurement compatibility and unresolved conflicts still require manual review. The legacy flat dataset remains outside this validation workflow.
+
+## Implemented measurement helpers
+
+Use src/lib/units.mjs: toCanonical/fromCanonical and convertUnit for numeric conversion; getDisplayUnits/getDisplayValues for preset or override resolution; formatSpec for locale-aware display; getChartValue for the first configured unit; powerToWeight for canonical kW/kg and getPowerToWeight/formatPowerToWeight for display ratios. Null and nonfinite inputs remain missing; zero is preserved where physically meaningful. Unsupported units/groups throw instead of silently falling back. The caller is responsible for semantic measurement compatibility. Run npm run test:units to exercise conversion and display rules.
