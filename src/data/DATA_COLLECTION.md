@@ -8,4 +8,6 @@
 6. Verify every grouped model year. Use single-year records if equivalence is uncertain. Review source coverage and validation before setting verified status and date.
 7. Run structural and dataset checks before publishing. Keep draft records separate from public data. Do not scrape or reproduce copyrighted descriptions verbatim beyond necessary factual specs; respect source terms.
 
-The existing 18 bikes.json records are unverified fixtures. Do not promote them automatically. The template is synthetic and must never appear in search results. Automated validation and migration are follow-up implementation tasks.
+The existing 18 bikes.json records are unverified fixtures. Do not promote them automatically. The template is synthetic and must never appear in search results. Automated validation is implemented; migration remains pending.
+
+Validate draft arrays with `npm run validate:data -- path/to/records.json`; add `--publish` before approving publication. Run `npm run test:data` after validator or schema changes. Passing checks do not establish factual accuracy or replace manual source review.
