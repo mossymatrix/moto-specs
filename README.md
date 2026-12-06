@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Moto Specs
 
-## Getting Started
+A search-first motorcycle specification comparison application. The goal is to make reliable technical information easy to find, understand and compare across manufacturers, model years and trims.
 
-First, run the development server:
+## Current features
+
+- Search by make or model, with normalized matching and a 300 ms debounce.
+- Compare up to four motorcycles in a side-by-side specification table.
+- View horsepower, torque and wet-weight charts for multiple selections.
+- Retain selected motorcycles when changing or clearing the search.
+
+The application is an early prototype. The 18 motorcycle records are sample data, not a verified specification database. Some records are incomplete or contain repeated values.
+
+## Technology
+
+Next.js 16 (App Router), React 19, JavaScript, Tailwind CSS 4, Recharts, ESLint and local JSON data. Use the dependency versions in package.json and package-lock.json.
+
+## Local development
+
+Install a compatible Node.js LTS release and npm. From the repository root:
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Stop the server with Ctrl+C.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run build
+npm audit
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Use npm run start to serve a successful production build. On Windows, consider keeping the checkout outside synced OneDrive folders to avoid dependency file locks.
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+src/
+  app/          App Router pages, layout and global styles
+  components/   Search, selection, comparison table and charts
+  data/         Prototype motorcycle JSON records
+  lib/          Search utilities
+AGENTS.md       Development instructions for AI coding agents
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Product principles
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Accuracy first; simple search-driven interactions; neutral comparisons rather than universal winners; accessible, responsive interfaces; maintainable code and scalable data.
 
-## Deploy on Vercel
+The comparison limit is four motorcycles. The initial homepage shows the title, description and search. Results appear when searching; selected motorcycles persist across searches. Show the table when at least one motorcycle is selected and charts only when at least two are selected. The table precedes charts. These are intended behaviors; some edge cases still need refinement.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Data policy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Treat current records as unverified fixtures. Before expanding the database, agree on a documented schema with explicit units, model-year and trim identity, market distinctions, missing-value handling and source provenance. Prefer manufacturer documentation and clearly distinguish claimed and measured specifications. Never invent missing values or silently equate unknown values with zero.
+
+## Development roadmap
+
+1. Stabilize existing behavior, missing data, search, accessibility, responsive layout and theme contrast.
+2. Finalize and validate the data schema and verification process.
+3. Improve comparisons, chart presentation and unit handling.
+4. Expand verified data and add individual motorcycle pages.
+5. Establish branding, SEO, testing and deployment for a public beta.
+
+## Workflow
+
+Keep master stable. Use core-refinement for the current stabilization work and focused branches for subsequent changes. Review changes and run lint and build checks before merging. Review audit findings rather than applying forced dependency updates blindly. See AGENTS.md for coding guidance.
