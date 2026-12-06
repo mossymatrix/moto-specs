@@ -43,3 +43,7 @@ JSON Schema draft 2020-12 validates individual structure. Enable format validati
 ## Versioning
 
 schema_version is the contract version, not model year. Document changes, update affected schema, template, taxonomy, unit configuration and documentation together; compatible taxonomy additions need not change the record schema version, and migrate explicitly. Keep the existing bikes.json untouched until a tested migration replaces the legacy flat structure.
+
+## Implemented validator
+
+Run `npm run test:data` and `npm run validate:data -- path/to/records.json [--publish]`. The checker covers the current schema's keyword subset plus dataset rules; it is not a general JSON Schema 2020-12 engine. Source accuracy, source coverage across years, measurement compatibility and unresolved conflicts still require manual review. The legacy flat dataset remains outside this validation workflow.
