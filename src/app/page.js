@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import bikes from "../data/bikes.json";
+import bikes from "../data/bikes.verified.json";
 import SearchBar from "../components/SearchBar";
 import BikeSelector from "../components/BikeSelector";
 import ComparisonCharts from "../components/ComparisonCharts";
@@ -15,6 +15,7 @@ export default function Home() {
   const [searchTerm, setSearchTerm] = useState("");
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [showAllResults, setShowAllResults] = useState(false);
+  const [preset, setPreset] = useState("us");
 
   function handleBikeToggle(bikeId) {
     setSelectedBikeIds((prevIds) => {
@@ -22,10 +23,7 @@ export default function Home() {
         return prevIds.filter((id) => id !== bikeId);
       }
 
-      if (prevIds.length >= 4) {
-        alert("You can compare up to 4 motorcycles.");
-        return prevIds;
-      }
+      if (prevIds.length >= 4) return prevIds;
 
       return [...prevIds, bikeId];
     });
@@ -68,9 +66,7 @@ export default function Home() {
     ? matchingBikes
     : matchingBikes.slice(0, 8);
 
-  const selectedBikes = bikes.filter((bike) =>
-    selectedBikeIds.includes(bike.id)
-  );
+  const selectedBikes = selectedBikeIds.map(id => bikes.find(bike => bike.id === id)).filter(Boolean);
 
   const hasSearch = searchTerm.trim() !== "";
   const hasSelected = selectedBikes.length > 0;
@@ -105,7 +101,8 @@ export default function Home() {
 
       <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
 
-      {hasSearch && (
+      {hasSearch && searchTerm !== debouncedSearchTerm && <p role="status" className="mb-4">Searching…</p>}
+      {hasSearch && searchTerm === debouncedSearchTerm && (
         <>
           <ResultsSummary
             searchTerm={searchTerm}
@@ -120,13 +117,23 @@ export default function Home() {
             selectedBikeIds={selectedBikeIds}
             handleBikeToggle={handleBikeToggle}
             searchTerm={searchTerm}
+            preset={preset}
           />
         </>
       )}
 
-      {hasSelected && <ComparisonTable selectedBikes={selectedBikes} />}
+      {hasSelected && (
+        <div className="mb-4 flex items-center gap-3">
+          <label htmlFor="unit-preset">Display units</label>
+          <select id="unit-preset" value={preset} onChange={e => setPreset(e.target.value)} className="border rounded-lg px-3 py-2 bg-white text-black">
+            <option value="us">US</option>
+            <option value="metric">Metric</option>
+          </select>
+        </div>
+      )}
+      {hasSelected && <ComparisonTable selectedBikes={selectedBikes} preset={preset} />}
 
-      {hasSelected && <ComparisonCharts selectedBikes={selectedBikes} />}
+      {selectedBikes.length >= 2 && <ComparisonCharts selectedBikes={selectedBikes} preset={preset} />}
     </main>
   );
 }
