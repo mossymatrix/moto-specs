@@ -14,19 +14,19 @@ The authoritative field/type list is bike.schema.json; bike.template.json illust
 | --- | --- |
 | Identity | UUID, slug, name, year range, market, category |
 | engine | Architecture, displacement (cc), bore/stroke (mm), compression (numeric X in X:1), induction, cooling and related details |
-| performance | Power (kW), torque (Nm), RPM, top speed (km/h), claim/test basis and measurement location |
+| performance | Power (kW), torque (Nm), RPM, top speed (km/h) |
 | transmission | Gearbox, clutch, ratios, drive, quickshifter |
 | chassis | Frame, wheelbase/trail (mm), rake (degrees) |
 | suspension | Front/rear systems, wheel travel (mm), adjustments |
 | brakes | Front/rear descriptions and standard ABS |
 | wheels | Tire designations verbatim, nominal rim diameter (inches, industry convention) |
 | dimensions | Standard seat height and adjustment range, clearance and overall dimensions (mm) |
-| weight_capacity | Dry/wet weights and payload (kg), wet-weight definition, fuel (L), battery (kWh) |
+| weight_capacity | Dry/wet weights and payload (kg), fuel (L), battery (kWh) |
 | features | Standard electronics and riding modes |
 | maintenance | Reported oil, plug and service intervals (km/months); not a substitute for the manual |
 | verification | Status, dates, sources, field-level evidence and notes |
 
-Store one normalized value. Display conversions: mechanical hp = kW / 0.7456998716; lb-ft = Nm / 1.3558179483; lb = kg / 0.45359237; in = mm / 25.4; US gal = L / 3.785411784; mph = km/h / 1.609344. Metric horsepower (PS) is distinct: kW = PS * 0.73549875. Preserve reported precision, unit and basis in evidence; round for display only. Do not equate dry, curb, wet or partially fueled weights without comparable definitions. Power-to-weight is derived, never stored; only calculate from positive compatible measurements and label the units and basis.
+Store one normalized value. Display conversions: mechanical hp = kW / 0.7456998716; lb-ft = Nm / 1.3558179483; lb = kg / 0.45359237; in = mm / 25.4; US gal = L / 3.785411784; mph = km/h / 1.609344. Metric horsepower (PS) is distinct: kW = PS * 0.73549875. Preserve reported precision, unit and any readily available measurement context in evidence; round for display only. Do not equate dry, curb, wet or partially fueled weights without comparable definitions. Power-to-weight is derived, never stored; only calculate from positive compatible measurements and label the units.
 
 ## Display presets
 
@@ -38,7 +38,7 @@ categories.json is the single source of truth for category IDs and allowed subca
 
 ## Validation and release gate
 
-JSON Schema draft 2020-12 validates individual structure. Enable format validation for UUIDs, dates and URIs. A separate dataset validator must enforce category/subcategory membership against categories.json, unique IDs and slugs, year_start <= year_end, nonoverlapping ranges for the same normalized make/model/trim/market, valid country codes, unique source IDs, valid evidence pointers and source references, positive physical values where applicable, seat height range ordering, and consistency of reported measurement basis. For verified records require field-level evidence for identity and each non-null specification, verification date, resolved conflicts and source coverage of the entire year range. Unknown values may remain null; never guess. Only publish verified records. The schema alone does not enforce all these cross-field rules.
+JSON Schema draft 2020-12 validates individual structure. Enable format validation for UUIDs, dates and URIs. A separate dataset validator must enforce category/subcategory membership against categories.json, unique IDs and slugs, year_start <= year_end, nonoverlapping ranges for the same normalized make/model/trim/market, valid country codes, unique source IDs, valid evidence pointers and source references, positive physical values where applicable, seat height range ordering, and consistency of peak RPM with the corresponding measurement. For verified records require field-level evidence for identity and each non-null specification, verification date, resolved conflicts and source coverage of the entire year range. Unknown values may remain null; never guess. Only publish verified records. The schema alone does not enforce all these cross-field rules.
 
 ## Versioning
 
@@ -51,3 +51,7 @@ Run `npm run test:data` and `npm run validate:data -- path/to/records.json [--pu
 ## Implemented measurement helpers
 
 Use src/lib/units.mjs: toCanonical/fromCanonical and convertUnit for numeric conversion; getDisplayUnits/getDisplayValues for preset or override resolution; formatSpec for locale-aware display; getChartValue for the first configured unit; powerToWeight for canonical kW/kg and getPowerToWeight/formatPowerToWeight for display ratios. Null and nonfinite inputs remain missing; zero is preserved where physically meaningful. Unsupported units/groups throw instead of silently falling back. The caller is responsible for semantic measurement compatibility. Run npm run test:units to exercise conversion and display rules.
+
+## Simplified verification and ID generation
+
+The initial v1.0.0 contract excludes power_basis, torque_basis, power_location, torque_location and wet_weight_definition. Record helpful context in existing evidence notes when available; it is not a publication prerequisite. Verified values still require credible sources, correct identity, units and human review. Never invent measurement details. Generate permanent IDs using `node -p "require('node:crypto').randomUUID()"` once per new record; keep existing IDs and validate uniqueness across the full dataset.
