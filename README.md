@@ -57,7 +57,7 @@ Treat current records as unverified fixtures. Before expanding the database, agr
 
 ## Data contract v1.0.0
 
-The initial schema is available in [bike.schema.json](src/data/bike.schema.json), with a [synthetic template](src/data/bike.template.json), [category taxonomy](src/data/categories.json), [data dictionary](src/data/DATA_DICTIONARY.md) and [collection guide](src/data/DATA_COLLECTION.md). These files are for review before migration; the application still consumes legacy bikes.json. Automated dataset validation and verified sample records are pending.
+The initial schema is available in [bike.schema.json](src/data/bike.schema.json), with a [synthetic template](src/data/bike.template.json), [category taxonomy](src/data/categories.json), [data dictionary](src/data/DATA_DICTIONARY.md) and [collection guide](src/data/DATA_COLLECTION.md). These files are for review before migration; the application still consumes legacy bikes.json. Dataset validation and regression tests are implemented; verified sample records and UI migration are pending.
 
 ## Categories and display units
 
@@ -76,3 +76,7 @@ Records store canonical units. [units.json](src/data/units.json) defines convers
 ## Workflow
 
 Keep master stable. Use core-refinement for the current stabilization work and focused branches for subsequent changes. Review changes and run lint and build checks before merging. Review audit findings rather than applying forced dependency updates blindly. See AGENTS.md for coding guidance.
+
+## Data validation
+
+Run `npm run test:data` for synthetic regression tests. Run `npm run validate:data -- path/to/records.json` for a JSON array of v1 records, or add `--publish` to require verified, nonempty data. Both return a nonzero exit code on failure. The legacy bikes.json is not a v1 dataset. The dependency-free checker implements the current schema's keywords, not the full JSON Schema standard. Passing checks does not prove source accuracy; human review remains required.
