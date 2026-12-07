@@ -53,7 +53,7 @@ The comparison limit is four motorcycles. The initial homepage shows the title, 
 
 ## Data policy
 
-Treat the legacy records as unverified fixtures. The replacement data uses the v1 contract, with explicit units, model-year and trim identity, market distinctions, missing-value handling and source provenance. Prefer manufacturer documentation and clearly distinguish claimed and measured specifications. Never invent missing values or silently equate unknown values with zero.
+Treat the legacy records as unverified fixtures. The replacement data uses the v1 contract, with explicit units, model-year and trim identity, optional internal market information, missing-value handling and source provenance. Prefer manufacturer documentation and clearly distinguish claimed and measured specifications. Never invent missing values or silently equate unknown values with zero.
 
 ## Data contract v1.0.0
 
@@ -91,4 +91,8 @@ Generate each new record's permanent UUID v4 with `node -p "require('node:crypto
 
 ## Migration checks
 
-Run `npm run validate:data -- src/data/bikes.verified.json --publish`, `npm test`, `npm run lint` and `npm run build`. The publication validator is a structural gate, not factual verification. The UI excludes unknown chart measurements, displays N/A for unavailable values, provides source references, and retains up to four selections in selection order. Do not use the legacy bikes.json as a fallback.
+Run `npm run validate:data -- src/data/bikes.verified.json --publish`, `npm test`, `npm run lint` and `npm run build`. The publication validator is a structural gate, not factual verification. The UI excludes unknown chart measurements, displays N/A for unavailable values, retains internal source references, and retains up to four selections in selection order. Do not use the legacy bikes.json as a fallback.
+
+## International catalog policy
+
+Moto Specs covers motorcycles worldwide, with mixed US display units by default. Use the actual model year, not the first US release year. Market is a required JSON key with an optional value (null for international or unspecified scope); retain country codes when useful for source accuracy. Do not create regional duplicates unless meaningful specifications differ. Prefer country-neutral slugs, adding a distinguishing suffix only when needed. Public labels show model year and meaningful trim, not country or generic Standard trim. Source evidence remains internal, not listed in comparisons. The 2023 international KTM 790 Adventure replaces the 2024 US development record.
