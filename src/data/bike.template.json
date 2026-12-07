@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
   "id": "00000000-0000-4000-8000-000000000001",
-  "slug": "2023-example-make-example-model-us",
+  "slug": "2023-example-make-example-model",
   "make": "Example Make",
   "model": "Example Model",
   "trim": null,
-  "market": "US",
+  "market": null,
   "year_start": 2023,
   "year_end": 2023,
   "category": "other",
