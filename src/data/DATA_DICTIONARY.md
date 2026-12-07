@@ -1,10 +1,10 @@
 # Moto Specs data contract — v1.0.0
 
-Status: initial version for review; do not migrate the prototype until approved.
+Status: v1.0.0 integrated into the development application; factual source auditing remains incomplete.
 
 ## Record identity
 
-A record represents one make/model/trim, market and inclusive model-year range with the same tracked specifications. Use a randomly generated UUID v4 (Node: crypto.randomUUID()); never reuse or regenerate an assigned ID merely because a name or slug changes. Slugs are unique, lowercase, hyphenated and readable: start year, make, model, optional trim, market (include end year when useful). Retain redirects or aliases when public slugs change. Market is an ISO 3166-1 alpha-2 country code. Null trim means base or unspecified; distinguish these in notes and resolve ambiguity before publication. Never group years merely because bikes look similar. Split on relevant specification changes; preserve existing ID for the retained record and assign new IDs to new records, with migration notes for saved comparisons.
+A record represents one make/model/meaningful trim, optional market scope and inclusive model-year range with the same tracked specifications. Use a randomly generated UUID v4 (Node: crypto.randomUUID()); never reuse or regenerate an assigned ID merely because a name or slug changes. Slugs are unique, lowercase, hyphenated and readable: start year, make, model, optional meaningful trim (include end year when useful); add a regional suffix only to distinguish a necessary regional variant. Retain redirects or aliases when public slugs change. Market is a required key with a nullable value: an ISO 3166-1 alpha-2 country code when useful, or null for international/unspecified scope. The catalog is worldwide; market and source details are internal, not public labels. Identical regional variants should not be duplicated. Null trim means base or unspecified; distinguish these in notes and resolve ambiguity before publication. Never group years merely because bikes look similar. Split on relevant specification changes; preserve existing ID for the retained record and assign new IDs to new records, with migration notes for saved comparisons.
 
 ## Fields and units
 
@@ -12,7 +12,7 @@ The authoritative field/type list is bike.schema.json; bike.template.json illust
 
 | Group | Meaning |
 | --- | --- |
-| Identity | UUID, slug, name, year range, market, category |
+| Identity | UUID, slug, name, year range, optional internal market, category |
 | engine | Architecture, displacement (cc), bore/stroke (mm), compression (numeric X in X:1), induction, cooling and related details |
 | performance | Power (kW), torque (Nm), RPM, top speed (km/h) |
 | transmission | Gearbox, clutch, ratios, drive, quickshifter |
@@ -38,7 +38,7 @@ categories.json is the single source of truth for category IDs and allowed subca
 
 ## Validation and release gate
 
-JSON Schema draft 2020-12 validates individual structure. Enable format validation for UUIDs, dates and URIs. A separate dataset validator must enforce category/subcategory membership against categories.json, unique IDs and slugs, year_start <= year_end, nonoverlapping ranges for the same normalized make/model/trim/market, valid country codes, unique source IDs, valid evidence pointers and source references, positive physical values where applicable, seat height range ordering, and consistency of peak RPM with the corresponding measurement. For verified records require field-level evidence for identity and each non-null specification, verification date, resolved conflicts and source coverage of the entire year range. Unknown values may remain null; never guess. Only publish verified records. The schema alone does not enforce all these cross-field rules.
+JSON Schema draft 2020-12 validates individual structure. Enable format validation for UUIDs, dates and URIs. A separate dataset validator must enforce category/subcategory membership against categories.json, unique IDs and slugs, year_start <= year_end, nonoverlapping ranges for the same normalized make/model/trim/market, valid country codes when non-null, unique source IDs, valid evidence pointers and source references, positive physical values where applicable, seat height range ordering, and consistency of peak RPM with the corresponding measurement. For verified records require field-level evidence for identity and each non-null specification, verification date, resolved conflicts and source coverage of the entire year range. Unknown values may remain null; never guess. Only publish verified records. The schema alone does not enforce all these cross-field rules.
 
 ## Versioning
 
@@ -55,3 +55,7 @@ Use src/lib/units.mjs: toCanonical/fromCanonical and convertUnit for numeric con
 ## Simplified verification and ID generation
 
 The initial v1.0.0 contract excludes power_basis, torque_basis, power_location, torque_location and wet_weight_definition. Record helpful context in existing evidence notes when available; it is not a publication prerequisite. Verified values still require credible sources, correct identity, units and human review. Never invent measurement details. Generate permanent IDs using `node -p "require('node:crypto').randomUUID()"` once per new record; keep existing IDs and validate uniqueness across the full dataset.
+
+## International catalog policy
+
+Use actual model years regardless of US availability. Prefer a country-neutral record and slug; retain existing known market codes when they help identify the sourced variant. Distinguish regional records only when tracked specifications meaningfully differ, and review overlaps across market codes manually (the current validator enforces overlaps within the same market key, not across all market scopes). Do not assume international and US specifications are interchangeable. Public labels omit market and generic Standard trim; source evidence remains internal. Default display is mixed US units independent of market.
