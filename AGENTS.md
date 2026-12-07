@@ -38,7 +38,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## Motorcycle data
 
 - Legacy bikes.json records are retired unverified prototype fixtures. The active development dataset is bikes.verified.json; its source audit is incomplete. Do not fall back to legacy values. Do not publish them as authoritative or silently fill missing values.
-- Before expanding data, agree on the schema, stable identity, model years, trims, market, units, source provenance and validation rules.
+- Before expanding data, agree on the schema, stable identity, model years, meaningful trims, optional market, units, source provenance and validation rules.
 - Prefer manufacturer specifications and official manuals; distinguish manufacturer claims from measured results. Record sources and uncertainty. Never fabricate specifications.
 - Treat missing numeric values as unknown (use null in the v1 schema); exclude unknown or invalid values from calculations, extrema and charts. Only calculate power-to-weight using valid positive weight and compatible units.
 
@@ -69,4 +69,8 @@ Use src/lib/units.mjs for conversion, formatting and chart values; do not repeat
 
 Do not reintroduce the removed power_basis, torque_basis, power_location, torque_location or wet_weight_definition fields without approval. Measurement context may be recorded in evidence notes when readily available; missing context is not a verification failure. Preserve source evidence and human review requirements.
 
-Keep source references and the development-data limitation visible in comparisons until factual source review is complete. Use npm test to exercise nested presentation, missing values and unit conversion; validate the active dataset separately. Never imply that passing structural validation proves factual accuracy.
+Keep source references and market metadata internal; do not list them in the comparison interface. Never imply that incomplete source review is complete. Use npm test to exercise nested presentation, missing values and unit conversion; validate the active dataset separately. Never imply that passing structural validation proves factual accuracy.
+
+## International catalog and product vision
+
+Moto Specs aims to become the premium worldwide motorcycle specification and comparison resource, with a long-term goal of ranking for 'motorcycle specs'. Cover international production motorcycles regardless of US availability. Use the actual model year, prefer credible year-specific manufacturer documentation, and use MotorcycleSpecs.co.za as a competitor and cross-reference, not as an authority or a bulk-copy source. Market is a required key whose value may be null; keep known market distinctions internally when useful and create regional variants only for meaningful specification differences. Do not silently mix incompatible variants. Use country-neutral slugs by default. Hide market and generic Standard trim in public labels; retain meaningful trims. Do not display per-record source listings. Default to mixed US measurement units. See PROJECT_STATUS.md for the current handoff.
