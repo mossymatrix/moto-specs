@@ -2,7 +2,7 @@ import { formatSpec, formatPowerToWeight, getChartValue } from "./units.mjs";
 
 export function bikeIdentity(bike) {
   const year = bike.year_start === bike.year_end ? String(bike.year_start) : bike.year_start + "–" + bike.year_end;
-  return [year, bike.trim, bike.market].filter(Boolean).join(" · ");
+  return [year, bike.trim === "Standard" ? null : bike.trim].filter(Boolean).join(" · ");
 }
 
 export function categoryLabel(category) {
