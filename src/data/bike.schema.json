@@ -59,9 +59,12 @@
       "description": "Manufacturer variant; null for base or unspecified, clarify in notes"
     },
     "market": {
-      "type": "string",
+      "type": [
+        "string",
+        "null"
+      ],
       "pattern": "^[A-Z]{2}$",
-      "description": "ISO 3166-1 alpha-2 market country code"
+      "description": "Optional internal market country code; null for international or unspecified specification set"
     },
     "year_start": {
       "type": "integer",
