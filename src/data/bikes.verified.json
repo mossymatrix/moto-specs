@@ -2,7 +2,7 @@
   {
     "schema_version": "1.0.0",
     "id": "e8ed2a9f-483f-49db-8c12-42c92431660d",
-    "slug": "2023-kawasaki-klr-650-non-abs-us",
+    "slug": "2023-kawasaki-klr-650-non-abs",
     "make": "Kawasaki",
     "model": "KLR 650",
     "trim": "Non-ABS",
@@ -560,7 +560,7 @@
   {
     "schema_version": "1.0.0",
     "id": "b1d4eb5a-2ef9-4d11-b8d5-b2474bc95a82",
-    "slug": "2023-yamaha-tenere-700-standard-us",
+    "slug": "2023-yamaha-tenere-700",
     "make": "Yamaha",
     "model": "Ténéré 700",
     "trim": "Standard",
@@ -1072,7 +1072,7 @@
   {
     "schema_version": "1.0.0",
     "id": "32dbe9f1-130d-4a17-98e3-855a1c5c7be4",
-    "slug": "2023-kawasaki-ninja-400-non-abs-us",
+    "slug": "2023-kawasaki-ninja-400-non-abs",
     "make": "Kawasaki",
     "model": "Ninja 400",
     "trim": "Non-ABS",
@@ -1610,7 +1610,7 @@
   {
     "schema_version": "1.0.0",
     "id": "ad8ddf49-59cc-4b6c-a1f8-a5e52c5f86db",
-    "slug": "2022-honda-africa-twin-standard-manual-us",
+    "slug": "2022-honda-africa-twin-standard-manual",
     "make": "Honda",
     "model": "Africa Twin",
     "trim": "Standard Manual",
@@ -2158,7 +2158,7 @@
   {
     "schema_version": "1.0.0",
     "id": "b21d5c4e-f87a-46a3-9d4a-cf7829a65e1b",
-    "slug": "2023-suzuki-v-strom-650-standard-us",
+    "slug": "2023-suzuki-v-strom-650",
     "make": "Suzuki",
     "model": "V-Strom 650",
     "trim": "Standard",
@@ -2723,14 +2723,14 @@
   },
   {
     "schema_version": "1.0.0",
-    "id": "de4a3cb6-24c1-4236-8b96-4e595d13b43e",
-    "slug": "2024-ktm-790-adventure-standard-us",
+    "id": "3b9743af-2b56-4b5f-8d30-5cf9c7b5934a",
+    "slug": "2023-ktm-790-adventure",
     "make": "KTM",
     "model": "790 Adventure",
-    "trim": "Standard",
-    "market": "US",
-    "year_start": 2024,
-    "year_end": 2024,
+    "trim": null,
+    "market": null,
+    "year_start": 2023,
+    "year_end": 2023,
     "category": "adventure",
     "subcategory": null,
     "engine": {
@@ -2739,24 +2739,24 @@
       "cycle": "four_stroke",
       "cylinders": 2,
       "displacement_cc": 799,
-      "bore_mm": null,
-      "stroke_mm": null,
+      "bore_mm": 88,
+      "stroke_mm": 65.7,
       "compression_ratio": null,
-      "valvetrain": null,
+      "valvetrain": "DOHC, four valves per cylinder",
       "cooling": "liquid",
-      "lubrication": null,
+      "lubrication": "Forced lubrication with two pumps",
       "induction": null,
-      "induction_details": null,
+      "induction_details": "Bosch ride-by-wire engine management",
       "ignition": null,
-      "starting": null,
-      "exhaust": null,
-      "emissions": null
+      "starting": "Electric",
+      "exhaust": "Stainless steel silencers",
+      "emissions": "Euro 5"
     },
     "performance": {
-      "power_kw": null,
-      "power_rpm": null,
-      "torque_nm": null,
-      "torque_rpm": null,
+      "power_kw": 69.9,
+      "power_rpm": 8000,
+      "torque_nm": 88,
+      "torque_rpm": 6500,
       "top_speed_kph": null
     },
     "transmission": {
@@ -2764,40 +2764,40 @@
       "gearbox": null,
       "gears": 6,
       "clutch": "Power-assist slipper clutch",
-      "drive": null,
-      "final_drive": null,
+      "drive": "chain",
+      "final_drive": "520 X-ring chain",
       "gear_ratios": null,
-      "quick_shifter": null
+      "quick_shifter": false
     },
     "chassis": {
-      "frame": "Chromoly steel frame; engine stressed member",
-      "wheelbase_mm": null,
-      "rake_deg": null,
-      "trail_mm": null
+      "frame": "Chromoly steel, stressed engine",
+      "wheelbase_mm": 1509,
+      "rake_deg": 25.9,
+      "trail_mm": 107.8
     },
     "suspension": {
-      "front": "43 mm WP APEX fork",
+      "front": "43 mm WP APEX inverted fork",
       "rear": "WP APEX shock",
       "front_travel_mm": 200,
       "rear_travel_mm": 200,
       "front_adjustability": null,
-      "rear_adjustability": "Preload"
+      "rear_adjustability": "Spring preload"
     },
     "brakes": {
-      "front": null,
-      "rear": null,
+      "front": "Twin 320 mm discs, radial four-piston calipers",
+      "rear": "260 mm disc, two-piston floating caliper",
       "abs": true
     },
     "wheels": {
-      "front_tire": null,
-      "rear_tire": null,
-      "front_rim_in": null,
-      "rear_rim_in": null
+      "front_tire": "90/90-21",
+      "rear_tire": "150/70-18",
+      "front_rim_in": 21,
+      "rear_rim_in": 18
     },
     "dimensions": {
       "seat_height_mm": 840,
-      "seat_height_max_mm": null,
-      "ground_clearance_mm": null,
+      "seat_height_max_mm": 860,
+      "ground_clearance_mm": 233,
       "length_mm": null,
       "width_mm": null,
       "height_mm": null
@@ -2815,7 +2815,7 @@
       "cruise_control": null
     },
     "maintenance": {
-      "engine_oil": null,
+      "engine_oil": "SAE 10W-50",
       "spark_plug": null,
       "service_interval_km": 15000,
       "service_interval_months": null
@@ -2827,33 +2827,33 @@
         {
           "id": "s1",
           "kind": "manufacturer",
-          "title": "KTM North America 2024 790 Adventure announcement",
-          "url": "https://press.ktm.com/news-dare-to-take-the-next-step-discover-the-world-of-exploration-with-the-revived-ktm-790-adventure?id=189573&l=north+america&menueid=6521",
-          "locator": "US launch, suspension, tank and equipment",
+          "title": "2023 KTM international launch",
+          "url": "https://press.ktm.com/news-dare-to-take-the-next-step-discover-the-world-of-ktm-sportmotorcycle?id=168845&imageid=632318&l=international&menueid=3050",
+          "locator": "Launch technical details",
           "accessed_on": "2026-12-06"
         },
         {
           "id": "s2",
           "kind": "manufacturer",
-          "title": "2024 KTM 790 Adventure technical specifications",
-          "url": "https://www.ktm.com/en-gb/models/adventure/2024-ktm-790-adventure/technical-specifications.html",
-          "locator": "UK technical specifications; not assumed to establish US-specific values",
+          "title": "KTM 790 Adventure 2023 technical specifications",
+          "url": "https://www.ktm.com/es-ar/models/adventure/ktm-790-adventure2023/especificaciones-tecnicas.html",
+          "locator": "Engine, chassis, suspension and dimensions",
           "accessed_on": "2026-12-06"
         },
         {
           "id": "s3",
-          "kind": "other",
-          "title": "2024 KTM 790 Adventure buyer's guide",
-          "url": "https://www.cycleworld.com/ktm/790-adventure/",
-          "locator": "US model guide",
+          "kind": "manufacturer",
+          "title": "KTM Nordic 2023 launch",
+          "url": "https://press.ktm.com/news-uskallatko-ottaa-askeleen-uuteen-ulottuvuuteen-ktm-sportmotorcycle?id=169248&imageid=631473&l=nordic&menueid=21485",
+          "locator": "Power in kW and torque",
           "accessed_on": "2026-12-06"
         },
         {
           "id": "s4",
           "kind": "other",
-          "title": "2024 KTM 790 Adventure Specs and Price",
-          "url": "https://www.cyclenews.com/2023/11/article/2024-ktm-790-adventure-specs-and-price/",
-          "locator": "US model launch and specification table",
+          "title": "2023 KTM 790 Adventure cross-reference",
+          "url": "https://www.motorcyclespecs.co.za/model/ktm/ktm-790-adventure-2023.html",
+          "locator": "Engine dimensions and tire sizes",
           "accessed_on": "2026-12-06"
         }
       ],
@@ -2877,29 +2877,11 @@
           "notes": null
         },
         {
-          "field": "/trim",
-          "source_ids": [
-            "s1"
-          ],
-          "original_value": "Standard",
-          "original_unit": null,
-          "notes": "Identifies selected variant."
-        },
-        {
-          "field": "/market",
-          "source_ids": [
-            "s1"
-          ],
-          "original_value": "US",
-          "original_unit": null,
-          "notes": null
-        },
-        {
           "field": "/year_start",
           "source_ids": [
             "s1"
           ],
-          "original_value": 2024,
+          "original_value": 2023,
           "original_unit": null,
           "notes": null
         },
@@ -2908,7 +2890,7 @@
           "source_ids": [
             "s1"
           ],
-          "original_value": 2024,
+          "original_value": 2023,
           "original_unit": null,
           "notes": null
         },
@@ -2919,45 +2901,39 @@
           ],
           "original_value": "adventure",
           "original_unit": null,
-          "notes": "Project classification."
+          "notes": null
         },
         {
           "field": "/engine/configuration",
           "source_ids": [
-            "s2",
-            "s3",
-            "s4"
+            "s2"
           ],
           "original_value": "parallel twin",
           "original_unit": null,
           "notes": null
         },
         {
+          "field": "/engine/cycle",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "four_stroke",
+          "original_unit": null,
+          "notes": null
+        },
+        {
           "field": "/engine/cylinders",
           "source_ids": [
-            "s2",
-            "s3"
+            "s2"
           ],
           "original_value": 2,
           "original_unit": null,
           "notes": null
         },
         {
-          "field": "/engine/cycle",
-          "source_ids": [
-            "s2",
-            "s3"
-          ],
-          "original_value": "4-stroke",
-          "original_unit": null,
-          "notes": null
-        },
-        {
           "field": "/engine/displacement_cc",
           "source_ids": [
-            "s2",
-            "s3",
-            "s4"
+            "s2"
           ],
           "original_value": 799,
           "original_unit": "cc",
@@ -2966,21 +2942,234 @@
         {
           "field": "/engine/cooling",
           "source_ids": [
-            "s2",
-            "s3"
+            "s2"
           ],
           "original_value": "liquid",
           "original_unit": null,
           "notes": null
         },
         {
+          "field": "/engine/exhaust",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "Stainless steel silencers",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/induction_details",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "Bosch ride-by-wire engine management",
+          "original_unit": null,
+          "notes": null
+        },
+        {
           "field": "/transmission/gears",
           "source_ids": [
-            "s2",
-            "s3",
-            "s4"
+            "s2"
           ],
           "original_value": 6,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/drive",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "chain",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/final_drive",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "520 X-ring chain",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/chassis/frame",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "Chromoly steel, stressed engine",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/chassis/wheelbase_mm",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 1509,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/chassis/trail_mm",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 107.8,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/suspension/front",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "43 mm WP APEX inverted fork",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/suspension/rear",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "WP APEX shock",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/suspension/front_travel_mm",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 200,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/suspension/rear_travel_mm",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 200,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/brakes/front",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "Twin 320 mm discs, radial four-piston calipers",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/brakes/rear",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "260 mm disc, two-piston floating caliper",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/dimensions/seat_height_mm",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 840,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/seat_height_max_mm",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 860,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/ground_clearance_mm",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 233,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/weight_capacity/fuel_capacity_l",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 20,
+          "original_unit": "L",
+          "notes": null
+        },
+        {
+          "field": "/maintenance/engine_oil",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "SAE 10W-50",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/chassis/rake_deg",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 64.1,
+          "original_unit": "deg",
+          "notes": "Converted from steering-head angle measured from horizontal."
+        },
+        {
+          "field": "/performance/power_kw",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": 69.9,
+          "original_unit": "kW",
+          "notes": null
+        },
+        {
+          "field": "/performance/power_rpm",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": 8000,
+          "original_unit": "rpm",
+          "notes": null
+        },
+        {
+          "field": "/performance/torque_nm",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": 88,
+          "original_unit": "Nm",
+          "notes": null
+        },
+        {
+          "field": "/performance/torque_rpm",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": 6500,
+          "original_unit": "rpm",
+          "notes": null
+        },
+        {
+          "field": "/engine/emissions",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Euro 5",
           "original_unit": null,
           "notes": null
         },
@@ -2994,50 +3183,12 @@
           "notes": null
         },
         {
-          "field": "/chassis/frame",
+          "field": "/transmission/quick_shifter",
           "source_ids": [
             "s1"
           ],
-          "original_value": "Chromoly steel frame; engine stressed member",
+          "original_value": false,
           "original_unit": null,
-          "notes": null
-        },
-        {
-          "field": "/suspension/front",
-          "source_ids": [
-            "s1"
-          ],
-          "original_value": "43 mm WP APEX fork",
-          "original_unit": null,
-          "notes": null
-        },
-        {
-          "field": "/suspension/rear",
-          "source_ids": [
-            "s1"
-          ],
-          "original_value": "WP APEX shock",
-          "original_unit": null,
-          "notes": null
-        },
-        {
-          "field": "/suspension/front_travel_mm",
-          "source_ids": [
-            "s1",
-            "s4"
-          ],
-          "original_value": 200,
-          "original_unit": "mm",
-          "notes": null
-        },
-        {
-          "field": "/suspension/rear_travel_mm",
-          "source_ids": [
-            "s1",
-            "s4"
-          ],
-          "original_value": 200,
-          "original_unit": "mm",
           "notes": null
         },
         {
@@ -3045,7 +3196,7 @@
           "source_ids": [
             "s1"
           ],
-          "original_value": "Preload",
+          "original_value": "Spring preload",
           "original_unit": null,
           "notes": null
         },
@@ -3068,16 +3219,6 @@
           "notes": null
         },
         {
-          "field": "/weight_capacity/fuel_capacity_l",
-          "source_ids": [
-            "s1",
-            "s4"
-          ],
-          "original_value": 20,
-          "original_unit": "L",
-          "notes": null
-        },
-        {
           "field": "/maintenance/service_interval_km",
           "source_ids": [
             "s1"
@@ -3087,22 +3228,94 @@
           "notes": null
         },
         {
-          "field": "/dimensions/seat_height_mm",
+          "field": "/engine/bore_mm",
           "source_ids": [
-            "s1"
+            "s4"
           ],
-          "original_value": 840,
+          "original_value": 88,
           "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/engine/stroke_mm",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": 65.7,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/engine/valvetrain",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": "DOHC, four valves per cylinder",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/lubrication",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": "Forced lubrication with two pumps",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/starting",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": "Electric",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/wheels/front_tire",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": "90/90-21",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/wheels/rear_tire",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": "150/70-18",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/wheels/front_rim_in",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": 21,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/wheels/rear_rim_in",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": 18,
+          "original_unit": "in",
           "notes": null
         }
       ],
-      "notes": "US return was MY2024. UK technical data used only for shared engine architecture corroborated by US guide. Weight without fuel is not dry or wet weight; both left null. No unsupported US power or torque values."
+      "notes": "International 2023 launch specification replaces retired 2024 US development record de4a3cb6-24c1-4236-8b96-4e595d13b43e. KTM launch torque 88 Nm; Argentina page 87 Nm. Argentina weight 203 kg without fuel is neither confirmed dry nor wet; leave both null. Nordic release explicitly reports 69.9 kW."
     }
   },
   {
     "schema_version": "1.0.0",
     "id": "f6b7a201-e95e-4ac5-a7ee-66f356345b9a",
-    "slug": "2023-bmw-f-850-gs-premium-package-us",
+    "slug": "2023-bmw-f-850-gs-premium-package",
     "make": "BMW",
     "model": "F 850 GS",
     "trim": "Premium Package",
@@ -3678,7 +3891,7 @@
   {
     "schema_version": "1.0.0",
     "id": "83d7a21c-bd41-49c0-8e19-a9d9533d370f",
-    "slug": "2023-triumph-tiger-900-gt-us",
+    "slug": "2023-triumph-tiger-900-gt",
     "make": "Triumph",
     "model": "Tiger 900",
     "trim": "GT",
@@ -4208,7 +4421,7 @@
   {
     "schema_version": "1.0.0",
     "id": "0c4682ab-e5a9-4cf6-8e4a-25c0b77a5c31",
-    "slug": "2021-ducati-multistrada-950-standard-us",
+    "slug": "2021-ducati-multistrada-950",
     "make": "Ducati",
     "model": "Multistrada 950",
     "trim": "Standard",
@@ -4649,7 +4862,7 @@
   {
     "schema_version": "1.0.0",
     "id": "628a092a-49ac-4672-b38a-01d2bc64b7a9",
-    "slug": "2023-aprilia-tuareg-660-standard-us",
+    "slug": "2023-aprilia-tuareg-660",
     "make": "Aprilia",
     "model": "Tuareg 660",
     "trim": "Standard",
@@ -5117,7 +5330,7 @@
   {
     "schema_version": "1.0.0",
     "id": "96bdad6a-6ac8-4d0a-bdc1-96e0c6ef5e08",
-    "slug": "2023-husqvarna-701-enduro-standard-us",
+    "slug": "2023-husqvarna-701-enduro",
     "make": "Husqvarna",
     "model": "701 Enduro",
     "trim": "Standard",
@@ -5486,7 +5699,7 @@
   {
     "schema_version": "1.0.0",
     "id": "7514da6e-9a93-4b5a-9c18-3746f5f6e2af",
-    "slug": "2023-yamaha-yzf-r3-standard-us",
+    "slug": "2023-yamaha-yzf-r3",
     "make": "Yamaha",
     "model": "YZF-R3",
     "trim": "Standard",
@@ -5963,7 +6176,7 @@
   {
     "schema_version": "1.0.0",
     "id": "8902f163-2a11-48b3-9d4e-7c58d3df63a4",
-    "slug": "2023-honda-cbr500r-abs-us",
+    "slug": "2023-honda-cbr500r-abs",
     "make": "Honda",
     "model": "CBR500R",
     "trim": "ABS",
@@ -6476,7 +6689,7 @@
   {
     "schema_version": "1.0.0",
     "id": "5ae1c602-f7eb-4e37-8d76-ef4a9c9a51a3",
-    "slug": "2023-suzuki-gsx250r-abs-us",
+    "slug": "2023-suzuki-gsx250r-abs",
     "make": "Suzuki",
     "model": "GSX250R",
     "trim": "ABS",
@@ -6721,7 +6934,7 @@
   {
     "schema_version": "1.0.0",
     "id": "d733f5d8-61f4-4265-845d-4ad676936b3f",
-    "slug": "2023-ktm-rc-390-standard-us",
+    "slug": "2023-ktm-rc-390",
     "make": "KTM",
     "model": "RC 390",
     "trim": "Standard",
@@ -6976,7 +7189,7 @@
   {
     "schema_version": "1.0.0",
     "id": "b5f0638c-8c26-416f-93ab-01a1bed3283d",
-    "slug": "2023-bmw-g-310-r-standard-us",
+    "slug": "2023-bmw-g-310-r",
     "make": "BMW",
     "model": "G 310 R",
     "trim": "Standard",
@@ -7452,7 +7665,7 @@
   {
     "schema_version": "1.0.0",
     "id": "42fa198c-cb66-4e15-9edb-785a99d4d6a3",
-    "slug": "2018-triumph-street-triple-s-us",
+    "slug": "2018-triumph-street-triple-s",
     "make": "Triumph",
     "model": "Street Triple",
     "trim": "S",
@@ -7937,7 +8150,7 @@
   {
     "schema_version": "1.0.0",
     "id": "f82bd73a-74c2-4ef1-bb7b-3f67dc05e9cb",
-    "slug": "2023-ducati-panigale-v2-standard-us",
+    "slug": "2023-ducati-panigale-v2",
     "make": "Ducati",
     "model": "Panigale V2",
     "trim": "Standard",
