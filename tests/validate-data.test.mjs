@@ -12,7 +12,8 @@ const rejects = (records, pattern, options) => assert.match(validate(records, op
 function verified() {
   const bike = draft();
   bike.id = "12345678-1234-4234-8234-123456789abc";
-  bike.slug = "2023-test-make-test-model-us";
+  bike.slug = "2023-test-make-test-model";
+  bike.market = "US";
   bike.make = "Test Make";
   bike.model = "Test Model";
   bike.engine.displacement_cc = 650;
@@ -33,7 +34,7 @@ test("duplicate UUID and slug",()=>{const errors=validate([draft(),draft()]).joi
 test("invalid UUID and unknown property",()=>{const b=draft();b.id="1";b.unexpected=true;rejects([b],/invalid UUID/);rejects([b],/unexpected field/);});
 test("category and subcategory membership",()=>{const b=draft();b.category="off_road";b.subcategory="enduro";assert.deepEqual(validate([b]),[]);b.subcategory="bobber";rejects([b],/not allowed/);b.category="unknown";rejects([b],/unknown category/);});
 test("numeric type and positive physical values",()=>{const b=draft();b.engine.displacement_cc="650";rejects([b],/expected number/);b.engine.displacement_cc=650;b.weight_capacity.wet_weight_kg=0;rejects([b],/must be positive/);});
-test("year order, overlap and market distinction",()=>{const b=draft();b.year_end=2022;rejects([b],/year_end/);b.year_end=2024;b.id="12345678-1234-4234-8234-123456789abc";b.slug="different-slug";rejects([draft(),b],/overlaps/);b.market="CA";assert.deepEqual(validate([draft(),b]),[]);b.market="ZZ";rejects([b],/country code/);});
+test("year order, overlap and market distinction",()=>{const b=draft();b.year_end=2022;rejects([b],/year_end/);b.year_end=2024;b.id="12345678-1234-4234-8234-123456789abc";b.slug="different-slug";rejects([draft(),b],/overlaps/);b.market="CA";const us=draft();us.market="US";assert.deepEqual(validate([us,b]),[]);b.market="ZZ";rejects([b],/country code/);});
 test("seat height, weight and gear consistency",()=>{const b=draft();b.dimensions.seat_height_mm=900;b.dimensions.seat_height_max_mm=800;b.weight_capacity.dry_weight_kg=200;b.weight_capacity.wet_weight_kg=180;b.transmission.gears=6;b.transmission.gear_ratios=[1];const errors=validate([b]).join("\n");for(const key of ["seat_height_max_mm","wet_weight_kg","gear_ratios"]) assert.ok(errors.includes(key));});
 test("verified evidence includes false and all populated fields",()=>{const b=verified();b.verification.evidence.pop();rejects([b],/brakes\/abs: verified value requires source evidence/);});
 test("source IDs, missing source locators and invalid pointers",()=>{const b=verified();b.verification.sources[0].url=null;b.verification.evidence[0].source_ids=["s9"];b.verification.evidence[1].field="/made_up";const errors=validate([b]).join("\n");for(const message of ["requires a URL or document locator","unknown source s9","must reference a populated"]) assert.ok(errors.includes(message));});
@@ -41,3 +42,5 @@ test("invalid dates",()=>{const b=verified();b.verification.verified_on="2026-02
 test("verified power, torque and wet weight require evidence but no extra measurement metadata",()=>{const b=verified();b.performance.power_kw=50;b.performance.torque_nm=60;b.weight_capacity.wet_weight_kg=200;for(const field of ["/performance/power_kw","/performance/torque_nm","/weight_capacity/wet_weight_kg"])b.verification.evidence.push({field,source_ids:["s1"],original_value:null,original_unit:null,notes:null});assert.deepEqual(validate([b],{publish:true}),[]);});
 test("all five removed measurement metadata fields are rejected",()=>{for(const [group,fields] of [["performance",["power_basis","torque_basis","power_location","torque_location"]],["weight_capacity",["wet_weight_definition"]]])for(const field of fields){const b=draft();b[group][field]=null;rejects([b],/unexpected field/);}});
 test("peak RPM still requires a corresponding power or torque measurement",()=>{const b=draft();b.performance.power_rpm=5000;rejects([b],/peak RPM requires a corresponding measurement/);});
+
+test("international record can be verified without a market code",()=>{const b=verified();b.market=null;b.verification.evidence=b.verification.evidence.filter(e=>e.field!=="/market");assert.deepEqual(validate([b],{publish:true}),[]);});
