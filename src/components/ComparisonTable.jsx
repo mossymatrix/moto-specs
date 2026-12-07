@@ -31,22 +31,6 @@ export default function ComparisonTable({ selectedBikes, preset = "us" }) {
           </tbody>
         </table>
       </div>
-      <details className="mt-3 text-sm">
-        <summary className="cursor-pointer font-medium">Data sources and limitations</summary>
-        <p className="my-2 text-gray-600">Replacement dataset for development. Source references are recorded, but factual review is still in progress.</p>
-        {selectedBikes.map(bike => (
-          <div key={bike.id} className="mb-3">
-            <h3 className="font-medium">{bike.make} {bike.model} — {bikeIdentity(bike)}</h3>
-            <ul className="list-disc pl-5">
-              {bike.verification.sources.map(source => (
-                <li key={source.id}>
-                  {source.url ? <a className="underline break-words" href={source.url} target="_blank" rel="noreferrer">{source.title}</a> : source.title}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </details>
     </section>
   );
 }
