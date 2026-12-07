@@ -61,7 +61,7 @@ function validateDataset(records, schema, categories, {publish=false}={}) {
       if(map.has(bike[field])) fail(`/${field}`,`duplicate of record ${map.get(bike[field])+1}`);
       else map.set(bike[field],index);
     }
-    if(!countries.has(bike.market)) fail("/market","not an ISO 3166-1 alpha-2 country code");
+    if(bike.market!==null&&!countries.has(bike.market)) fail("/market","not an ISO 3166-1 alpha-2 country code");
     if(!own(categories,bike.category)) fail("/category","unknown category");
     else if(bike.subcategory!==null&&!categories[bike.category].includes(bike.subcategory)) fail("/subcategory","not allowed for this category");
     if(bike.year_start>bike.year_end) fail("/year_end","must be >= year_start");
