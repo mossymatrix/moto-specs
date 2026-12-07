@@ -22,9 +22,10 @@ test("preset changes convert canonical values without modifying the record", () 
   assert.equal(formatComparisonValue(klr, row("Fuel capacity"), "metric"), "23.09 L");
   assert.equal(formatComparisonValue(klr, row("Wet weight")), "456.2 lb");
 });
-test("identity includes model year trim and market", () => {
-  assert.equal(bikeIdentity(klr), "2023 · Non-ABS · US");
+test("identity hides market and generic trim", () => {
+  assert.equal(bikeIdentity(klr), "2023 · Non-ABS");
   assert.equal(categoryLabel("dual_sport"), "Dual Sport");
+  assert.equal(bikeIdentity(tenere), "2023");
 });
 test("charts omit unknown values, preserve order and label units", () => {
   const weight = chartSpecs.find(spec => spec.group === "weight");
@@ -47,4 +48,14 @@ test("all records format without undefined, NaN or Infinity", () => {
   }
   assert.equal(formatText(false), "No");
   assert.equal(formatText(0), "0");
+});
+
+test("2023 international KTM replaces the 2024 record", () => {
+  const ktm = bikes.filter(bike => bike.make === "KTM" && bike.model === "790 Adventure");
+  assert.equal(ktm.length, 1);
+  assert.equal(ktm[0].year_start, 2023);
+  assert.equal(ktm[0].market, null);
+  assert.equal(ktm[0].slug, "2023-ktm-790-adventure");
+  assert.equal(ktm[0].performance.power_kw, 69.9);
+  assert.equal(ktm[0].performance.torque_nm, 88);
 });
