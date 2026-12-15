@@ -4,7 +4,7 @@ Use Oswald Bold for headings and Inter for values and controls. The local font s
 
 The initial example is separate from user selections. Typing replaces the example. Clearing an empty selection restores it. “Use these bikes” starts an editable comparison. Select one to four bikes. Show the chart summary from two bikes onward. Bars start at zero with a shared maximum per metric. Small screens use two rows of cards for four bikes and stack each key label above its values. Expanded technical tables scroll independently.
 
-Use highest power, torque and comparable wet-based power/weight, and lowest wet or dry mass within each definition. Use canonical values, include ties and require complete comparable groups. Leave preference-dependent metrics neutral. Mark missing data with a dash. Keep reported without-fuel values and label ratios that use them. Review manufacturer definitions during evidence checks.
+Highlight the highest power, torque, ground clearance, fuel capacity and comparable wet-based power/weight. Highlight the lowest weight separately for wet/curb, dry and without-fuel rows. Never rank different weight definitions against one another. Use canonical values, include ties and require complete comparable groups. Leave preference-dependent metrics neutral. Mark missing data with a dash. Keep reported without-fuel values and label ratios that use them. Review manufacturer definitions during evidence checks.
 
 ## Photography
 

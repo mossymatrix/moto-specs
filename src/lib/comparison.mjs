@@ -16,8 +16,18 @@ export function keyRows(bikes) {
 
 export function leaders(bikes, row) {
   if (bikes.length < 2) return [];
-  const low = ["weight_capacity.wet_weight_kg", "weight_capacity.dry_weight_kg"].includes(row.path);
-  if (!low && !row.derived && !["performance.power_kw", "performance.torque_nm"].includes(row.path)) return [];
+  const low = [
+    "weight_capacity.wet_weight_kg",
+    "weight_capacity.dry_weight_kg",
+    "weight_capacity.weight_without_fuel_kg",
+  ].includes(row.path);
+  const high = row.derived || [
+    "performance.power_kw",
+    "performance.torque_nm",
+    "dimensions.ground_clearance_mm",
+    "weight_capacity.fuel_capacity_l",
+  ].includes(row.path);
+  if (!low && !high) return [];
   // Only ratios with a wet/curb denominator participate in ranking.
   const values = bikes.map(b => row.derived
     ? powerToWeight(b.performance.power_kw, b.weight_capacity.wet_weight_kg)

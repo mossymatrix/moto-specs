@@ -25,3 +25,21 @@ test("separate fuel definitions, preserve every populated detail and convert bot
     }
   }
 });
+
+test("highlight clearance and tank capacity independently in the example", () => {
+  const pair = [yamaha, ktm];
+  assert.deepEqual(leaders(pair, row("Ground clearance")), ["Highest", null]);
+  assert.deepEqual(leaders(pair, row("Fuel capacity")), [null, "Highest"]);
+  assert.deepEqual(leaders([yamaha, yamaha], row("Fuel capacity")), ["Highest", "Highest"]);
+  const missing = { ...ktm, dimensions: { ground_clearance_mm: null } };
+  assert.deepEqual(leaders([yamaha, missing], row("Ground clearance")), []);
+});
+
+test("compare only matching weight definitions", () => {
+  const find = model => bikes.find(b => b.model === model);
+  assert.deepEqual(leaders([ktm, find("701 Enduro"), find("RC 390")], row("Without fuel")),
+    [null, "Lowest", null]);
+  assert.deepEqual(leaders([find("Tiger 900"), find("Panigale V2")], row("Dry weight")),
+    [null, "Lowest"]);
+  assert.deepEqual(leaders([ktm, find("701 Enduro"), yamaha], row("Without fuel")), []);
+});
