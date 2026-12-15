@@ -37,6 +37,8 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Motorcycle data
 
+Follow [the collection guide](src/data/DATA_COLLECTION.md) for every addition and correction. Apply the [reported weight rules](src/data/DATA_DICTIONARY.md#reported-weight) consistently across the table, charts and ratios. Preserve a published weight without fuel in `weight_capacity.weight_without_fuel_kg` and label its use. Check the source and update evidence whenever a value changes.
+
 - Legacy bikes.json records are retired unverified prototype fixtures. The active development dataset is bikes.verified.json; its source audit is incomplete. Do not fall back to legacy values. Do not publish them as authoritative or silently fill missing values.
 - Before expanding data, agree on the schema, stable identity, model years, meaningful trims, optional market, units, source provenance and validation rules.
 - Prefer manufacturer specifications and official manuals; distinguish manufacturer claims from measured results. Record sources and uncertainty. Never fabricate specifications.
@@ -74,5 +76,3 @@ Keep source references and market metadata internal; do not list them in the com
 ## International catalog and product vision
 
 Moto Specs aims to become the premium worldwide motorcycle specification and comparison resource, with a long-term goal of ranking for 'motorcycle specs'. Cover international production motorcycles regardless of US availability. Use the actual model year, prefer credible year-specific manufacturer documentation, and use MotorcycleSpecs.co.za as a competitor and cross-reference, not as an authority or a bulk-copy source. Market is a required key whose value may be null; keep known market distinctions internally when useful and create regional variants only for meaningful specification differences. Do not silently mix incompatible variants. Use country-neutral slugs by default. Hide market and generic Standard trim in public labels; retain meaningful trims. Do not display per-record source listings. Default to mixed US measurement units. See PROJECT_STATUS.md for the current handoff.
-
-Use reported wet or curb weight first. When unavailable, use the published weight without fuel (weight_capacity.weight_without_fuel_kg) in the table, weight chart and power-to-weight calculation. Label this basis “without fuel”. Keep dry weight separate and never estimate fuel mass.

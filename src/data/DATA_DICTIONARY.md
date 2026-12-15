@@ -21,12 +21,24 @@ The authoritative field/type list is bike.schema.json; bike.template.json illust
 | brakes | Front/rear descriptions and standard ABS |
 | wheels | Tire designations verbatim, nominal rim diameter (inches, industry convention) |
 | dimensions | Standard seat height and adjustment range, clearance and overall dimensions (mm) |
-| weight_capacity | Dry/wet weights and payload (kg), fuel (L), battery (kWh) |
+| weight_capacity | Wet, without-fuel and dry weights and payload (kg), fuel (L), battery (kWh) |
 | features | Standard electronics and riding modes |
 | maintenance | Reported oil, plug and service intervals (km/months); not a substitute for the manual |
 | verification | Status, dates, sources, field-level evidence and notes |
 
 Store one normalized value. Display conversions: mechanical hp = kW / 0.7456998716; lb-ft = Nm / 1.3558179483; lb = kg / 0.45359237; in = mm / 25.4; US gal = L / 3.785411784; mph = km/h / 1.609344. Metric horsepower (PS) is distinct: kW = PS * 0.73549875. Preserve reported precision, unit and any readily available measurement context in evidence; round for display only. Do not equate dry, curb, wet or partially fueled weights without comparable definitions. Power-to-weight is derived, never stored; only calculate from positive compatible measurements and label the units.
+
+## Reported weight
+
+Store each supported measurement in kilograms under `weight_capacity`. Preserve the source wording and fuel condition in evidence. Never estimate fuel mass.
+
+| Source measurement | Field | Comparison use |
+| --- | --- | --- |
+| Wet or curb weight | `wet_weight_kg` | First choice for reported weight |
+| Weight without fuel | `weight_without_fuel_kg` | Use when wet or curb weight is unavailable. Mark “without fuel” |
+| Dry weight | `dry_weight_kg` | Separate dry-weight row only |
+
+Use the same selected measurement and label for the table, chart and power-to-weight ratio. If only dry weight is known, show it separately and leave reported weight and the ratio unavailable. When multiple measurements exist, check that dry weight ≤ weight without fuel ≤ wet weight for the same variant.
 
 ## Display presets
 
@@ -42,7 +54,7 @@ JSON Schema draft 2020-12 validates individual structure. Enable format validati
 
 ## Versioning
 
-schema_version is the contract version, not model year. Document changes, update affected schema, template, taxonomy, unit configuration and documentation together; compatible taxonomy additions need not change the record schema version, and migrate explicitly. Keep the existing bikes.json untouched until a tested migration replaces the legacy flat structure.
+schema_version is the contract version, not model year. Document changes, update affected schema, template, taxonomy, unit configuration and documentation together; compatible taxonomy additions need not change the record schema version, and migrate explicitly. The legacy bikes.json is a retired fixture.
 
 ## Implemented validator
 
@@ -59,5 +71,3 @@ The initial v1.0.0 contract excludes power_basis, torque_basis, power_location, 
 ## International catalog policy
 
 Use actual model years regardless of US availability. Prefer a country-neutral record and slug; retain existing known market codes when they help identify the sourced variant. Distinguish regional records only when tracked specifications meaningfully differ, and review overlaps across market codes manually (the current validator enforces overlaps within the same market key, not across all market scopes). Do not assume international and US specifications are interchangeable. Public labels omit market and generic Standard trim; source evidence remains internal. Default display is mixed US units independent of market.
-
-Use reported wet or curb weight first. When unavailable, use the published weight without fuel (weight_capacity.weight_without_fuel_kg) in the table, weight chart and power-to-weight calculation. Label this basis “without fuel”. Keep dry weight separate and never estimate fuel mass.

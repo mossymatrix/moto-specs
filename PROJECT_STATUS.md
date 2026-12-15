@@ -8,6 +8,10 @@ Repository: https://github.com/mossymatrix/moto-specs
 
 Become the premium worldwide motorcycle specification and comparison resource, with the long-term ambition of ranking first for "motorcycle specs". MotorcycleSpecs.co.za is an established competitor and research reference. Prioritize accuracy, comprehensive coverage, simple search, useful comparisons, accessibility, fast pages and premium design.
 
+## Catalog standards
+
+Start each data pass with the [collection guide](src/data/DATA_COLLECTION.md) and [data dictionary](src/data/DATA_DICTIONARY.md). The guide includes an RC 390 evidence example and the checks for adding or correcting records.
+
 ## Completed
 
 - Next.js / React prototype; local development moved outside OneDrive.

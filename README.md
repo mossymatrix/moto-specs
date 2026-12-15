@@ -51,6 +51,10 @@ Accuracy first; simple search-driven interactions; neutral comparisons rather th
 
 The comparison limit is four motorcycles. The initial homepage shows the title, description and search. Results appear when searching; selected motorcycles persist across searches. Show the table when at least one motorcycle is selected and charts only when at least two are selected. The table precedes charts. These are intended behaviors; some edge cases still need refinement.
 
+## Adding or correcting specifications
+
+Follow the [collection guide](src/data/DATA_COLLECTION.md) for identity checks, source selection, field evidence and validation. The [weight rules](src/data/DATA_DICTIONARY.md#reported-weight) explain how the comparison uses a published weight without fuel when wet or curb weight is unavailable.
+
 ## Data policy
 
 Treat the legacy records as unverified fixtures. The replacement data uses the v1 contract, with explicit units, model-year and trim identity, optional internal market information, missing-value handling and source provenance. Prefer manufacturer documentation and clearly distinguish claimed and measured specifications. Never invent missing values or silently equate unknown values with zero.
@@ -96,5 +100,3 @@ Run `npm run validate:data -- src/data/bikes.verified.json --publish`, `npm test
 ## International catalog policy
 
 Moto Specs covers motorcycles worldwide, with mixed US display units by default. Use the actual model year, not the first US release year. Market is a required JSON key with an optional value (null for international or unspecified scope); retain country codes when useful for source accuracy. Do not create regional duplicates unless meaningful specifications differ. Prefer country-neutral slugs, adding a distinguishing suffix only when needed. Public labels show model year and meaningful trim, not country or generic Standard trim. Source evidence remains internal, not listed in comparisons. The 2023 international KTM 790 Adventure replaces the 2024 US development record.
-
-Use reported wet or curb weight first. When unavailable, use the published weight without fuel (weight_capacity.weight_without_fuel_kg) in the table, weight chart and power-to-weight calculation. Label this basis “without fuel”. Keep dry weight separate and never estimate fuel mass.
