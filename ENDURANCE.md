@@ -10,10 +10,16 @@ Highlight the highest power, torque, ground clearance, fuel capacity and compara
 
 Prefer exact-year manufacturer media with documented web reuse rights, licensed photography or original photos. Check model, trim, attribution, permission for edits and commercial use. Do not hotlink or mirror asymmetric motorcycles. Choose a consistent side profile, preferably facing right. Place the full motorcycle on a transparent 1200 × 700 WebP canvas with a common tire baseline and comparable padding. Keep both wheels and mirrors visible. Test tall and long bikes at all card widths.
 
-Only real licensed photographs are eligible. Do not publish AI imagery, renders or silhouettes. The private review shows “Photo pending” until the matching photograph is approved. See [photo sourcing](PHOTO_SOURCING.md) for leads and outreach.
+Only real licensed photographs are eligible. Do not publish AI imagery, renders or silhouettes. Private review may display unapproved candidate photos with a review notice. Missing candidates show “Photo pending”. See [photo sourcing](PHOTO_SOURCING.md) for leads and outreach.
 
 Store only cleared 1200 × 700 transparent WebP photos at public/bikes/<slug>.webp. In src/data/photos.json key the review by catalog slug. Include kind (photograph), creator, license, source, permissionEvidence (non-sensitive reference only), reviewedOn (YYYY-MM-DD), sha256 of the approved WebP, variantConfirmed, portfolioWebUse, approved and creditRequired. Set boolean fields explicitly. Include the final public credit and optional HTTPS creditUrl. Keep terms and evidence private. A reviewer must confirm attribution, duration, allowed edits and distribution rights. The script checks recorded approval and file integrity, not legal rights.
 
 ## Release
 
 Run npm test, npm run lint, npm run validate:data -- src/data/bikes.verified.json --publish and npm run build. Use node scripts/check-photos.mjs to inspect outstanding photography. MOTO_EXPORT=1 enforces the gate for static exports. MOTO_PRIVATE_REVIEW=1 is for owner-only staging and must never be enabled for public release. Never change staging access to public. Verify the artwork, accessibility, load time and credit links again after adding all photographs. Check the source audit separately.
+
+### Private candidate review
+
+Use the extracted original image folder from Moto-Specs-Photo-Originals.zip. Run `node scripts/prepare-review.mjs /absolute/path/to/images` to generate local transparent WebP files by slug. The importer uses the existing Sharp dependency, trims studio backgrounds and positions both tires on a common baseline. Review windshield edges, spokes, shadows and white bodywork by eye after each import. The Africa Twin source has a gray backdrop. Retune the mask if that source changes.
+
+Keep public/review-bikes out of GitHub. These assets are only for the owner-only staging site. Run with MOTO_PRIVATE_REVIEW=1 locally while this folder exists. Approved assets take priority. The default configuration rejects the entire folder outside private review, including static exports. Remove the folder for normal builds. The photo manifest and license gate remain separate.

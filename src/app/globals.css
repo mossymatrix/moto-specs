@@ -132,3 +132,16 @@ summary {font-size:17px;padding:8px}
   .art:has(.pending) {height:66px;align-items:flex-end;padding-bottom:5px}
   .pending {font-size:10px;padding:3px;margin:0 3px}
 }
+
+/* Keep handlebars clear of the remove control on compact cards. */
+.art:has(.photo) {height:clamp(148px,14vw,180px)}
+.art:has(.photo) .photo {width:96%;left:2%;height:96%;bottom:1%}
+.art:has(.photo) button {box-shadow:0 1px 5px #06244826}
+@media(max-width:700px){
+  .art:has(.photo) {height:clamp(106px,30vw,154px)}
+  .art:has(.photo) .photo {height:calc(100% - 14px)}
+  .art:has(.photo) button {top:3px;right:3px}
+  [data-count="3"] .art:has(.photo) {height:calc(18vw + 26px)}
+  [data-count="3"] .art:has(.photo) .photo {height:calc(100% - 26px)}
+  [data-count="1"] .art:has(.photo) {height:172px}
+}

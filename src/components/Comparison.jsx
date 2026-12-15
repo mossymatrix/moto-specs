@@ -129,7 +129,7 @@ export default function Comparison({ bikes }) {
           {shown.length >= 2 && <ComparisonCharts selectedBikes={shown} preset={preset} />}
           <ComparisonTable selectedBikes={shown} preset={preset} />
         </div>}
-        <footer>Catalog preview · {bikes.length} motorcycles · Specifications under review</footer>
+        <footer>{shown.some(bike => bike.review) && <p>Private image review · Licensing and trim checks pending</p>}Catalog preview · {bikes.length} motorcycles · Specifications under review</footer>
       </main>
     </>
   );

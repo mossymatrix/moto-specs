@@ -6,9 +6,9 @@ export default function SelectedBikesBar({ selectedBikes, handleBikeToggle }) {
     {selectedBikes.map((bike, i) => (
       <article key={bike.id} data-slot={i}>
         <div className="art">
-          {bike.hasPhoto ? (
-            <Image src={"/bikes/" + bike.slug + ".webp"} width={1200} height={700}
-              className="photo" unoptimized alt="" />
+          {bike.hasPhoto || bike.review ? (
+            <Image src={(bike.review ? "/review-bikes/" : "/bikes/") + bike.slug + ".webp"} width={1200} height={700}
+              className="photo" unoptimized alt="" loading="eager" />
           ) : <span className="pending">Photo pending</span>}
           {handleBikeToggle && <button aria-label={"Remove " + bike.make + " " + bike.model}
             onClick={() => handleBikeToggle(bike.id)}>×</button>}
