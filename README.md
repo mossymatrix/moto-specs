@@ -103,6 +103,6 @@ Moto Specs covers motorcycles worldwide, with mixed US display units by default.
 
 ## Photography
 
-Display the full original photograph at its native aspect ratio. Proportional resizing is the only permitted change. Cropping is prohibited, including in CSS. See [photography standards](ENDURANCE.md#photography).
+Allow proportional resizing, light cropping of excess margins for consistent framing, and format conversion. Preserve the original files and keep the entire motorcycle visible. Do not alter the bike, colors, shadows or background. See [photography standards](ENDURANCE.md#photography).
 
 The portfolio release is waiting for real licensed photos of every motorcycle. See [photo sourcing](PHOTO_SOURCING.md) for leads and [Endurance](ENDURANCE.md) for the release checklist. Run `node scripts/check-photos.mjs` to see missing files or approvals.

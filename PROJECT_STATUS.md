@@ -33,7 +33,7 @@ Start each data pass with the [collection guide](src/data/DATA_COLLECTION.md) an
 
 ## Endurance implementation
 
-See [Endurance](ENDURANCE.md). The example homepage, one to four bikes, charts, unit switching, grouped specs and comparable highlights are implemented. All 18 candidate images are available for private review. The resize-only rule supersedes earlier cropping guidance. Show the entire original frame in every layout. Only real, licensed photographs are eligible for public release. The public launch is on hold until all 18 have been matched, licensed, processed and credited. Keep master unchanged. See [photo sourcing](PHOTO_SOURCING.md) for model-level leads. No outreach sent.
+See [Endurance](ENDURANCE.md). The example homepage, one to four bikes, charts, unit switching, grouped specs and comparable highlights are implemented. All 18 candidate images are available for private review. Allow proportional resizing, light cropping of excess margins for consistent framing, and format conversion. Preserve the original files and keep the entire motorcycle visible. Do not alter the bike, colors, shadows or background. Only real, licensed photographs are eligible for public release. The public launch is on hold until all 18 have been matched, licensed, processed and credited. Keep master unchanged. See [photo sourcing](PHOTO_SOURCING.md) for model-level leads. No outreach sent.
 
 ## Release review, December 15
 

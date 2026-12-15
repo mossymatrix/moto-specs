@@ -35,12 +35,12 @@ Hi,
 
 I'm building Moto Specs, a motorcycle comparison website that I plan to feature in my web development portfolio. Could I use a side-profile photograph of [model, year and trim] on the public comparison page and in screenshots of that page in my portfolio?
 
-I’d like to display the original photograph in full, resizing it proportionally to fit each screen. Could you confirm whether you own those rights, what credit or link you require and whether there are any fees, usage limits or expiration dates? I'd also appreciate confirmation of the exact model year and trim shown.
+May I resize the photo proportionally, crop a little excess space around the bike and convert the file format for web display? Could you confirm whether you own those rights, what credit or link you require and whether there are any fees, usage limits or expiration dates? I'd also appreciate confirmation of the exact model year and trim shown.
 
 Thanks,  
 David
 
 ## Processing and release
 
-Keep originals out of public directories. Follow [Endurance](ENDURANCE.md) for composition and metadata. Save approved images only, run `node scripts/check-photos.mjs`, then review each card with one, two, three and four bikes selected. Compare each card against its original at desktop and mobile widths. Verify the full frame, original aspect ratio, unobstructed subject and credit links. Allow only proportional resizing. If the composition is unsuitable, find a different photograph instead of cropping or retouching it.
+Keep originals out of public directories. Follow [Endurance](ENDURANCE.md) for composition and metadata. Save approved images only, run `node scripts/check-photos.mjs`, then review each card with one, two, three and four bikes selected. Compare each card against its original at desktop and mobile widths. Verify the full bike, natural proportions, image quality and credit links. Allow proportional resizing, light cropping of excess margins for consistent framing, and format conversion. Preserve the original files and keep the entire motorcycle visible. Do not alter the bike, colors, shadows or background.
 

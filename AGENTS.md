@@ -81,6 +81,6 @@ Moto Specs aims to become the premium worldwide motorcycle specification and com
 
 Only real, licensed photos of the exact year and trim. Follow ENDURANCE.md and PHOTO_SOURCING.md. Keep the site owner-only until all 18 are approved. Run node scripts/check-photos.mjs before a public build. Never use MOTO_PRIVATE_REVIEW for public deployment.
 
-Resize proportionally only. Preserve the entire original photograph, including its margins and background. Never crop the file or the displayed frame, retouch, mirror, filter, remove backgrounds or change the format. Apply [the photography standard](ENDURANCE.md#photography) to private and public builds.
+Allow proportional resizing, light cropping of excess margins for consistent framing, and format conversion. Preserve the original files and keep the entire motorcycle visible. Do not alter the bike, colors, shadows or background. Apply [the photography standard](ENDURANCE.md#photography) to private and public builds.
 
 Keep All Specs below the key specs and open the additional sections underneath.

@@ -8,17 +8,18 @@ Highlight the highest power, torque, ground clearance, fuel capacity and compara
 
 ## Photography
 
-**Proportional resizing is the only permitted visual change.** Apply this rule to private previews, public pages, thumbnails and portfolio images. It supersedes all previous cropping instructions.
+**Resize proportionally, crop lightly for consistency and convert file formats as needed.** These rules apply to previews, public pages, thumbnails and portfolio images.
 
-- Preserve the original file and its JPEG, PNG or WebP format. Keep the full composition, margins, aspect ratio, background, transparency, shadows, colors, orientation and markings.
-- Do not crop, stretch, flip, rotate, retouch, recolor, sharpen, filter, remove backgrounds, add overlays or reconstruct any portion of a photograph. This applies both to file processing and on-screen framing.
-- Center the complete image with `object-fit: contain`. Use consistent card dimensions and allow empty space when aspect ratios differ. Avoid `cover`, clipping, zoom and per-bike crop offsets.
-- Prefer licensed side profiles of the correct year and trim, facing right when available. Choose another source if the original framing is unsuitable. Never hotlink.
-- Check the full image against the original at desktop and phone widths with one to four bikes. Confirm that controls do not cover the motorcycle and no edges are lost.
+- Keep the original file unchanged. Use a separate copy for any edits and follow the license terms.
+- Trim only excess space around the bike. Keep both wheels, mirrors, controls, accessories, shadows and required credits intact. Leave breathing room on every side. If a tighter crop would cut into the subject, accept extra space.
+- Convert between JPEG, PNG and WebP when useful for delivery. Preserve color, detail and any existing transparency. Check for visible compression artifacts.
+- Preserve proportions and the original background. Do not stretch, mirror, rotate, retouch, recolor, sharpen, filter, remove backgrounds, add overlays or reconstruct image content.
+- Center the prepared image with `object-fit: contain`. Avoid automatic cropping with `cover`. Check one to four bikes at desktop and phone widths against the originals.
+- Prefer licensed side profiles of the correct year and trim, facing right when available. Never hotlink.
 
 Only real licensed photographs are eligible. Do not publish AI imagery, renders or silhouettes. Private review may display unapproved candidate photos with a review notice. Missing candidates show “Photo pending”. See [photo sourcing](PHOTO_SOURCING.md) for leads and outreach.
 
-Store only cleared JPEG, PNG or WebP originals at public/bikes/<slug>.<extension>. Record the filename including extension in the file field. In src/data/photos.json key the review by catalog slug. Include kind (photograph), creator, license, source, permissionEvidence (non-sensitive reference only), reviewedOn (YYYY-MM-DD), sha256 of the approved file, variantConfirmed, portfolioWebUse, approved and creditRequired. Set boolean fields explicitly. Include the final public credit and optional HTTPS creditUrl. Keep terms and evidence private. A reviewer must confirm attribution, duration, allowed edits and distribution rights. The script checks recorded approval and file integrity, not legal rights.
+Store only cleared JPEG, PNG or WebP delivery files at public/bikes/<slug>.<extension>. Record the filename including extension in the file field. In src/data/photos.json key the review by catalog slug. Include kind (photograph), creator, license, source, permissionEvidence (non-sensitive reference only), reviewedOn (YYYY-MM-DD), sha256 of the final approved delivery file, variantConfirmed, portfolioWebUse, approved and creditRequired. Set boolean fields explicitly. Include the final public credit and optional HTTPS creditUrl. Keep terms and evidence private. A reviewer must confirm attribution, duration, allowed edits and distribution rights. The script checks recorded approval and file integrity, not legal rights.
 
 ## Release
 
