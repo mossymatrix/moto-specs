@@ -31,6 +31,10 @@ Start each data pass with the [collection guide](src/data/DATA_COLLECTION.md) an
 - Use KTM Nordic launch power and torque, manual tire markings and Ducati MY21 base-model trail in mm. Use the published weight without fuel when wet or curb weight is unavailable. The 790 Adventure uses 203 kg, RC 390 uses 158 kg and 701 Enduro uses 146 kg. Label these values in comparisons, ratios and charts.
 - Reviewed sources across all 18 at varying depth. Field-by-field sign-off remains open. Prioritize remaining secondary evidence, especially the US Tiger 900 GT table, Street Triple S precision, BMW package and speed claims, and the new Panigale figures against a factory archive. Keep unresolved figures unknown.
 
+## Catalog audit follow-up
+
+See the [18-bike audit](src/data/CATALOG_AUDIT.md) for coverage, evidence and unresolved conflicts. Power now covers 16 motorcycles, torque 17 and power-to-weight 14. The chart regression test uses explicit missing data so it remains valid when more ratings become available.
+
 ## Last verification
 
 GitHub connector file checkout (direct clone unavailable). npm ci, publication validation (18), 37 tests across three retrieved suites, lint and production build passed. Checked comparison formatting for all records in both presets and weight fallback labels on the three affected bikes. Browser interaction and full repository file inventory unverified.
@@ -42,7 +46,7 @@ GitHub connector file checkout (direct clone unavailable). npm ci, publication v
    - npm test
    - npm run lint
    - npm run build
-2. Review the existing 18 records using the broader international-source policy. Continue the evidence review above. Check every populated field against accessible exact-year/variant sources; resolve conflicting values and remove unsupported ones. Current verification flags are not proof of factual accuracy. Do not expand indiscriminately before review.
+2. Follow up on the unresolved entries in the catalog audit. Check every populated field against accessible exact-year/variant sources; resolve conflicting values and remove unsupported ones. Current verification flags are not proof of factual accuracy. Do not expand indiscriminately before review.
 3. Refine the comparison table to expose more of the existing nested specifications in sensible groups without crowding the homepage. Discuss design with user first.
 4. Improve charts, unit preferences (persistence and optional per-group choices), search, responsive behavior, accessibility and theme contrast.
 5. Plan individual motorcycle detail pages and SEO-friendly routes, then expand coverage around useful comparison groups and search demand. Branding, launch and monetization later.

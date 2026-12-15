@@ -35,9 +35,16 @@ test("charts omit unknown values, preserve order and label units", () => {
   assert.equal(result.data.length, 2);
   assert.ok(Math.abs(result.data[0].value - 452) < 1e-9);
   assert.ok(Math.abs(result.data[1].value - 456.2) < 1e-9);
-  const missing = buildChartData([tenere, klr], power);
+  const unknown = { ...klr, performance: { ...klr.performance, power_kw: null } };
+  const known = { ...tenere, performance: { ...tenere.performance, power_kw: 54 } };
+  const mixed = buildChartData([unknown, known], power, "metric");
+  assert.deepEqual(mixed.data.map(entry => entry.value), [54]);
+  assert.match(mixed.data[0].name, /^2\. Yamaha/);
+  assert.equal(mixed.missing.length, 1);
+  assert.match(mixed.missing[0], /KLR 650/);
+  const missing = buildChartData([unknown], power);
   assert.equal(missing.data.length, 0);
-  assert.equal(missing.missing.length, 2);
+  assert.equal(missing.missing.length, 1);
   assert.equal(buildChartData([klr], weight, "metric").unit, "kg");
 });
 test("all records format without undefined, NaN or Infinity", () => {

@@ -20,8 +20,8 @@
       "bore_mm": 100,
       "stroke_mm": 83,
       "compression_ratio": 9.8,
-      "valvetrain": "DOHC",
-      "cooling": null,
+      "valvetrain": "DOHC, four valves",
+      "cooling": "liquid",
       "lubrication": null,
       "induction": "fuel_injected",
       "induction_details": "40 mm throttle body",
@@ -39,7 +39,7 @@
     },
     "transmission": {
       "type": "manual",
-      "gearbox": null,
+      "gearbox": "Return shift",
       "gears": 5,
       "clutch": "Wet multi-plate",
       "drive": "chain",
@@ -100,7 +100,7 @@
     },
     "verification": {
       "status": "verified",
-      "verified_on": "2026-12-06",
+      "verified_on": "2026-12-15",
       "sources": [
         {
           "id": "s1",
@@ -108,7 +108,7 @@
           "title": "2023 KLR 650 US specification sheet",
           "url": "https://www.kawasaki.com/en-us/products/ProductSpecSheetPDF/2023-klr650",
           "locator": "Page 1",
-          "accessed_on": "2026-12-06"
+          "accessed_on": "2026-12-15"
         },
         {
           "id": "s2",
@@ -117,6 +117,14 @@
           "url": "https://content2.kawasaki.com/ContentStorage/KMC/PressReleases/719/6688f161-3256-45c3-a6ab-37f21b4f85aa.pdf",
           "locator": "Page 4, Dual-Sport",
           "accessed_on": "2026-12-06"
+        },
+        {
+          "id": "s3",
+          "title": "Cycle World — 2023 KLR650 family",
+          "kind": "other",
+          "url": "https://www.cycleworld.com/story/bikes/kawasaki-klr650-s-2023/",
+          "locator": "Shared engine across all 2023 KLR650 models",
+          "accessed_on": "2026-12-15"
         }
       ],
       "evidence": [
@@ -249,9 +257,9 @@
         {
           "field": "/engine/valvetrain",
           "source_ids": [
-            "s1"
+            "s3"
           ],
-          "original_value": "DOHC",
+          "original_value": "DOHC, four valves",
           "original_unit": null,
           "notes": null
         },
@@ -552,6 +560,24 @@
           "original_value": 57.7,
           "original_unit": "in",
           "notes": "Windscreen high; low 56.3 in"
+        },
+        {
+          "field": "/engine/cooling",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": "liquid",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/gearbox",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Return shift",
+          "original_unit": null,
+          "notes": null
         }
       ],
       "notes": "US standard non-ABS model. Screen height recorded in high position. Peak power and dry weight not provided by consulted sources. Category mapped to dual_sport."
@@ -580,24 +606,24 @@
       "compression_ratio": 11.5,
       "valvetrain": "DOHC, 8 valves",
       "cooling": "liquid",
-      "lubrication": null,
+      "lubrication": "Wet sump",
       "induction": "fuel_injected",
       "induction_details": null,
-      "ignition": null,
-      "starting": null,
+      "ignition": "TCI",
+      "starting": "Electric",
       "exhaust": null,
       "emissions": null
     },
     "performance": {
-      "power_kw": null,
-      "power_rpm": null,
-      "torque_nm": null,
-      "torque_rpm": null,
+      "power_kw": 54,
+      "power_rpm": 9000,
+      "torque_nm": 68,
+      "torque_rpm": 6500,
       "top_speed_kph": null
     },
     "transmission": {
-      "type": null,
-      "gearbox": null,
+      "type": "manual",
+      "gearbox": "Constant mesh",
       "gears": 6,
       "clutch": "Wet multi-plate",
       "drive": "chain",
@@ -606,7 +632,7 @@
       "quick_shifter": null
     },
     "chassis": {
-      "frame": null,
+      "frame": "Steel backbone, double cradle",
       "wheelbase_mm": 1595.12,
       "rake_deg": 27,
       "trail_mm": 104.13999999999999
@@ -658,7 +684,7 @@
     },
     "verification": {
       "status": "verified",
-      "verified_on": "2026-12-06",
+      "verified_on": "2026-12-15",
       "sources": [
         {
           "id": "s1",
@@ -666,7 +692,7 @@
           "title": "2023 Ténéré 700 US specifications",
           "url": "https://www.yamahamotorsports.com/models/23-tenere-700/specs",
           "locator": "Engine, chassis, dimensions",
-          "accessed_on": "2026-12-06"
+          "accessed_on": "2026-12-15"
         },
         {
           "id": "s2",
@@ -675,6 +701,14 @@
           "url": "https://www.yamahamotorsports.com/models/23-tenere-700",
           "locator": "Engine and adventure model overview",
           "accessed_on": "2026-12-06"
+        },
+        {
+          "id": "s3",
+          "title": "Yamaha 2023 Ténéré 700 UK fact sheet",
+          "kind": "manufacturer",
+          "url": "https://cdn2.yamaha-motor.eu/prod/product-assets/2023/XTZ700/Factsheets/2023-XTZ700_en-GB.pdf#page=4",
+          "locator": "Page 4, standard 689 cc engine and chassis",
+          "accessed_on": "2026-12-15"
         }
       ],
       "evidence": [
@@ -1064,9 +1098,99 @@
           "original_value": 4.2,
           "original_unit": "US gal",
           "notes": null
+        },
+        {
+          "field": "/performance/power_kw",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": 54,
+          "original_unit": "kW",
+          "notes": "Full-output UK rating for the matching 689 cc twin. No US output claim."
+        },
+        {
+          "field": "/performance/power_rpm",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": 9000,
+          "original_unit": "rpm",
+          "notes": "Full-output UK rating for the matching 689 cc twin. No US output claim."
+        },
+        {
+          "field": "/performance/torque_nm",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": 68,
+          "original_unit": "Nm",
+          "notes": "Full-output UK rating for the matching 689 cc twin. No US output claim."
+        },
+        {
+          "field": "/performance/torque_rpm",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": 6500,
+          "original_unit": "rpm",
+          "notes": "Full-output UK rating for the matching 689 cc twin. No US output claim."
+        },
+        {
+          "field": "/engine/lubrication",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": "Wet sump",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/ignition",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": "TCI",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/starting",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": "Electric",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/gearbox",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": "Constant mesh",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/chassis/frame",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": "Steel backbone, double cradle",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/type",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "manual",
+          "original_unit": null,
+          "notes": "Classification from rider-operated clutch and stepped gearbox. A quickshifter does not change the gearbox type."
         }
       ],
-      "notes": "US standard model. Peak power, torque and dry weight not listed in US specification page."
+      "notes": "US standard model. UK full-output rating used for shared engine, matching displacement, bore, stroke and compression. US chassis dimensions and wet weight retained."
     }
   },
   {
@@ -1108,10 +1232,10 @@
       "top_speed_kph": null
     },
     "transmission": {
-      "type": null,
+      "type": "manual",
       "gearbox": null,
       "gears": 6,
-      "clutch": null,
+      "clutch": "Assist and slipper",
       "drive": "chain",
       "final_drive": "Sealed chain",
       "gear_ratios": null,
@@ -1186,7 +1310,7 @@
           "title": "2023 Kawasaki Ninja lineup announcement",
           "url": "https://content2.kawasaki.com/ContentStorage/KMC/PressReleases/719/f4ae6ba4-cf53-4aa2-9d03-59034e7c7b60.pdf",
           "locator": "Sport model introduction",
-          "accessed_on": "2026-12-06"
+          "accessed_on": "2026-12-15"
         },
         {
           "id": "s3",
@@ -1202,6 +1326,22 @@
           "kind": "other",
           "url": "https://www.columbiapowersports.com/Parts/Parts-Finder/kawasaki/motorcycles/2023/ninja-400-ex400hpfnl/tires/db8b8844-9322-4f3d-9408-48b193f82940",
           "locator": "Tires, rear part 41009-0774",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s5",
+          "title": "Kawasaki Poland 2023 range",
+          "kind": "manufacturer",
+          "url": "https://storage.kawasaki.eu/repository/pl/pl-PL/Cenniki/Katalog_Kawasaki_2023.pdf#page=6",
+          "locator": "Page 6, Ninja 400 A2, 399 cc",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s6",
+          "title": "webBikeWorld — Kawasaki Ninja 400",
+          "kind": "other",
+          "url": "https://www.webbikeworld.com/kawasaki-ninja-400/",
+          "locator": "Power and torque summary and 2023 text",
           "accessed_on": "2026-12-15"
         }
       ],
@@ -1611,9 +1751,27 @@
           "original_value": "150/60R17 66H",
           "original_unit": null,
           "notes": "Factory parts catalog resolves conflicting 150/70 designation in some sales listings."
+        },
+        {
+          "field": "/transmission/clutch",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "Assist and slipper",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/type",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "manual",
+          "original_unit": null,
+          "notes": "Classification from rider-operated clutch and stepped gearbox. A quickshifter does not change the gearbox type."
         }
       ],
-      "notes": "US non-ABS variant. Rear tire confirmed using factory parts catalog. Peak power, torque and dry weight remain unknown."
+      "notes": "US non-ABS. Rear tire from exact-model parts fiche. European A2 output 33.4 kW and 37 Nm is not confirmed for this US variant. Secondary torque listings disagree (27 vs 28 lb-ft)."
     }
   },
   {
@@ -1648,10 +1806,10 @@
       "emissions": null
     },
     "performance": {
-      "power_kw": null,
-      "power_rpm": null,
-      "torque_nm": null,
-      "torque_rpm": null,
+      "power_kw": 75,
+      "power_rpm": 7500,
+      "torque_nm": 105,
+      "torque_rpm": 6250,
       "top_speed_kph": null
     },
     "transmission": {
@@ -1665,7 +1823,7 @@
       "quick_shifter": null
     },
     "chassis": {
-      "frame": null,
+      "frame": "Semi-double cradle",
       "wheelbase_mm": 1574.8,
       "rake_deg": 27,
       "trail_mm": 113
@@ -1675,8 +1833,8 @@
       "rear": "Pro-Link Showa shock",
       "front_travel_mm": 231.14,
       "rear_travel_mm": 220.97999999999996,
-      "front_adjustability": null,
-      "rear_adjustability": null
+      "front_adjustability": "Preload and damping",
+      "rear_adjustability": "Hydraulic preload and rebound"
     },
     "brakes": {
       "front": "Dual 310 mm discs; four-piston calipers",
@@ -1705,9 +1863,16 @@
       "battery_capacity_kwh": null
     },
     "features": {
-      "traction_control": null,
-      "riding_modes": null,
-      "cruise_control": null
+      "traction_control": true,
+      "riding_modes": [
+        "Tour",
+        "Urban",
+        "Gravel",
+        "Off-Road",
+        "User 1",
+        "User 2"
+      ],
+      "cruise_control": true
     },
     "maintenance": {
       "engine_oil": null,
@@ -1717,7 +1882,7 @@
     },
     "verification": {
       "status": "verified",
-      "verified_on": "2026-12-06",
+      "verified_on": "2026-12-15",
       "sources": [
         {
           "id": "s1",
@@ -1734,6 +1899,30 @@
           "url": "https://ultimatemotorcycling.com/2023/10/05/2024-honda-crf1100l-africa-twin-first-look-10-euro-fast-facts/",
           "locator": "US 2023 model availability",
           "accessed_on": "2026-12-06"
+        },
+        {
+          "id": "s3",
+          "title": "Honda Europe — 22YM CRF1100L Africa Twin",
+          "kind": "manufacturer",
+          "url": "https://hondanews.eu/eu/en/motorcycles/media/pressreleases/341394/22ym-crf1100l-africa-twin",
+          "locator": "Section 3.2 Engine, standard Africa Twin",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s4",
+          "title": "Total Motorcycle — 2022 Africa Twin",
+          "kind": "other",
+          "url": "https://www.totalmotorcycle.com/motorcycles/2022/2022-honda-africa-twin",
+          "locator": "Engine, electronics and riding modes",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s5",
+          "title": "Honda Europe 22YM Africa Twin technical table",
+          "kind": "manufacturer",
+          "url": "https://hondanews.eu/eu/lt/motorcycles/media/pressreleases/341394/22ym-crf1100l-africa-twin",
+          "locator": "Frame and Showa suspension, standard model",
+          "accessed_on": "2026-12-15"
         }
       ],
       "evidence": [
@@ -2159,9 +2348,103 @@
           "original_value": 5,
           "original_unit": "US gal",
           "notes": null
+        },
+        {
+          "field": "/performance/power_kw",
+          "source_ids": [
+            "s3",
+            "s4"
+          ],
+          "original_value": 75,
+          "original_unit": "kW",
+          "notes": "Honda European output for the matching 1084 cc standard engine. Peak speeds from Honda."
+        },
+        {
+          "field": "/performance/power_rpm",
+          "source_ids": [
+            "s3",
+            "s4"
+          ],
+          "original_value": 7500,
+          "original_unit": "rpm",
+          "notes": "Honda European output for the matching 1084 cc standard engine. Peak speeds from Honda."
+        },
+        {
+          "field": "/performance/torque_nm",
+          "source_ids": [
+            "s3",
+            "s4"
+          ],
+          "original_value": 105,
+          "original_unit": "Nm",
+          "notes": "Honda European output for the matching 1084 cc standard engine. Peak speeds from Honda."
+        },
+        {
+          "field": "/performance/torque_rpm",
+          "source_ids": [
+            "s3",
+            "s4"
+          ],
+          "original_value": 6250,
+          "original_unit": "rpm",
+          "notes": "Honda European output for the matching 1084 cc standard engine. Peak speeds from Honda."
+        },
+        {
+          "field": "/features/traction_control",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": true,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/features/cruise_control",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": true,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/features/riding_modes",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": "Tour, Urban, Gravel, Off-Road, User 1, User 2",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/chassis/frame",
+          "source_ids": [
+            "s5"
+          ],
+          "original_value": "Semi-double cradle",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/suspension/front_adjustability",
+          "source_ids": [
+            "s5"
+          ],
+          "original_value": "Preload and damping",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/suspension/rear_adjustability",
+          "source_ids": [
+            "s5"
+          ],
+          "original_value": "Hydraulic preload and rebound",
+          "original_unit": null,
+          "notes": null
         }
       ],
-      "notes": "Replaces unconfirmed 2023 US entry with documented 2022 US standard manual. Standard seat high 34.3 in; low 33.5 in. US peak power and torque not published in consulted sheet."
+      "notes": "Standard manual, US dimensions and curb weight. European 22YM shared-engine rating, not a US dyno result. Standard high seat 34.3 in, low 33.5 in."
     }
   },
   {
@@ -2196,19 +2479,19 @@
       "emissions": null
     },
     "performance": {
-      "power_kw": null,
-      "power_rpm": null,
-      "torque_nm": null,
-      "torque_rpm": null,
+      "power_kw": 52,
+      "power_rpm": 8800,
+      "torque_nm": 62,
+      "torque_rpm": 6300,
       "top_speed_kph": null
     },
     "transmission": {
-      "type": null,
+      "type": "manual",
       "gearbox": "Constant mesh",
       "gears": 6,
       "clutch": "Wet multiplate",
       "drive": "chain",
-      "final_drive": null,
+      "final_drive": "15T/47T",
       "gear_ratios": null,
       "quick_shifter": null
     },
@@ -2221,8 +2504,8 @@
     "suspension": {
       "front": "43 mm telescopic fork",
       "rear": "Link-type shock",
-      "front_travel_mm": null,
-      "rear_travel_mm": null,
+      "front_travel_mm": 150,
+      "rear_travel_mm": 159,
       "front_adjustability": "Spring preload",
       "rear_adjustability": "Spring preload and rebound"
     },
@@ -2265,7 +2548,7 @@
     },
     "verification": {
       "status": "verified",
-      "verified_on": "2026-12-06",
+      "verified_on": "2026-12-15",
       "sources": [
         {
           "id": "s1",
@@ -2273,7 +2556,7 @@
           "title": "2023 V-Strom 650/XT global specifications",
           "url": "https://www.globalsuzuki.com/motorcycle/smgs/products/2023v-strom650_xt/",
           "locator": "Standard 650 column and features",
-          "accessed_on": "2026-12-06"
+          "accessed_on": "2026-12-15"
         },
         {
           "id": "s2",
@@ -2289,7 +2572,31 @@
           "title": "2023 Suzuki V-Strom 650 US specifications",
           "url": "https://www.totalmotorcycle.com/motorcycles/2023/2023-suzuki-vstrom-650",
           "locator": "US specification section",
-          "accessed_on": "2026-12-06"
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s4",
+          "title": "Suzuki Germany 2023 model range",
+          "kind": "manufacturer",
+          "url": "https://presse.suzuki.de/cms/api/delivery/file/portal_1/page_66/widget_18659/de/Suzuki_Gesamtbroschuere_Modelle_2023.original.original.original.pdf#page=10",
+          "locator": "Page 10, V-Strom 650/XT unrestricted engine, base chassis",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s5",
+          "title": "2023 Suzuki V-Strom 650 dealer specifications",
+          "kind": "other",
+          "url": "https://www.morgantownpowersports.com/new-models/2023-suzuki-v-strom-650-28944241b",
+          "locator": "Standard model, suspension travel and transmission",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s6",
+          "title": "Suzuki Germany V-Strom 650 press kit",
+          "kind": "manufacturer",
+          "url": "https://presse.suzuki.de/motorrad/v-strom-650/pressemappe",
+          "locator": "Suspension travel, corroboration of year-specific data",
+          "accessed_on": "2026-12-15"
         }
       ],
       "evidence": [
@@ -2557,7 +2864,8 @@
         {
           "field": "/suspension/front",
           "source_ids": [
-            "s1"
+            "s1",
+            "s4"
           ],
           "original_value": "43 mm telescopic fork",
           "original_unit": null,
@@ -2593,7 +2901,8 @@
         {
           "field": "/brakes/front",
           "source_ids": [
-            "s1"
+            "s1",
+            "s4"
           ],
           "original_value": "Dual 310 mm discs",
           "original_unit": null,
@@ -2602,7 +2911,8 @@
         {
           "field": "/brakes/rear",
           "source_ids": [
-            "s1"
+            "s1",
+            "s4"
           ],
           "original_value": "260 mm disc",
           "original_unit": null,
@@ -2702,7 +3012,8 @@
           "field": "/weight_capacity/wet_weight_kg",
           "source_ids": [
             "s1",
-            "s3"
+            "s3",
+            "s4"
           ],
           "original_value": 213,
           "original_unit": "kg",
@@ -2725,9 +3036,85 @@
           "original_value": true,
           "original_unit": null,
           "notes": null
+        },
+        {
+          "field": "/performance/power_kw",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": 52,
+          "original_unit": "kW",
+          "notes": "German unrestricted 645 cc rating. Same engine dimensions and model year. Excludes 35 kW restriction."
+        },
+        {
+          "field": "/performance/power_rpm",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": 8800,
+          "original_unit": "rpm",
+          "notes": "German unrestricted 645 cc rating. Same engine dimensions and model year. Excludes 35 kW restriction."
+        },
+        {
+          "field": "/performance/torque_nm",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": 62,
+          "original_unit": "Nm",
+          "notes": "German unrestricted 645 cc rating. Same engine dimensions and model year. Excludes 35 kW restriction."
+        },
+        {
+          "field": "/performance/torque_rpm",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": 6300,
+          "original_unit": "rpm",
+          "notes": "German unrestricted 645 cc rating. Same engine dimensions and model year. Excludes 35 kW restriction."
+        },
+        {
+          "field": "/transmission/final_drive",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "15T/47T",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/type",
+          "source_ids": [
+            "s1",
+            "s3",
+            "s5"
+          ],
+          "original_value": "manual",
+          "original_unit": null,
+          "notes": "Classification from rider-operated clutch and stepped gearbox. A quickshifter does not change the gearbox type."
+        },
+        {
+          "field": "/suspension/front_travel_mm",
+          "source_ids": [
+            "s5",
+            "s6"
+          ],
+          "original_value": 150,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/suspension/rear_travel_mm",
+          "source_ids": [
+            "s5",
+            "s6"
+          ],
+          "original_value": 159,
+          "original_unit": "mm",
+          "notes": null
         }
       ],
-      "notes": "US standard cast-wheel model, not XT. Global 2023 dimensions corroborated by US year-specific table. US peak power and torque withheld; US table does not report them."
+      "notes": "US cast-wheel 650. German MY23 brochure separates 213 kg base from 216 kg XT and supplies shared unrestricted output. Retain 6300 rpm from dated table."
     }
   },
   {
@@ -2769,13 +3156,20 @@
       "top_speed_kph": null
     },
     "transmission": {
-      "type": null,
+      "type": "manual",
       "gearbox": null,
       "gears": 6,
       "clutch": "Power-assist slipper clutch",
       "drive": "chain",
       "final_drive": "520 X-ring chain",
-      "gear_ratios": null,
+      "gear_ratios": [
+        2.8461538461538463,
+        2,
+        1.55,
+        1.2727272727272727,
+        1.0833333333333333,
+        0.9565217391304348
+      ],
       "quick_shifter": false
     },
     "chassis": {
@@ -2821,7 +3215,11 @@
     },
     "features": {
       "traction_control": true,
-      "riding_modes": null,
+      "riding_modes": [
+        "Street",
+        "Rain",
+        "Offroad"
+      ],
       "cruise_control": null
     },
     "maintenance": {
@@ -2871,7 +3269,7 @@
           "kind": "manual",
           "title": "2023 KTM 790 Adventure owner’s manual",
           "url": "https://www.notice-facile.com/en/manual/3137956/ktm%2B790-adventure-2023",
-          "locator": "Chapter 23, engine, chassis, tires and suspension",
+          "locator": "Ride Mode menu and chapter 23, technical data",
           "accessed_on": "2026-12-15"
         }
       ],
@@ -3231,7 +3629,8 @@
         {
           "field": "/features/traction_control",
           "source_ids": [
-            "s1"
+            "s1",
+            "s5"
           ],
           "original_value": true,
           "original_unit": null,
@@ -3387,6 +3786,33 @@
           "original_value": 203,
           "original_unit": "kg",
           "notes": "KTM technical sheet lists 203 kg without fuel. The manual gives approximately 200 kg."
+        },
+        {
+          "field": "/features/riding_modes",
+          "source_ids": [
+            "s5"
+          ],
+          "original_value": "Street, Rain, Offroad",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/gear_ratios",
+          "source_ids": [
+            "s5"
+          ],
+          "original_value": "13:37 17:34 20:31 22:28 24:26 23:22",
+          "original_unit": "tooth pairs",
+          "notes": "Input:output pairs. Reduction = output teeth divided by input teeth."
+        },
+        {
+          "field": "/transmission/type",
+          "source_ids": [
+            "s5"
+          ],
+          "original_value": "manual",
+          "original_unit": null,
+          "notes": "Classification from rider-operated clutch and stepped gearbox. A quickshifter does not change the gearbox type."
         }
       ],
       "notes": "International 2023 launch specification replaces retired 2024 US development record de4a3cb6-24c1-4236-8b96-4e595d13b43e. KTM launch torque 88 Nm; Argentina page 87 Nm. Nordic release explicitly reports 69.9 kW. Use manual tire markings, including radial rear construction."
@@ -3431,8 +3857,8 @@
       "top_speed_kph": 201.168
     },
     "transmission": {
-      "type": null,
-      "gearbox": null,
+      "type": "manual",
+      "gearbox": "Constant mesh",
       "gears": 6,
       "clutch": "Wet multiplate anti-hop",
       "drive": "chain",
@@ -3452,7 +3878,7 @@
       "front_travel_mm": 204,
       "rear_travel_mm": 219,
       "front_adjustability": null,
-      "rear_adjustability": "Hydraulic preload and rebound"
+      "rear_adjustability": "Dynamic ESA electronic damping"
     },
     "brakes": {
       "front": "Dual 305 mm discs, two-piston calipers",
@@ -3481,9 +3907,9 @@
       "battery_capacity_kwh": null
     },
     "features": {
-      "traction_control": null,
+      "traction_control": true,
       "riding_modes": null,
-      "cruise_control": null
+      "cruise_control": false
     },
     "maintenance": {
       "engine_oil": null,
@@ -3493,7 +3919,7 @@
     },
     "verification": {
       "status": "verified",
-      "verified_on": "2026-12-06",
+      "verified_on": "2026-12-15",
       "sources": [
         {
           "id": "s1",
@@ -3501,15 +3927,15 @@
           "title": "2023 BMW F850GS US specifications",
           "url": "https://www.totalmotorcycle.com/motorcycles/2023/2023-bmw-f850gs",
           "locator": "USA technical details",
-          "accessed_on": "2026-12-06"
+          "accessed_on": "2026-12-15"
         },
         {
           "id": "s2",
           "kind": "manufacturer",
           "title": "2023 BMW Motorrad USA model year update guide",
           "url": "https://www.press.bmwgroup.com/usa/article/detail/T0401918EN_US/2023-bmw-motorrad-usa-model-year-update-guide",
-          "locator": "US Premium Package; indexed manufacturer announcement",
-          "accessed_on": "2026-12-06"
+          "locator": "F 850 GS, US Premium Package on standard suspension",
+          "accessed_on": "2026-12-15"
         }
       ],
       "evidence": [
@@ -3814,9 +4240,9 @@
         {
           "field": "/suspension/rear_adjustability",
           "source_ids": [
-            "s1"
+            "s2"
           ],
-          "original_value": "Hydraulic preload and rebound",
+          "original_value": "Dynamic ESA electronic damping",
           "original_unit": null,
           "notes": null
         },
@@ -3963,9 +4389,45 @@
           "original_value": 15,
           "original_unit": "L",
           "notes": null
+        },
+        {
+          "field": "/transmission/gearbox",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Constant mesh",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/features/traction_control",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": true,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/features/cruise_control",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": false,
+          "original_unit": null,
+          "notes": "Optional for the US Premium Package."
+        },
+        {
+          "field": "/transmission/type",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "manual",
+          "original_unit": null,
+          "notes": "Classification from rider-operated clutch and stepped gearbox. A quickshifter does not change the gearbox type."
         }
       ],
-      "notes": "US Premium Package, standard suspension and seat. Year-specific secondary US table used for specifications because archived manufacturer page redirects. US 66 kW and 86 Nm retained rather than European figures."
+      "notes": "US standard seat and suspension with mandatory Premium Package. Dynamic ESA supersedes generic rear shock adjustment. Published payload is for standard equipment. Retain US 66 kW and 86 Nm."
     }
   },
   {
@@ -3983,7 +4445,7 @@
     "engine": {
       "description": null,
       "configuration": "inline triple",
-      "cycle": null,
+      "cycle": "four_stroke",
       "cylinders": 3,
       "displacement_cc": 888,
       "bore_mm": 78,
@@ -3996,23 +4458,23 @@
       "induction_details": null,
       "ignition": null,
       "starting": null,
-      "exhaust": null,
+      "exhaust": "Stainless 3-into-1 system",
       "emissions": null
     },
     "performance": {
       "power_kw": 70,
       "power_rpm": 8750,
-      "torque_nm": 86.7723486912,
+      "torque_nm": 87,
       "torque_rpm": 7250,
       "top_speed_kph": null
     },
     "transmission": {
-      "type": null,
+      "type": "manual",
       "gearbox": null,
       "gears": 6,
       "clutch": "Wet multiplate",
       "drive": "chain",
-      "final_drive": null,
+      "final_drive": "O-ring chain",
       "gear_ratios": null,
       "quick_shifter": null
     },
@@ -4057,9 +4519,14 @@
       "battery_capacity_kwh": null
     },
     "features": {
-      "traction_control": null,
-      "riding_modes": null,
-      "cruise_control": null
+      "traction_control": true,
+      "riding_modes": [
+        "Rain",
+        "Road",
+        "Sport",
+        "Off-Road"
+      ],
+      "cruise_control": true
     },
     "maintenance": {
       "engine_oil": null,
@@ -4069,15 +4536,15 @@
     },
     "verification": {
       "status": "verified",
-      "verified_on": "2026-12-06",
+      "verified_on": "2026-12-15",
       "sources": [
         {
           "id": "s1",
           "kind": "other",
           "title": "2023 Triumph Tiger 900GT US specifications",
           "url": "https://www.totalmotorcycle.com/motorcycles/2023/2023-triumph-tiger-900gt",
-          "locator": "USA technical details",
-          "accessed_on": "2026-12-06"
+          "locator": "GT equipment, riding modes and specifications",
+          "accessed_on": "2026-12-15"
         },
         {
           "id": "s2",
@@ -4086,6 +4553,22 @@
           "url": "https://www.triumphmotorcycles.com/motorcycles/adventure/tiger-900-2023/gt",
           "locator": "Indexed manufacturer MY23 specification page",
           "accessed_on": "2026-12-06"
+        },
+        {
+          "id": "s3",
+          "title": "Triumph New Zealand — Tiger 900 GT MY23",
+          "kind": "manufacturer",
+          "url": "https://www.triumphmotorcycles.co.nz/motorcycles/adventure/tiger-900-2023/gt",
+          "locator": "GT technical specifications and standard equipment",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s4",
+          "title": "1000PS — 2023 Triumph Tiger 900 GT",
+          "kind": "other",
+          "url": "https://www.1000ps.com/en-gb/model/9977/triumph-tiger-900-gt/2023",
+          "locator": "Engine cycle",
+          "accessed_on": "2026-12-15"
         }
       ],
       "evidence": [
@@ -4254,11 +4737,11 @@
         {
           "field": "/performance/torque_nm",
           "source_ids": [
-            "s1"
+            "s3"
           ],
-          "original_value": 64,
-          "original_unit": "lb-ft",
-          "notes": null
+          "original_value": 87,
+          "original_unit": "Nm",
+          "notes": "MY23 GT. Manufacturer metric torque takes precedence over rounded US 64 lb-ft."
         },
         {
           "field": "/performance/torque_rpm",
@@ -4493,9 +4976,72 @@
           "original_value": 20,
           "original_unit": "L",
           "notes": null
+        },
+        {
+          "field": "/features/cruise_control",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": true,
+          "original_unit": null,
+          "notes": "MY23 GT. Manufacturer metric torque takes precedence over rounded US 64 lb-ft."
+        },
+        {
+          "field": "/features/traction_control",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": true,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/final_drive",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "O-ring chain",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/exhaust",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Stainless 3-into-1 system",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/features/riding_modes",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Rain, Road, Sport, Off-Road",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/type",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "manual",
+          "original_unit": null,
+          "notes": "Classification from rider-operated clutch and stepped gearbox. A quickshifter does not change the gearbox type."
+        },
+        {
+          "field": "/engine/cycle",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": "four_stroke",
+          "original_unit": null,
+          "notes": null
         }
       ],
-      "notes": "GT, not GT Pro or GT Low. Manufacturer archive indexed but inaccessible in full; year-specific US secondary table provides specifications. Dry weight only; wet weight unknown."
+      "notes": "Standard GT only. Manufacturer lists 87 Nm at 7250 rpm. Manufacturer reports dry weight only. Width measured at handlebars."
     }
   },
   {
@@ -4526,7 +5072,7 @@
       "induction_details": "53 mm throttle bodies, ride-by-wire",
       "ignition": null,
       "starting": null,
-      "exhaust": null,
+      "exhaust": "Stainless single muffler with catalyst",
       "emissions": null
     },
     "performance": {
@@ -4537,17 +5083,24 @@
       "top_speed_kph": null
     },
     "transmission": {
-      "type": null,
+      "type": "manual",
       "gearbox": null,
       "gears": 6,
       "clutch": "Hydraulic wet multiplate slipper clutch",
       "drive": "chain",
       "final_drive": "15T/43T chain",
-      "gear_ratios": null,
+      "gear_ratios": [
+        2.466666666666667,
+        1.7647058823529411,
+        1.4,
+        1.1818181818181819,
+        1.0434782608695652,
+        0.9583333333333334
+      ],
       "quick_shifter": false
     },
     "chassis": {
-      "frame": null,
+      "frame": "Tubular steel trellis",
       "wheelbase_mm": 1594,
       "rake_deg": 25,
       "trail_mm": 106
@@ -4594,8 +5147,8 @@
     "maintenance": {
       "engine_oil": null,
       "spark_plug": null,
-      "service_interval_km": null,
-      "service_interval_months": null
+      "service_interval_km": 15000,
+      "service_interval_months": 12
     },
     "verification": {
       "status": "verified",
@@ -4614,7 +5167,7 @@
           "title": "Ducati Multistrada 950 MY21 brochure",
           "kind": "manufacturer",
           "url": "https://downloads.ctfassets.net/x7j9qwvpvr5s/5cK1BHgBeGGiSpYwDVjzSO/820b138333815e8669d94628a7d591bf/Brochure_MY21_Multistrada_950_ENG.pdf",
-          "locator": "Pages 34–36, base 950 column and Euro 5 footnote",
+          "locator": "Pages 34–36 including base 950, Euro 5 footnote and maintenance",
           "accessed_on": "2026-12-15"
         }
       ],
@@ -5087,6 +5640,60 @@
           "original_value": false,
           "notes": null,
           "original_unit": null
+        },
+        {
+          "field": "/chassis/frame",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "Tubular steel trellis",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/exhaust",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "Stainless single muffler with catalyst",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/maintenance/service_interval_km",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 15000,
+          "original_unit": "km",
+          "notes": null
+        },
+        {
+          "field": "/maintenance/service_interval_months",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 12,
+          "original_unit": "months",
+          "notes": null
+        },
+        {
+          "field": "/transmission/gear_ratios",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "37:15 30:17 28:20 26:22 24:23 23:24",
+          "original_unit": "tooth pairs",
+          "notes": "Driven:driving pairs, ordered from first to sixth."
+        },
+        {
+          "field": "/transmission/type",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "manual",
+          "original_unit": null,
+          "notes": "Classification from rider-operated clutch and stepped gearbox. A quickshifter does not change the gearbox type."
         }
       ],
       "notes": "Base 950 with cast wheels. Quickshifter optional. US record retains 96 Nm at 7750 rpm. Brochure lists 94 Nm at 6750 rpm for Euro 5 countries."
@@ -5110,16 +5717,16 @@
       "cycle": "four_stroke",
       "cylinders": 2,
       "displacement_cc": 659,
-      "bore_mm": null,
-      "stroke_mm": null,
-      "compression_ratio": null,
+      "bore_mm": 81,
+      "stroke_mm": 63.93,
+      "compression_ratio": 13.5,
       "valvetrain": "DOHC, four valves per cylinder",
       "cooling": "liquid",
-      "lubrication": null,
-      "induction": null,
+      "lubrication": "Wet sump",
+      "induction": "fuel_injected",
       "induction_details": "Twin 48 mm throttle bodies, ride-by-wire",
       "ignition": null,
-      "starting": null,
+      "starting": "Electric",
       "exhaust": null,
       "emissions": "Euro 5"
     },
@@ -5131,20 +5738,20 @@
       "top_speed_kph": null
     },
     "transmission": {
-      "type": null,
+      "type": "manual",
       "gearbox": null,
       "gears": 6,
-      "clutch": null,
-      "drive": null,
-      "final_drive": null,
+      "clutch": "Wet multiplate slipper",
+      "drive": "chain",
+      "final_drive": "15T/42T",
       "gear_ratios": null,
-      "quick_shifter": null
+      "quick_shifter": false
     },
     "chassis": {
       "frame": "Steel trellis",
-      "wheelbase_mm": null,
-      "rake_deg": null,
-      "trail_mm": null
+      "wheelbase_mm": 1525,
+      "rake_deg": 26.7,
+      "trail_mm": 113.3
     },
     "suspension": {
       "front": "43 mm Kayaba fork",
@@ -5169,8 +5776,8 @@
       "seat_height_mm": 859.79,
       "seat_height_max_mm": null,
       "ground_clearance_mm": null,
-      "length_mm": null,
-      "width_mm": null,
+      "length_mm": 2220,
+      "width_mm": 965,
       "height_mm": null
     },
     "weight_capacity": {
@@ -5182,7 +5789,12 @@
     },
     "features": {
       "traction_control": true,
-      "riding_modes": null,
+      "riding_modes": [
+        "Urban",
+        "Explore",
+        "Offroad",
+        "Individual"
+      ],
       "cruise_control": true
     },
     "maintenance": {
@@ -5193,7 +5805,7 @@
     },
     "verification": {
       "status": "verified",
-      "verified_on": "2026-12-06",
+      "verified_on": "2026-12-15",
       "sources": [
         {
           "title": "2023 Tuareg 660 USA specification sheet",
@@ -5202,6 +5814,30 @@
           "locator": "Page 1",
           "id": "s1",
           "accessed_on": "2026-12-06"
+        },
+        {
+          "id": "s2",
+          "title": "Total Motorcycle — 2023 Aprilia Tuareg 660",
+          "kind": "other",
+          "url": "https://www.totalmotorcycle.com/motorcycles/2023/2023-aprilia-tuareg-660",
+          "locator": "Technical specifications, engine and dimensions",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s3",
+          "title": "Aprilia Tuareg 660 technical specifications",
+          "kind": "manufacturer",
+          "url": "https://wlassets.aprilia.com/wlassets/aprilia/ph/tech-spec/Tuareg660_EN-%282%29/original/Tuareg660_EN%2B%282%29.pdf?1698305289472=#page=1",
+          "locator": "Shared engine and chassis, corroboration only",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s4",
+          "title": "Aprilia Tuareg 660 2023 brochure",
+          "kind": "manufacturer",
+          "url": "https://koerner-motobikes.de/wp-content/uploads/2023/06/aprilia-tuareg_broschure_2023.pdf#page=14",
+          "locator": "Page 14, equipment and modes",
+          "accessed_on": "2026-12-15"
         }
       ],
       "evidence": [
@@ -5555,9 +6191,175 @@
           "original_value": "Euro 5",
           "original_unit": null,
           "notes": null
+        },
+        {
+          "field": "/engine/bore_mm",
+          "source_ids": [
+            "s2",
+            "s3"
+          ],
+          "original_value": 81,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/engine/stroke_mm",
+          "source_ids": [
+            "s2",
+            "s3"
+          ],
+          "original_value": 63.93,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/engine/compression_ratio",
+          "source_ids": [
+            "s2",
+            "s3"
+          ],
+          "original_value": 13.5,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/starting",
+          "source_ids": [
+            "s2",
+            "s3"
+          ],
+          "original_value": "Electric",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/lubrication",
+          "source_ids": [
+            "s2",
+            "s3"
+          ],
+          "original_value": "Wet sump",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/clutch",
+          "source_ids": [
+            "s2",
+            "s3"
+          ],
+          "original_value": "Wet multiplate slipper",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/drive",
+          "source_ids": [
+            "s2",
+            "s3"
+          ],
+          "original_value": "chain",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/final_drive",
+          "source_ids": [
+            "s2",
+            "s3"
+          ],
+          "original_value": "15T/42T",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/chassis/wheelbase_mm",
+          "source_ids": [
+            "s2",
+            "s3"
+          ],
+          "original_value": 1525,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/chassis/rake_deg",
+          "source_ids": [
+            "s2",
+            "s3"
+          ],
+          "original_value": 26.7,
+          "original_unit": "deg",
+          "notes": null
+        },
+        {
+          "field": "/chassis/trail_mm",
+          "source_ids": [
+            "s2",
+            "s3"
+          ],
+          "original_value": 113.3,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/length_mm",
+          "source_ids": [
+            "s2",
+            "s3"
+          ],
+          "original_value": 2220,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/width_mm",
+          "source_ids": [
+            "s2",
+            "s3"
+          ],
+          "original_value": 965,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/features/riding_modes",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": "Urban, Explore, Offroad, Individual",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/type",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "manual",
+          "original_unit": null,
+          "notes": "Classification from rider-operated clutch and stepped gearbox. A quickshifter does not change the gearbox type."
+        },
+        {
+          "field": "/engine/induction",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": "fuel_injected",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/quick_shifter",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": false,
+          "original_unit": null,
+          "notes": "Listed as an accessory."
         }
       ],
-      "notes": "US model sheet specifies 79 HP and 70 Nm. Curb weight includes fluids."
+      "notes": "US MY23 sheet reports 79 hp, 70 Nm and curb weight including fluids. Shared chassis and engine details from 2023 guide corroborated by Aprilia. US output retained."
     }
   },
   {
@@ -5580,38 +6382,38 @@
       "displacement_cc": 692.7,
       "bore_mm": 105,
       "stroke_mm": 80,
-      "compression_ratio": null,
-      "valvetrain": null,
+      "compression_ratio": 12.7,
+      "valvetrain": "SOHC, four valves",
       "cooling": "liquid",
       "lubrication": "Forced lubrication, two pumps",
-      "induction": null,
-      "induction_details": null,
-      "ignition": null,
+      "induction": "fuel_injected",
+      "induction_details": "50 mm throttle body",
+      "ignition": "Twin ignition, Keihin EMS",
       "starting": "Electric",
-      "exhaust": null,
+      "exhaust": "Stainless silencer with catalyst",
       "emissions": null
     },
     "performance": {
       "power_kw": 55,
-      "power_rpm": null,
-      "torque_nm": null,
-      "torque_rpm": null,
+      "power_rpm": 8000,
+      "torque_nm": 73.5,
+      "torque_rpm": 6500,
       "top_speed_kph": null
     },
     "transmission": {
-      "type": null,
+      "type": "manual",
       "gearbox": null,
       "gears": 6,
       "clutch": "Assist/slipper",
       "drive": "chain",
-      "final_drive": null,
+      "final_drive": "15T/46T",
       "gear_ratios": null,
       "quick_shifter": true
     },
     "chassis": {
       "frame": "Chromoly steel trellis",
-      "wheelbase_mm": null,
-      "rake_deg": null,
+      "wheelbase_mm": 1505,
+      "rake_deg": 27.7,
       "trail_mm": null
     },
     "suspension": {
@@ -5619,8 +6421,8 @@
       "rear": "WP XPLOR linkage shock",
       "front_travel_mm": 250,
       "rear_travel_mm": 250,
-      "front_adjustability": null,
-      "rear_adjustability": null
+      "front_adjustability": "Compression and rebound",
+      "rear_adjustability": "Preload, high/low-speed compression and rebound"
     },
     "brakes": {
       "front": "300 mm disc, Brembo two-piston caliper",
@@ -5628,13 +6430,13 @@
       "abs": true
     },
     "wheels": {
-      "front_tire": null,
-      "rear_tire": null,
-      "front_rim_in": null,
-      "rear_rim_in": null
+      "front_tire": "90/90-21",
+      "rear_tire": "140/80-18",
+      "front_rim_in": 21,
+      "rear_rim_in": 18
     },
     "dimensions": {
-      "seat_height_mm": null,
+      "seat_height_mm": 925,
       "seat_height_max_mm": null,
       "ground_clearance_mm": 270,
       "length_mm": null,
@@ -5686,6 +6488,22 @@
           "kind": "other",
           "url": "https://www.dirtrider.com/story/dirt-bikes/husqvarna-701-enduro-first-look-2023/",
           "locator": "2023 Husqvarna 701 Enduro Specifications",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s4",
+          "title": "Husqvarna 2023 701 brochure (archived copy)",
+          "kind": "manufacturer",
+          "url": "https://device.report/manuals/husqvarna-701-supermoto-enduro-brochure-2023",
+          "locator": "Technical specifications, 701 Enduro column",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s5",
+          "title": "webBikeWorld 2023 Husqvarna 701 Enduro",
+          "kind": "other",
+          "url": "https://www.webbikeworld.com/2023-husqvarna-701-enduro/",
+          "locator": "North American overview and key specifications",
           "accessed_on": "2026-12-15"
         }
       ],
@@ -5784,7 +6602,8 @@
           "field": "/performance/power_kw",
           "source_ids": [
             "s1",
-            "s2"
+            "s2",
+            "s4"
           ],
           "original_value": 55,
           "original_unit": "kW",
@@ -5820,7 +6639,8 @@
         {
           "field": "/transmission/quick_shifter",
           "source_ids": [
-            "s1"
+            "s1",
+            "s4"
           ],
           "original_value": true,
           "original_unit": null,
@@ -5988,9 +6808,199 @@
           "original_value": 146,
           "original_unit": "kg",
           "notes": "Published weight without fuel, also reported by Dirt Rider as 322 lb."
+        },
+        {
+          "field": "/performance/power_rpm",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": 8000,
+          "original_unit": "rpm",
+          "notes": null
+        },
+        {
+          "field": "/engine/ignition",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": "Twin ignition, Keihin EMS",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/exhaust",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": "Stainless silencer with catalyst",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/final_drive",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": "15T/46T",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/chassis/wheelbase_mm",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": 1505,
+          "original_unit": "mm",
+          "notes": "Nominal, ±15 mm."
+        },
+        {
+          "field": "/performance/torque_nm",
+          "source_ids": [
+            "s4",
+            "s5"
+          ],
+          "original_value": 73.5,
+          "original_unit": "Nm",
+          "notes": null
+        },
+        {
+          "field": "/performance/torque_rpm",
+          "source_ids": [
+            "s4",
+            "s5"
+          ],
+          "original_value": 6500,
+          "original_unit": "rpm",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/seat_height_mm",
+          "source_ids": [
+            "s4",
+            "s5"
+          ],
+          "original_value": 925,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/engine/compression_ratio",
+          "source_ids": [
+            "s3",
+            "s4"
+          ],
+          "original_value": 12.7,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/valvetrain",
+          "source_ids": [
+            "s3",
+            "s4"
+          ],
+          "original_value": "SOHC, four valves",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/induction",
+          "source_ids": [
+            "s3",
+            "s4"
+          ],
+          "original_value": "fuel_injected",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/induction_details",
+          "source_ids": [
+            "s3",
+            "s4"
+          ],
+          "original_value": "50 mm throttle body",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/chassis/rake_deg",
+          "source_ids": [
+            "s3",
+            "s4"
+          ],
+          "original_value": 27.7,
+          "original_unit": "deg",
+          "notes": null
+        },
+        {
+          "field": "/wheels/front_rim_in",
+          "source_ids": [
+            "s3",
+            "s4"
+          ],
+          "original_value": 21,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/wheels/rear_rim_in",
+          "source_ids": [
+            "s3",
+            "s4"
+          ],
+          "original_value": 18,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/wheels/front_tire",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": "90/90-21",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/wheels/rear_tire",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": "140/80-18",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/suspension/front_adjustability",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": "Compression and rebound",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/suspension/rear_adjustability",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": "Preload, high/low-speed compression and rebound",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/type",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": "manual",
+          "original_unit": null,
+          "notes": "Classification from rider-operated clutch and stepped gearbox. A quickshifter does not change the gearbox type."
         }
       ],
-      "notes": "Street-legal dual sport. Secondary year-specific table supplies additional technical figures. Weight without fuel is not treated as dry or wet weight."
+      "notes": "US 701 Enduro. US 322 lb and 146 kg without fuel agree to published precision. International brochure lists approximately 147 kg. Enduro gearing, tires and suspension only."
     }
   },
   {
@@ -6016,7 +7026,7 @@
       "compression_ratio": 11.2,
       "valvetrain": "DOHC, four valves per cylinder",
       "cooling": "liquid",
-      "lubrication": null,
+      "lubrication": "Wet sump",
       "induction": "fuel_injected",
       "induction_details": null,
       "ignition": null,
@@ -6025,15 +7035,15 @@
       "emissions": null
     },
     "performance": {
-      "power_kw": null,
-      "power_rpm": null,
-      "torque_nm": null,
-      "torque_rpm": null,
+      "power_kw": 30.9,
+      "power_rpm": 10750,
+      "torque_nm": 29.5,
+      "torque_rpm": 9000,
       "top_speed_kph": null
     },
     "transmission": {
-      "type": null,
-      "gearbox": null,
+      "type": "manual",
+      "gearbox": "Constant mesh",
       "gears": 6,
       "clutch": "Wet multiplate",
       "drive": "chain",
@@ -6042,7 +7052,7 @@
       "quick_shifter": null
     },
     "chassis": {
-      "frame": null,
+      "frame": "Diamond",
       "wheelbase_mm": 1379.2199999999998,
       "rake_deg": 25,
       "trail_mm": 93.98
@@ -6063,8 +7073,8 @@
     "wheels": {
       "front_tire": "110/70-17",
       "rear_tire": "140/70-17",
-      "front_rim_in": null,
-      "rear_rim_in": null
+      "front_rim_in": 17,
+      "rear_rim_in": 17
     },
     "dimensions": {
       "seat_height_mm": 779.78,
@@ -6094,7 +7104,7 @@
     },
     "verification": {
       "status": "verified",
-      "verified_on": "2026-12-06",
+      "verified_on": "2026-12-15",
       "sources": [
         {
           "title": "2023 Yamaha YZF-R3 US specifications",
@@ -6102,7 +7112,15 @@
           "kind": "manufacturer",
           "locator": "Specifications",
           "id": "s1",
-          "accessed_on": "2026-12-06"
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s2",
+          "title": "Yamaha France 2023 R3 fact sheet",
+          "kind": "manufacturer",
+          "url": "https://cdn2.yamaha-motor.eu/prod/product-assets/2023/YZF-R320/Factsheets/2023-YZF-R320_fr-FR.pdf#page=4",
+          "locator": "Page 4, YZF-R320 engine and frame",
+          "accessed_on": "2026-12-15"
         }
       ],
       "evidence": [
@@ -6465,9 +7483,99 @@
           "original_value": 375,
           "original_unit": "lb",
           "notes": null
+        },
+        {
+          "field": "/performance/power_kw",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 30.9,
+          "original_unit": "kW",
+          "notes": "French 2023 rating for shared 321 cc twin. Bore, stroke and compression match US sheet."
+        },
+        {
+          "field": "/performance/power_rpm",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 10750,
+          "original_unit": "rpm",
+          "notes": "French 2023 rating for shared 321 cc twin. Bore, stroke and compression match US sheet."
+        },
+        {
+          "field": "/performance/torque_nm",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 29.5,
+          "original_unit": "Nm",
+          "notes": "French 2023 rating for shared 321 cc twin. Bore, stroke and compression match US sheet."
+        },
+        {
+          "field": "/performance/torque_rpm",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 9000,
+          "original_unit": "rpm",
+          "notes": "French 2023 rating for shared 321 cc twin. Bore, stroke and compression match US sheet."
+        },
+        {
+          "field": "/engine/lubrication",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "Wet sump",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/gearbox",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "Constant mesh",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/chassis/frame",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "Diamond",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/wheels/front_rim_in",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 17,
+          "original_unit": "in",
+          "notes": "Nominal rim diameter in tire designation."
+        },
+        {
+          "field": "/wheels/rear_rim_in",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 17,
+          "original_unit": "in",
+          "notes": "Nominal rim diameter in tire designation."
+        },
+        {
+          "field": "/transmission/type",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "manual",
+          "original_unit": null,
+          "notes": "Classification from rider-operated clutch and stepped gearbox. A quickshifter does not change the gearbox type."
         }
       ],
-      "notes": "Manufacturer wet weight includes full fuel and operating fluids."
+      "notes": "US ABS model, full fuel wet weight. Yamaha France supplies 2023 engine output. Conflicting ignition and starting labels in French sheet omitted."
     }
   },
   {
@@ -6496,16 +7604,16 @@
       "lubrication": null,
       "induction": "fuel_injected",
       "induction_details": "34 mm throttle bodies",
-      "ignition": null,
+      "ignition": "Transistorized",
       "starting": "Electric",
       "exhaust": null,
       "emissions": null
     },
     "performance": {
-      "power_kw": null,
-      "power_rpm": null,
-      "torque_nm": null,
-      "torque_rpm": null,
+      "power_kw": 35,
+      "power_rpm": 8600,
+      "torque_nm": 43,
+      "torque_rpm": 6500,
       "top_speed_kph": null
     },
     "transmission": {
@@ -6519,7 +7627,7 @@
       "quick_shifter": null
     },
     "chassis": {
-      "frame": null,
+      "frame": "Steel tube diamond",
       "wheelbase_mm": 1409.6999999999998,
       "rake_deg": 25.5,
       "trail_mm": 102
@@ -6540,8 +7648,8 @@
     "wheels": {
       "front_tire": "120/70R-17",
       "rear_tire": "160/60-17",
-      "front_rim_in": null,
-      "rear_rim_in": null
+      "front_rim_in": 17,
+      "rear_rim_in": 17
     },
     "dimensions": {
       "seat_height_mm": 789.9399999999999,
@@ -6571,7 +7679,7 @@
     },
     "verification": {
       "status": "verified",
-      "verified_on": "2026-12-06",
+      "verified_on": "2026-12-15",
       "sources": [
         {
           "title": "2023 Honda CBR500R US specifications",
@@ -6579,7 +7687,31 @@
           "kind": "manufacturer",
           "locator": "Specifications",
           "id": "s1",
-          "accessed_on": "2026-12-06"
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s2",
+          "title": "Honda 2023 Supersport brochure",
+          "kind": "manufacturer",
+          "url": "https://nd-mediagallery2-public-production.s3.amazonaws.com/541cec9ec57eb80ea072b42af1abbb1c/supersport_brochure_2023.pdf#page=13",
+          "locator": "Page 13, CBR500R column",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s3",
+          "title": "Total Motorcycle 2023 Honda CBR500R",
+          "kind": "other",
+          "url": "https://www.totalmotorcycle.com/motorcycles/2023/2023-honda-cbr500r",
+          "locator": "Key features, parallel twin",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s4",
+          "title": "webBikeWorld 2023 Honda CBR500R",
+          "kind": "other",
+          "url": "https://www.webbikeworld.com/2023-honda-cbr500r/",
+          "locator": "Diamond frame description only",
+          "accessed_on": "2026-12-15"
         }
       ],
       "evidence": [
@@ -6978,9 +8110,85 @@
           "original_value": 423,
           "original_unit": "lb",
           "notes": null
+        },
+        {
+          "field": "/performance/power_kw",
+          "source_ids": [
+            "s2",
+            "s3"
+          ],
+          "original_value": 35,
+          "original_unit": "kW",
+          "notes": "2023 471 cc model rating from UK brochure and year-specific guide. US dimensions and weight retained."
+        },
+        {
+          "field": "/performance/power_rpm",
+          "source_ids": [
+            "s2",
+            "s3"
+          ],
+          "original_value": 8600,
+          "original_unit": "rpm",
+          "notes": "2023 471 cc model rating from UK brochure and year-specific guide. US dimensions and weight retained."
+        },
+        {
+          "field": "/performance/torque_nm",
+          "source_ids": [
+            "s2",
+            "s3"
+          ],
+          "original_value": 43,
+          "original_unit": "Nm",
+          "notes": "2023 471 cc model rating from UK brochure and year-specific guide. US dimensions and weight retained."
+        },
+        {
+          "field": "/performance/torque_rpm",
+          "source_ids": [
+            "s2",
+            "s3"
+          ],
+          "original_value": 6500,
+          "original_unit": "rpm",
+          "notes": "2023 471 cc model rating from UK brochure and year-specific guide. US dimensions and weight retained."
+        },
+        {
+          "field": "/engine/ignition",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Transistorized",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/wheels/front_rim_in",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 17,
+          "original_unit": "in",
+          "notes": "Nominal rim diameter in tire designation."
+        },
+        {
+          "field": "/wheels/rear_rim_in",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 17,
+          "original_unit": "in",
+          "notes": "Nominal rim diameter in tire designation."
+        },
+        {
+          "field": "/chassis/frame",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": "Steel tube diamond",
+          "original_unit": null,
+          "notes": null
         }
       ],
-      "notes": "US ABS specification; full-fuel curb weight."
+      "notes": "US ABS specification; full-fuel curb weight. Honda US suspension figures take precedence over secondary front travel. UK brochure corroborates engine output only."
     }
   },
   {
@@ -7015,14 +8223,14 @@
       "emissions": null
     },
     "performance": {
-      "power_kw": null,
+      "power_kw": 18.41878682852,
       "power_rpm": null,
-      "torque_nm": null,
+      "torque_nm": 23.0489051211,
       "torque_rpm": null,
       "top_speed_kph": null
     },
     "transmission": {
-      "type": null,
+      "type": "manual",
       "gearbox": "Constant mesh",
       "gears": 6,
       "clutch": "Wet multiplate",
@@ -7034,14 +8242,14 @@
     "chassis": {
       "frame": "Semi-double-cradle",
       "wheelbase_mm": 1430,
-      "rake_deg": null,
-      "trail_mm": null
+      "rake_deg": 25.6,
+      "trail_mm": 104
     },
     "suspension": {
       "front": "Telescopic fork",
       "rear": "Single shock",
-      "front_travel_mm": null,
-      "rear_travel_mm": null,
+      "front_travel_mm": 115,
+      "rear_travel_mm": 125,
       "front_adjustability": null,
       "rear_adjustability": null
     },
@@ -7098,7 +8306,7 @@
           "title": "2023 GSX250R ABS US specifications",
           "url": "https://www.webbikeworld.com/2023-suzuki-gsx-250r/",
           "kind": "other",
-          "locator": "Specifications",
+          "locator": "Key figures, equipment and specification table",
           "id": "s2",
           "accessed_on": "2026-12-15"
         },
@@ -7108,6 +8316,14 @@
           "kind": "manufacturer",
           "locator": "European specification table; corroboration only",
           "id": "s3",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s4",
+          "title": "Mount Airy Yamaha Suzuki — 2023 GSX250R ABS",
+          "kind": "other",
+          "url": "https://www.mtairyyamahasuzuki.com/new-models/2023-suzuki-gsx-250r-abs-29053547b",
+          "locator": "Transmission and suspension",
           "accessed_on": "2026-12-15"
         }
       ],
@@ -7502,6 +8718,70 @@
           "original_value": 15,
           "original_unit": "L",
           "notes": null
+        },
+        {
+          "field": "/performance/power_kw",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 24.7,
+          "original_unit": "hp",
+          "notes": "US year-specific secondary summary. Output speeds unspecified. Converted from displayed units."
+        },
+        {
+          "field": "/performance/torque_nm",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 17,
+          "original_unit": "lb-ft",
+          "notes": "US year-specific secondary summary. Output speeds unspecified. Converted from displayed units."
+        },
+        {
+          "field": "/chassis/rake_deg",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": 25.6,
+          "original_unit": "deg",
+          "notes": "Shared geometry from 2023 global sheet. Wheelbase, overall dimensions and tire sizes match US model."
+        },
+        {
+          "field": "/chassis/trail_mm",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": 104,
+          "original_unit": "mm",
+          "notes": "Shared geometry from 2023 global sheet. Wheelbase, overall dimensions and tire sizes match US model."
+        },
+        {
+          "field": "/transmission/type",
+          "source_ids": [
+            "s2",
+            "s4"
+          ],
+          "original_value": "manual",
+          "original_unit": null,
+          "notes": "Classification from rider-operated clutch and stepped gearbox. A quickshifter does not change the gearbox type."
+        },
+        {
+          "field": "/suspension/front_travel_mm",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": 115,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/suspension/rear_travel_mm",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": 125,
+          "original_unit": "mm",
+          "notes": null
         }
       ],
       "notes": "US ABS specification table. 181 kg is curb mass with ABS. European table used only for corroboration."
@@ -7527,58 +8807,65 @@
       "displacement_cc": 373,
       "bore_mm": 89,
       "stroke_mm": 60,
-      "compression_ratio": null,
-      "valvetrain": null,
+      "compression_ratio": 12.54,
+      "valvetrain": "DOHC, four valves",
       "cooling": "liquid",
       "lubrication": "Wet sump",
-      "induction": null,
+      "induction": "fuel_injected",
       "induction_details": null,
-      "ignition": null,
+      "ignition": "Electronic, digital advance",
       "starting": "Electric",
       "exhaust": null,
       "emissions": null
     },
     "performance": {
       "power_kw": 32,
-      "power_rpm": null,
+      "power_rpm": 9000,
       "torque_nm": 37,
-      "torque_rpm": null,
+      "torque_rpm": 7000,
       "top_speed_kph": null
     },
     "transmission": {
-      "type": null,
+      "type": "manual",
       "gearbox": null,
       "gears": 6,
       "clutch": "Mechanical PASC slipper clutch",
       "drive": "chain",
       "final_drive": "520 X-ring chain",
-      "gear_ratios": null,
-      "quick_shifter": null
+      "gear_ratios": [
+        2.6666666666666665,
+        1.8571428571428572,
+        1.4210526315789473,
+        1.1428571428571428,
+        0.9565217391304348,
+        0.84
+      ],
+      "quick_shifter": false
     },
     "chassis": {
       "frame": "Steel trellis",
-      "wheelbase_mm": null,
-      "rake_deg": null,
-      "trail_mm": null
+      "wheelbase_mm": 1343,
+      "rake_deg": 23.5,
+      "trail_mm": 84
     },
     "suspension": {
       "front": "43 mm WP APEX fork",
       "rear": "WP APEX monoshock",
       "front_travel_mm": 120,
       "rear_travel_mm": 150,
-      "front_adjustability": null,
-      "rear_adjustability": null
+      "front_adjustability": "Compression and rebound",
+      "rear_adjustability": "Rebound and preload"
     },
     "brakes": {
       "front": "320 mm disc, radial four-piston caliper",
       "rear": "230 mm disc, floating single-piston caliper",
-      "abs": null
+      "abs": true
     },
     "wheels": {
-      "front_tire": null,
-      "rear_tire": null,
-      "front_rim_in": null,
-      "rear_rim_in": null
+      "front_tire": "110/70 R 17 M/C 54V TL",
+      "rear_tire": "150/60 R 17 M/C 66V TL",
+      "front_rim_in": 17,
+      "rear_rim_in": 17
     },
     "dimensions": {
       "seat_height_mm": 824,
@@ -7597,7 +8884,7 @@
       "weight_without_fuel_kg": 158
     },
     "features": {
-      "traction_control": null,
+      "traction_control": true,
       "riding_modes": null,
       "cruise_control": null
     },
@@ -7631,7 +8918,7 @@
           "title": "2023 KTM RC390 guide",
           "url": "https://www.totalmotorcycle.com/motorcycles/2023/2023-ktm-rc390",
           "kind": "other",
-          "locator": "International model details",
+          "locator": "Electronics, suspension, engine and chassis",
           "id": "s3",
           "accessed_on": "2026-12-15"
         },
@@ -7641,6 +8928,22 @@
           "kind": "other",
           "url": "https://www.youngpowersportspleasantview.com/USED-Inventory-2023-KTM-Motorcycle-Scooter-RC-390-YP-Euro-19116039",
           "locator": "US dealer manufacturer specifications",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s5",
+          "title": "KTM Japan 2023 street model launch",
+          "kind": "manufacturer",
+          "url": "https://www.ktm.com/ja-jp/ktm-world/news/MY2023-streetmodel.html",
+          "locator": "Standard RC 390 entry after GP version",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s6",
+          "title": "KTM RC 390 2023 owner’s manual 3214783en (archived copy)",
+          "kind": "manual",
+          "url": "https://www.scribd.com/document/905262099/23-3214783-en-OM",
+          "locator": "Chapter 23, technical data and tires",
           "accessed_on": "2026-12-15"
         }
       ],
@@ -7978,9 +9281,190 @@
           "original_value": 158,
           "original_unit": "kg",
           "notes": "KTM technical specifications list 158 kg without fuel. The 155 kg dry figure in secondary listings is a different measure."
+        },
+        {
+          "field": "/performance/power_rpm",
+          "source_ids": [
+            "s5"
+          ],
+          "original_value": 9000,
+          "original_unit": "rpm",
+          "notes": "Standard RC 390, matching 373 cc, 32 kW and 37 Nm."
+        },
+        {
+          "field": "/performance/torque_rpm",
+          "source_ids": [
+            "s5"
+          ],
+          "original_value": 7000,
+          "original_unit": "rpm",
+          "notes": "Standard RC 390, matching 373 cc, 32 kW and 37 Nm."
+        },
+        {
+          "field": "/chassis/wheelbase_mm",
+          "source_ids": [
+            "s2",
+            "s5"
+          ],
+          "original_value": 1343,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/chassis/trail_mm",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 84,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/chassis/rake_deg",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 66.5,
+          "original_unit": "deg",
+          "notes": "Steering head angle from horizontal, converted to rake from vertical."
+        },
+        {
+          "field": "/brakes/abs",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": true,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/features/traction_control",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": true,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/quick_shifter",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": false,
+          "original_unit": null,
+          "notes": "Quickshifter+ is optional."
+        },
+        {
+          "field": "/suspension/front_adjustability",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": "Compression and rebound",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/suspension/rear_adjustability",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": "Rebound and preload",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/compression_ratio",
+          "source_ids": [
+            "s6"
+          ],
+          "original_value": 12.54,
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/valvetrain",
+          "source_ids": [
+            "s6"
+          ],
+          "original_value": "DOHC, four valves",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/induction",
+          "source_ids": [
+            "s6"
+          ],
+          "original_value": "fuel_injected",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/ignition",
+          "source_ids": [
+            "s6"
+          ],
+          "original_value": "Electronic, digital advance",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/wheels/front_rim_in",
+          "source_ids": [
+            "s6"
+          ],
+          "original_value": 17,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/wheels/rear_rim_in",
+          "source_ids": [
+            "s6"
+          ],
+          "original_value": 17,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/wheels/front_tire",
+          "source_ids": [
+            "s6"
+          ],
+          "original_value": "110/70 R 17 M/C 54V TL",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/wheels/rear_tire",
+          "source_ids": [
+            "s6"
+          ],
+          "original_value": "150/60 R 17 M/C 66V TL",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/gear_ratios",
+          "source_ids": [
+            "s6"
+          ],
+          "original_value": "12:32 14:26 19:27 21:24 23:22 25:21",
+          "original_unit": "tooth pairs",
+          "notes": "Input:output pairs. Reduction = output teeth divided by input teeth."
+        },
+        {
+          "field": "/transmission/type",
+          "source_ids": [
+            "s6"
+          ],
+          "original_value": "manual",
+          "original_unit": null,
+          "notes": "Classification from rider-operated clutch and stepped gearbox. A quickshifter does not change the gearbox type."
         }
       ],
-      "notes": "US listing corroborates international specifications. Tank capacity approximate."
+      "notes": "Standard US listing. Published KTM Hong Kong sheet used for 158 kg without fuel. Japan lists about 155 kg and the international manual about 154 kg. Clearance 158 mm follows the technical sheet and US dealer over the manual’s 178 mm. US-specific mass still needs confirmation."
     }
   },
   {
@@ -7998,7 +9482,7 @@
     "engine": {
       "description": null,
       "configuration": "single cylinder",
-      "cycle": null,
+      "cycle": "four_stroke",
       "cylinders": 1,
       "displacement_cc": 313,
       "bore_mm": 80,
@@ -8006,8 +9490,8 @@
       "compression_ratio": 10.9,
       "valvetrain": "DOHC, four valves",
       "cooling": "liquid",
-      "lubrication": null,
-      "induction": null,
+      "lubrication": "Wet sump",
+      "induction": "fuel_injected",
       "induction_details": null,
       "ignition": null,
       "starting": null,
@@ -8015,35 +9499,35 @@
       "emissions": null
     },
     "performance": {
-      "power_kw": 25.353795634399997,
-      "power_rpm": 9500,
-      "torque_nm": 28.472176914299997,
+      "power_kw": 25,
+      "power_rpm": 9250,
+      "torque_nm": 28,
       "torque_rpm": 7500,
-      "top_speed_kph": 143.231616
+      "top_speed_kph": 143
     },
     "transmission": {
-      "type": null,
-      "gearbox": null,
+      "type": "manual",
+      "gearbox": "Constant mesh",
       "gears": 6,
       "clutch": "Wet multiplate assist/slipper",
       "drive": "chain",
-      "final_drive": null,
+      "final_drive": "Endless X-ring chain",
       "gear_ratios": null,
       "quick_shifter": null
     },
     "chassis": {
       "frame": "Tubular spaceframe",
-      "wheelbase_mm": 1374.1399999999999,
+      "wheelbase_mm": 1379.2199999999998,
       "rake_deg": 25.1,
-      "trail_mm": 101.6
+      "trail_mm": null
     },
     "suspension": {
       "front": "41 mm inverted fork",
       "rear": "Shock with preload adjustment",
-      "front_travel_mm": 139.7,
-      "rear_travel_mm": 132.07999999999998,
-      "front_adjustability": null,
-      "rear_adjustability": null
+      "front_travel_mm": 140,
+      "rear_travel_mm": 131,
+      "front_adjustability": "Non-adjustable",
+      "rear_adjustability": "Spring preload"
     },
     "brakes": {
       "front": "300 mm disc",
@@ -8051,24 +9535,24 @@
       "abs": true
     },
     "wheels": {
-      "front_tire": "110/70-17",
-      "rear_tire": "150/60-17",
-      "front_rim_in": null,
-      "rear_rim_in": null
+      "front_tire": "110/70 R 17",
+      "rear_tire": "150/60 R 17",
+      "front_rim_in": 17,
+      "rear_rim_in": 17
     },
     "dimensions": {
-      "seat_height_mm": 784.8599999999999,
+      "seat_height_mm": 785,
       "seat_height_max_mm": null,
       "ground_clearance_mm": null,
-      "length_mm": null,
-      "width_mm": null,
-      "height_mm": null
+      "length_mm": 2005,
+      "width_mm": 849,
+      "height_mm": 1080
     },
     "weight_capacity": {
       "dry_weight_kg": null,
-      "wet_weight_kg": 158.30373713,
-      "fuel_capacity_l": 10.9776941736,
-      "payload_kg": null,
+      "wet_weight_kg": 164,
+      "fuel_capacity_l": 11,
+      "payload_kg": 181,
       "battery_capacity_kwh": null
     },
     "features": {
@@ -8084,7 +9568,7 @@
     },
     "verification": {
       "status": "verified",
-      "verified_on": "2026-12-06",
+      "verified_on": "2026-12-15",
       "sources": [
         {
           "title": "2023 BMW G 310 R buyer guide",
@@ -8092,7 +9576,7 @@
           "kind": "other",
           "locator": "Specifications",
           "id": "s1",
-          "accessed_on": "2026-12-06"
+          "accessed_on": "2026-12-15"
         },
         {
           "title": "BMW USA 2023 model year update",
@@ -8101,6 +9585,46 @@
           "locator": "G 310 R model announcement",
           "id": "s2",
           "accessed_on": "2026-12-06"
+        },
+        {
+          "id": "s3",
+          "title": "BMW Motorrad USA G 310 R launch",
+          "kind": "manufacturer",
+          "url": "https://www.press.bmwgroup.com/usa/article/detail/T0266145EN_US/the-new-bmw-g-310-r",
+          "locator": "Paired US and metric ratings, corroboration of 2023 figures only",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s4",
+          "title": "BMW Motorrad G 310 R US rider’s manual, 0G43",
+          "kind": "manual",
+          "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/G_0G43_RM_0320_07.pdf#page=134",
+          "locator": "Technical data, printed pages 122–128. Generation reference paired with 2023 US listings.",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s5",
+          "title": "Total Motorcycle — 2023 G 310 R",
+          "kind": "other",
+          "url": "https://www.totalmotorcycle.com/motorcycles/2023/2023-bmw-g310r",
+          "locator": "USA chassis, dimensions and weight",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s6",
+          "title": "webBikeWorld — 2023 BMW G 310 R",
+          "kind": "other",
+          "url": "https://www.webbikeworld.com/2023-bmw-g-310-r/",
+          "locator": "Engine, transmission, dimensions and wet weight",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s7",
+          "title": "Rider — BMW 2023 US updates",
+          "kind": "other",
+          "url": "https://ridermagazine.com/bmw-announces-updates-to-select-2023-models/",
+          "locator": "G 310 R and GS power rating",
+          "accessed_on": "2026-12-15"
         }
       ],
       "evidence": [
@@ -8242,34 +9766,40 @@
         {
           "field": "/performance/power_rpm",
           "source_ids": [
-            "s1"
+            "s4",
+            "s6",
+            "s7"
           ],
-          "original_value": 9500,
+          "original_value": 9250,
           "original_unit": "rpm",
-          "notes": null
+          "notes": "BMW 0G43 rating, 34 hp at 9250 rpm in both 2023 sources."
         },
         {
           "field": "/performance/power_kw",
           "source_ids": [
-            "s1"
+            "s4",
+            "s6",
+            "s7"
           ],
-          "original_value": 34,
-          "original_unit": "hp",
-          "notes": null
+          "original_value": 25,
+          "original_unit": "kW",
+          "notes": "BMW 0G43 rating, 34 hp at 9250 rpm in both 2023 sources."
         },
         {
           "field": "/performance/torque_nm",
           "source_ids": [
-            "s1"
+            "s4",
+            "s6"
           ],
-          "original_value": 21,
-          "original_unit": "lb-ft",
+          "original_value": 28,
+          "original_unit": "Nm",
           "notes": null
         },
         {
           "field": "/performance/torque_rpm",
           "source_ids": [
-            "s1"
+            "s1",
+            "s6"
           ],
           "original_value": 7500,
           "original_unit": "rpm",
@@ -8278,11 +9808,12 @@
         {
           "field": "/performance/top_speed_kph",
           "source_ids": [
+            "s4",
             "s1"
           ],
-          "original_value": 89,
-          "original_unit": "mph",
-          "notes": null
+          "original_value": 143,
+          "original_unit": "km/h",
+          "notes": "BMW lists 143 km/h alongside 89 mph."
         },
         {
           "field": "/transmission/gears",
@@ -8341,20 +9872,22 @@
         {
           "field": "/suspension/front_travel_mm",
           "source_ids": [
-            "s1"
+            "s4",
+            "s5"
           ],
-          "original_value": 5.5,
-          "original_unit": "in",
-          "notes": null
+          "original_value": 140,
+          "original_unit": "mm",
+          "notes": "BMW metric figure corroborated by 2023 US specification table."
         },
         {
           "field": "/suspension/rear_travel_mm",
           "source_ids": [
-            "s1"
+            "s4",
+            "s5"
           ],
-          "original_value": 5.2,
-          "original_unit": "in",
-          "notes": null
+          "original_value": 131,
+          "original_unit": "mm",
+          "notes": "BMW metric figure corroborated by 2023 US specification table."
         },
         {
           "field": "/brakes/front",
@@ -8386,29 +9919,32 @@
         {
           "field": "/wheels/front_tire",
           "source_ids": [
-            "s1"
+            "s4",
+            "s5"
           ],
-          "original_value": "110/70-17",
+          "original_value": "110/70 R 17",
           "original_unit": null,
-          "notes": null
+          "notes": "BMW metric figure corroborated by 2023 US specification table."
         },
         {
           "field": "/wheels/rear_tire",
           "source_ids": [
-            "s1"
+            "s4",
+            "s5"
           ],
-          "original_value": "150/60-17",
+          "original_value": "150/60 R 17",
           "original_unit": null,
-          "notes": null
+          "notes": "BMW metric figure corroborated by 2023 US specification table."
         },
         {
           "field": "/chassis/wheelbase_mm",
           "source_ids": [
-            "s1"
+            "s5",
+            "s6"
           ],
-          "original_value": 54.1,
+          "original_value": 54.3,
           "original_unit": "in",
-          "notes": null
+          "notes": "Both MY23 US tables list 54.3 in versus 54.1 in in the earlier guide."
         },
         {
           "field": "/chassis/rake_deg",
@@ -8420,43 +9956,171 @@
           "notes": null
         },
         {
-          "field": "/chassis/trail_mm",
-          "source_ids": [
-            "s1"
-          ],
-          "original_value": 4,
-          "original_unit": "in",
-          "notes": null
-        },
-        {
           "field": "/dimensions/seat_height_mm",
           "source_ids": [
-            "s1"
+            "s4",
+            "s5"
           ],
-          "original_value": 30.9,
-          "original_unit": "in",
-          "notes": null
+          "original_value": 785,
+          "original_unit": "mm",
+          "notes": "BMW metric figure corroborated by 2023 US specification table."
         },
         {
           "field": "/weight_capacity/fuel_capacity_l",
           "source_ids": [
-            "s1"
+            "s4",
+            "s5"
           ],
-          "original_value": 2.9,
-          "original_unit": "US gal",
-          "notes": null
+          "original_value": 11,
+          "original_unit": "L",
+          "notes": "Approximate."
         },
         {
           "field": "/weight_capacity/wet_weight_kg",
           "source_ids": [
+            "s4",
+            "s5"
+          ],
+          "original_value": 164,
+          "original_unit": "kg",
+          "notes": "DIN road ready with 90% fuel. MY23 US table lists 362 lb."
+        },
+        {
+          "field": "/wheels/front_rim_in",
+          "source_ids": [
             "s1"
           ],
-          "original_value": 349,
-          "original_unit": "lb",
+          "original_value": 17,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/wheels/rear_rim_in",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": 17,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/transmission/final_drive",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Endless X-ring chain",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/suspension/front_adjustability",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Non-adjustable",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/suspension/rear_adjustability",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "Spring preload",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/type",
+          "source_ids": [
+            "s1"
+          ],
+          "original_value": "manual",
+          "original_unit": null,
+          "notes": "Classification from rider-operated clutch and stepped gearbox. A quickshifter does not change the gearbox type."
+        },
+        {
+          "field": "/weight_capacity/payload_kg",
+          "source_ids": [
+            "s4",
+            "s5"
+          ],
+          "original_value": 181,
+          "original_unit": "kg",
+          "notes": "Standard equipment."
+        },
+        {
+          "field": "/dimensions/length_mm",
+          "source_ids": [
+            "s4",
+            "s5"
+          ],
+          "original_value": 2005,
+          "original_unit": "mm",
+          "notes": "BMW metric figure corroborated by 2023 US specification table."
+        },
+        {
+          "field": "/dimensions/height_mm",
+          "source_ids": [
+            "s4",
+            "s5"
+          ],
+          "original_value": 1080,
+          "original_unit": "mm",
+          "notes": "Without mirrors."
+        },
+        {
+          "field": "/dimensions/width_mm",
+          "source_ids": [
+            "s4",
+            "s5"
+          ],
+          "original_value": 849,
+          "original_unit": "mm",
+          "notes": "With mirrors."
+        },
+        {
+          "field": "/engine/cycle",
+          "source_ids": [
+            "s4",
+            "s6"
+          ],
+          "original_value": "four_stroke",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/lubrication",
+          "source_ids": [
+            "s4",
+            "s6"
+          ],
+          "original_value": "Wet sump",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/induction",
+          "source_ids": [
+            "s4",
+            "s6"
+          ],
+          "original_value": "fuel_injected",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/gearbox",
+          "source_ids": [
+            "s4",
+            "s6"
+          ],
+          "original_value": "Constant mesh",
+          "original_unit": null,
           "notes": null
         }
       ],
-      "notes": "Year-specific US publication supplies specifications; official announcement corroborates model availability."
+      "notes": "Use MY23 US tables and BMW 0G43 manual over older 349 lb and 9500 rpm figures. US MY23 sources agree on torque at 7500 rpm versus 7250 in the earlier manual. Trail unresolved at 4.0 vs 4.5 in. Standard seat. DIN mass includes 90% fuel."
     }
   },
   {
@@ -8474,36 +10138,36 @@
     "engine": {
       "description": null,
       "configuration": "inline triple",
-      "cycle": null,
+      "cycle": "four_stroke",
       "cylinders": 3,
       "displacement_cc": 765,
-      "bore_mm": 77.99,
-      "stroke_mm": 53.38,
+      "bore_mm": 78,
+      "stroke_mm": 53.4,
       "compression_ratio": 12.65,
       "valvetrain": "DOHC, 12 valves",
       "cooling": "liquid",
       "lubrication": null,
       "induction": "fuel_injected",
-      "induction_details": null,
+      "induction_details": "Sequential multipoint, electronic throttle",
       "ignition": null,
       "starting": null,
-      "exhaust": null,
+      "exhaust": "Stainless 3-into-1 system",
       "emissions": null
     },
     "performance": {
-      "power_kw": 83.1,
+      "power_kw": 83,
       "power_rpm": 11250,
       "torque_nm": 73,
       "torque_rpm": 9100,
       "top_speed_kph": null
     },
     "transmission": {
-      "type": null,
+      "type": "manual",
       "gearbox": null,
       "gears": 6,
       "clutch": "Wet multiplate",
       "drive": "chain",
-      "final_drive": null,
+      "final_drive": "O-ring chain",
       "gear_ratios": null,
       "quick_shifter": null
     },
@@ -8519,7 +10183,7 @@
       "front_travel_mm": 110,
       "rear_travel_mm": 124,
       "front_adjustability": null,
-      "rear_adjustability": null
+      "rear_adjustability": "Stepped preload"
     },
     "brakes": {
       "front": "Dual 310 mm discs",
@@ -8529,16 +10193,16 @@
     "wheels": {
       "front_tire": "120/70ZR17",
       "rear_tire": "180/55ZR17",
-      "front_rim_in": null,
-      "rear_rim_in": null
+      "front_rim_in": 17,
+      "rear_rim_in": 17
     },
     "dimensions": {
       "seat_height_mm": 810,
       "seat_height_max_mm": null,
       "ground_clearance_mm": null,
-      "length_mm": null,
+      "length_mm": 2065,
       "width_mm": null,
-      "height_mm": null
+      "height_mm": 1060
     },
     "weight_capacity": {
       "dry_weight_kg": 166,
@@ -8549,7 +10213,10 @@
     },
     "features": {
       "traction_control": true,
-      "riding_modes": null,
+      "riding_modes": [
+        "Rain",
+        "Road"
+      ],
       "cruise_control": null
     },
     "maintenance": {
@@ -8560,7 +10227,7 @@
     },
     "verification": {
       "status": "verified",
-      "verified_on": "2026-12-06",
+      "verified_on": "2026-12-15",
       "sources": [
         {
           "title": "2018 Street Triple S US specifications",
@@ -8574,9 +10241,17 @@
           "title": "Triumph Street Triple family launch",
           "url": "https://triumph-mediakits.com/en/news-articles/the-all-new-street-triple-family.html?highlight=Triumph",
           "kind": "manufacturer",
-          "locator": "S tune and engine generation",
+          "locator": "Street Triple S column, engine, chassis, dimensions and equipment",
           "id": "s2",
-          "accessed_on": "2026-12-06"
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s3",
+          "title": "J.D. Power 2018 Triumph Street Triple 765 S",
+          "kind": "other",
+          "url": "https://www.jdpower.com/motorcycles/2018/triumph/street-triple-765-s-black-765cc/specs",
+          "locator": "Engine stroke type",
+          "accessed_on": "2026-12-15"
         }
       ],
       "evidence": [
@@ -8691,20 +10366,20 @@
         {
           "field": "/engine/bore_mm",
           "source_ids": [
-            "s1"
+            "s2"
           ],
-          "original_value": 77.99,
+          "original_value": 78,
           "original_unit": "mm",
-          "notes": null
+          "notes": "Triumph S column. Prefer explicit metric factory figures over secondary 77.99 mm, 53.38 mm and 83.1 kW."
         },
         {
           "field": "/engine/stroke_mm",
           "source_ids": [
-            "s1"
+            "s2"
           ],
-          "original_value": 53.38,
+          "original_value": 53.4,
           "original_unit": "mm",
-          "notes": null
+          "notes": "Triumph S column. Prefer explicit metric factory figures over secondary 77.99 mm, 53.38 mm and 83.1 kW."
         },
         {
           "field": "/engine/compression_ratio",
@@ -8727,11 +10402,11 @@
         {
           "field": "/performance/power_kw",
           "source_ids": [
-            "s1"
+            "s2"
           ],
-          "original_value": 83.1,
+          "original_value": 83,
           "original_unit": "kW",
-          "notes": null
+          "notes": "Triumph S column. Prefer explicit metric factory figures over secondary 77.99 mm, 53.38 mm and 83.1 kW."
         },
         {
           "field": "/performance/power_rpm",
@@ -8939,6 +10614,105 @@
           "original_value": 17.4,
           "original_unit": "L",
           "notes": null
+        },
+        {
+          "field": "/transmission/final_drive",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "O-ring chain",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/induction_details",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "Sequential multipoint, electronic throttle",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/exhaust",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "Stainless 3-into-1 system",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/suspension/rear_adjustability",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "Stepped preload",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/dimensions/length_mm",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 2065,
+          "original_unit": "mm",
+          "notes": null
+        },
+        {
+          "field": "/dimensions/height_mm",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 1060,
+          "original_unit": "mm",
+          "notes": "Excludes mirrors."
+        },
+        {
+          "field": "/wheels/front_rim_in",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 17,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/wheels/rear_rim_in",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 17,
+          "original_unit": "in",
+          "notes": null
+        },
+        {
+          "field": "/features/riding_modes",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "Rain, Road",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/transmission/type",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "manual",
+          "original_unit": null,
+          "notes": "Classification from rider-operated clutch and stepped gearbox. A quickshifter does not change the gearbox type."
+        },
+        {
+          "field": "/engine/cycle",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": "four_stroke",
+          "original_unit": null,
+          "notes": null
         }
       ],
       "notes": "2018 US S variant replaces original 2023 placeholder. Wet weight not established."
@@ -8959,7 +10733,7 @@
     "engine": {
       "description": null,
       "configuration": "L-twin",
-      "cycle": null,
+      "cycle": "four_stroke",
       "cylinders": 2,
       "displacement_cc": 955,
       "bore_mm": 100,
@@ -8972,7 +10746,7 @@
       "induction_details": "Two injectors per cylinder, ride-by-wire",
       "ignition": null,
       "starting": null,
-      "exhaust": null,
+      "exhaust": "2-1-2-1 with two catalysts and two oxygen sensors",
       "emissions": null
     },
     "performance": {
@@ -8983,13 +10757,20 @@
       "top_speed_kph": null
     },
     "transmission": {
-      "type": null,
+      "type": "manual",
       "gearbox": null,
       "gears": 6,
       "clutch": "Hydraulic wet multiplate slipper clutch",
       "drive": "chain",
       "final_drive": "15T/43T chain",
-      "gear_ratios": null,
+      "gear_ratios": [
+        2.466666666666667,
+        1.875,
+        1.5,
+        1.25,
+        1.0909090909090908,
+        0.9583333333333334
+      ],
       "quick_shifter": true
     },
     "chassis": {
@@ -9034,14 +10815,18 @@
     },
     "features": {
       "traction_control": true,
-      "riding_modes": null,
+      "riding_modes": [
+        "Race",
+        "Sport",
+        "Street"
+      ],
       "cruise_control": null
     },
     "maintenance": {
       "engine_oil": null,
       "spark_plug": null,
-      "service_interval_km": null,
-      "service_interval_months": null
+      "service_interval_km": 12000,
+      "service_interval_months": 12
     },
     "verification": {
       "status": "verified",
@@ -9061,6 +10846,22 @@
           "kind": "other",
           "url": "https://www.totalmotorcycle.com/motorcycles/2023/2023-ducati-panigale-v2",
           "locator": "USA specifications, standard 955 cc model",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s3",
+          "title": "Ducati Panigale V2 MY23 owner’s manual",
+          "kind": "manual",
+          "url": "https://assets.ctfassets.net/oifkva25gsx4/4njtASSgQDL1OKTfugcIUl/73dd774d34bae953a04dc9a19388dcf6/OM_-_Panigale_V2_-_EN_-_MY23_-_ED02.pdf#page=94",
+          "locator": "Page 94, riding modes",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s4",
+          "title": "1000PS — Panigale V2 and V4, 2023",
+          "kind": "other",
+          "url": "https://www.1000ps.com/en-us/comparison/168615/ducati-panigale-v2-2023-vs-ducati-panigale-v4-2023",
+          "locator": "V2 column, engine cycle",
           "accessed_on": "2026-12-15"
         }
       ],
@@ -9496,6 +11297,69 @@
           "original_value": true,
           "notes": null,
           "original_unit": null
+        },
+        {
+          "field": "/features/riding_modes",
+          "source_ids": [
+            "s3"
+          ],
+          "original_value": "Race, Sport, Street",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/engine/exhaust",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "2-1-2-1 with two catalysts and two oxygen sensors",
+          "original_unit": null,
+          "notes": null
+        },
+        {
+          "field": "/maintenance/service_interval_km",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 12000,
+          "original_unit": "km",
+          "notes": null
+        },
+        {
+          "field": "/maintenance/service_interval_months",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 12,
+          "original_unit": "months",
+          "notes": null
+        },
+        {
+          "field": "/transmission/gear_ratios",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "37:15 30:16 27:18 25:20 24:22 23:24",
+          "original_unit": "tooth pairs",
+          "notes": "Driven:driving pairs, ordered from first to sixth."
+        },
+        {
+          "field": "/transmission/type",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": "manual",
+          "original_unit": null,
+          "notes": "Classification from rider-operated clutch and stepped gearbox. A quickshifter does not change the gearbox type."
+        },
+        {
+          "field": "/engine/cycle",
+          "source_ids": [
+            "s4"
+          ],
+          "original_value": "four_stroke",
+          "original_unit": null,
+          "notes": null
         }
       ],
       "notes": "Standard 955 cc Superquadro. Use the published kW figure. Excludes Bayliss and later 890 cc models."
