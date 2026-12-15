@@ -31,25 +31,11 @@ Start each data pass with the [collection guide](src/data/DATA_COLLECTION.md) an
 - Use KTM Nordic launch power and torque, manual tire markings and Ducati MY21 base-model trail in mm. Use the published weight without fuel when wet or curb weight is unavailable. The 790 Adventure uses 203 kg, RC 390 uses 158 kg and 701 Enduro uses 146 kg. Label these values in comparisons, ratios and charts.
 - Reviewed sources across all 18 at varying depth. Field-by-field sign-off remains open. Prioritize remaining secondary evidence, especially the US Tiger 900 GT table, Street Triple S precision, BMW package and speed claims, and the new Panigale figures against a factory archive. Keep unresolved figures unknown.
 
-## Catalog audit follow-up
+## Endurance implementation
 
-See the [18-bike audit](src/data/CATALOG_AUDIT.md) for coverage, evidence and unresolved conflicts. Power now covers 16 motorcycles, torque 17 and power-to-weight 14. The chart regression test uses explicit missing data so it remains valid when more ratings become available.
+See [Endurance](ENDURANCE.md). The example homepage, one to four bikes, charts, unit switching, grouped specs and comparable highlights are implemented. The private design preview can use labeled illustrative artwork. The default build uses silhouettes pending licensed photos.
 
-## Last verification
-
-GitHub connector file checkout (direct clone unavailable). npm ci, publication validation (18), 37 tests across three retrieved suites, lint and production build passed. Checked comparison formatting for all records in both presets and weight fallback labels on the three affected bikes. Browser interaction and full repository file inventory unverified.
-
-## Next session — immediate priority
-
-1. Pull core-refinement and run:
-   - npm run validate:data -- src/data/bikes.verified.json --publish
-   - npm test
-   - npm run lint
-   - npm run build
-2. Follow up on the unresolved entries in the catalog audit. Check every populated field against accessible exact-year/variant sources; resolve conflicting values and remove unsupported ones. Current verification flags are not proof of factual accuracy. Do not expand indiscriminately before review.
-3. Refine the comparison table to expose more of the existing nested specifications in sensible groups without crowding the homepage. Discuss design with user first.
-4. Improve charts, unit preferences (persistence and optional per-group choices), search, responsive behavior, accessibility and theme contrast.
-5. Plan individual motorcycle detail pages and SEO-friendly routes, then expand coverage around useful comparison groups and search demand. Branding, launch and monetization later.
+Next, finish the field review above, secure exact-model photo permissions, check actual mobile devices and review the private preview before a public launch.
 
 ## Important limitations
 
@@ -57,10 +43,10 @@ GitHub connector file checkout (direct clone unavailable). npm ci, publication v
 - Some records deliberately contain many nulls; never backfill from the old prototype.
 - Validator detects overlapping year ranges within the same market key; cross-market overlap and equivalent variants require manual review.
 - Public region/source listings intentionally omitted. No source metadata removal from stored data.
-- Preferences are not persisted. Individual bike pages, final visual design and SEO are not implemented.
-- No approval to merge or deploy. Keep master unchanged.
+- Preferences are not persisted. Individual bike pages and full SEO are not implemented.
+- Keep master unchanged. Private preview only until public launch is approved.
 - Review installed Next.js guidance and run local tests when making application changes.
 
 ## Resume prompt
 
-"Continue Moto Specs from PROJECT_STATUS.md on core-refinement. Review and improve the 18 existing motorcycle records under our international catalog policy, then discuss the next comparison UI improvements."
+"Continue Moto Specs from PROJECT_STATUS.md on core-refinement. Review and improve the 18 existing motorcycle records under our international catalog policy, then review licensed photo coverage and mobile usability."

@@ -21,9 +21,9 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## Scope and product decisions
 
 - Build a reliable motorcycle specification comparison website using the existing Next.js App Router, React, JavaScript, Tailwind CSS and Recharts stack.
-- Keep the homepage search-first: show title, description and search initially. Reveal results only when relevant; retain selections across searches.
+- Keep the search-first homepage with a dismissible example as described in ENDURANCE.md. Retain selections across searches.
 - Limit active comparisons to four motorcycles. Do not add filters or change the limit without approval.
-- Show the specification table for one or more selected motorcycles, followed by charts only for two or more. Avoid empty comparison sections.
+- Show charts above key specs for two or more bikes. Show key specs and expandable details for one or more. Follow ENDURANCE.md for highlights and images.
 - Prioritize accuracy, accessibility, responsiveness, simplicity and neutral comparisons. A lower or higher specification is not universally better.
 
 ## Implementation

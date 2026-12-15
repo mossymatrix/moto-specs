@@ -4,9 +4,9 @@ A search-first motorcycle specification comparison application. The goal is to m
 
 ## Current features
 
-- Search by make or model, with normalized matching and a 300 ms debounce.
+- Search by make, model or year, with normalized matching and a 300 ms debounce.
 - Compare up to four motorcycles in a side-by-side specification table.
-- View horsepower, torque and reported weight charts for multiple selections.
+- View horsepower, torque and displacement charts for multiple selections.
 - Retain selected motorcycles when changing or clearing the search.
 
 The application is an early prototype using 18 replacement v1 records in src/data/bikes.verified.json. The filename and verification flags do not establish factual accuracy; independent source review is incomplete. Missing specifications remain null. The original flat bikes.json is retired from the UI and retained as a historical fixture.
@@ -49,7 +49,7 @@ AGENTS.md       Development instructions for AI coding agents
 
 Accuracy first; simple search-driven interactions; neutral comparisons rather than universal winners; accessible, responsive interfaces; maintainable code and scalable data.
 
-The comparison limit is four motorcycles. The initial homepage shows the title, description and search. Results appear when searching; selected motorcycles persist across searches. Show the table when at least one motorcycle is selected and charts only when at least two are selected. The table precedes charts. These are intended behaviors; some edge cases still need refinement.
+See [Endurance](ENDURANCE.md) for the homepage example, four-bike comparison flow, accessible highlights, expanded specifications, photo standards and static export.
 
 ## Adding or correcting specifications
 
@@ -87,7 +87,7 @@ Run `npm run test:data` for synthetic regression tests. Run `npm run validate:da
 
 ## Measurement utilities
 
-`src/lib/units.mjs` implements bidirectional conversions, mixed US and metric presets, per-group overrides, formatted specifications, chart values and derived power-to-weight ratios. Run `npm run test:units` for conversion tests or `npm test` for all data and unit tests. Use a current Node.js LTS release supporting JSON import attributes. The comparison interface consumes these helpers via src/lib/bike-display.mjs. Missing numeric values display as N/A; preserve unrounded canonical numbers for comparisons and calculate power-to-weight only after confirming comparable source definitions.
+`src/lib/units.mjs` implements bidirectional conversions, mixed US and metric presets, per-group overrides, formatted specifications, chart values and derived power-to-weight ratios. Run `npm run test:units` for conversion tests or `npm test` for all data and unit tests. Use a current Node.js LTS release supporting JSON import attributes. The comparison interface consumes these helpers via src/lib/bike-display.mjs. Missing numeric values format as N/A and display as a dash in tables; preserve unrounded canonical numbers for comparisons and calculate power-to-weight only after confirming comparable source definitions.
 
 ## Record identity and verification
 
@@ -95,7 +95,7 @@ Generate each new record's permanent UUID v4 with `node -p "require('node:crypto
 
 ## Migration checks
 
-Run `npm run validate:data -- src/data/bikes.verified.json --publish`, `npm test`, `npm run lint` and `npm run build`. The publication validator is a structural gate, not factual verification. The UI excludes unknown chart measurements, displays N/A for unavailable values, retains internal source references, and retains up to four selections in selection order. Do not use the legacy bikes.json as a fallback.
+Run `npm run validate:data -- src/data/bikes.verified.json --publish`, `npm test`, `npm run lint` and `npm run build`. The publication validator is a structural gate, not factual verification. The UI excludes unknown chart measurements, displays a dash for unavailable table values, retains internal source references, and retains up to four selections in selection order. Do not use the legacy bikes.json as a fallback.
 
 ## International catalog policy
 

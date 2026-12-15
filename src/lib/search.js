@@ -23,5 +23,7 @@ export function getSearchScore(bike, normalizedSearch) {
   if (model.includes(normalizedSearch)) return 30;
   if (make.includes(normalizedSearch)) return 20;
 
+  const year = String(bike.year_start);
+  if (year === normalizedSearch || (year + fullName).includes(normalizedSearch) || (fullName + year).includes(normalizedSearch)) return 15;
   return 0;
 }

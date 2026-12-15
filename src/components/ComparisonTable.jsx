@@ -1,36 +1,48 @@
-import { bikeIdentity, categoryLabel, comparisonRows, formatComparisonValue } from "../lib/bike-display.mjs";
+import { useState } from "react";
+import { formatComparisonValue } from "../lib/bike-display.mjs";
+import { keyRows, detailsFor, leaders } from "../lib/comparison.mjs";
 
-export default function ComparisonTable({ selectedBikes, preset = "us" }) {
-  if (!selectedBikes.length) return null;
-  return (
-    <section className="mb-10">
-      <h2 className="text-xl font-semibold mb-4">Comparison</h2>
-      <p className="text-sm text-gray-600 mb-3">N/A indicates an unavailable specification. Weight and power-to-weight use wet or curb weight unless marked “without fuel”.</p>
-      <div className="overflow-x-auto border rounded-xl" tabIndex={0} role="region" aria-label="Motorcycle specification comparison">
-        <table className="min-w-full text-sm">
-          <thead className="bg-gray-100">
-            <tr>
-              <th scope="col" className="text-left p-3 border-b">Spec</th>
-              {selectedBikes.map(bike => (
-                <th scope="col" key={bike.id} className="text-left p-3 border-b min-w-[180px]">
-                  <div className="font-semibold">{bike.make} {bike.model}</div>
-                  <div className="text-gray-600 font-normal">{bikeIdentity(bike)} · {categoryLabel(bike.category)}</div>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {comparisonRows.map(row => (
-              <tr key={row.label}>
-                <th scope="row" className="text-left p-3 border-b font-medium">{row.label}</th>
-                {selectedBikes.map(bike => (
-                  <td key={bike.id} className="p-3 border-b">{formatComparisonValue(bike, row, preset)}</td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  );
+function SpecTable({ bikes, rows, title, preset }) {
+  return <div className="scroll" role="region" aria-label={title} tabIndex={0}>
+    <table>
+      <thead><tr><th scope="col">{title}</th>{bikes.map((b, i) =>
+        <th key={b.id} data-slot={i} scope="col"><i />{b.model}</th>)}</tr></thead>
+      <tbody>{rows.map(row => {
+        const marks = leaders(bikes, row);
+        return <tr key={row.label}>
+          <th scope="row">{row.label}</th>
+          {bikes.map((bike, i) => {
+            const value = formatComparisonValue(bike, row, preset);
+            return <td key={bike.id}>
+              {marks[i] ? <span className="leader">
+                <span className="sr-only">{marks[i]} </span>
+                <span aria-hidden="true">{marks[i] === "Lowest" ? "↓ " : "↑ "}</span>{value}
+              </span> : value === "N/A" ? "—" : value}
+            </td>;
+          })}
+        </tr>;
+      })}</tbody>
+    </table>
+  </div>;
+}
+
+export default function ComparisonTable({ selectedBikes: bikes, preset }) {
+  const [expanded, setExpanded] = useState(false);
+  return <section>
+    <div className="line">
+      <h2>Key specs</h2>
+      <button aria-expanded={expanded} aria-controls="details" onClick={() => setExpanded(!expanded)}>
+        {expanded ? "Key specs only −" : "All specs +"}
+      </button>
+    </div>
+    <SpecTable bikes={bikes} rows={keyRows(bikes)} title="Specification" preset={preset} />
+    <p className="note">— Unreported · ↑ Highest · ↓ Lowest · Power / weight uses wet or curb weight unless marked without fuel.</p>
+    <div id="details" hidden={!expanded}>
+      {expanded && detailsFor(bikes).map(({ title, rows }) =>
+        <details key={title} open>
+          <summary>{title}</summary>
+          <SpecTable bikes={bikes} rows={rows} title={title} preset={preset} />
+        </details>)}
+    </div>
+  </section>;
 }

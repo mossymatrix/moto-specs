@@ -1,0 +1,136 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import SearchBar from "./SearchBar";
+import BikeSelector from "./BikeSelector";
+import ComparisonCharts from "./ComparisonCharts";
+import ComparisonTable from "./ComparisonTable";
+import SelectedBikesBar from "./SelectedBikesBar";
+import ResultsSummary from "./ResultsSummary";
+import { normalizeText, getSearchScore } from "../lib/search";
+
+export default function Comparison({ bikes }) {
+  const [selectedBikeIds, setSelectedBikeIds] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
+  const [showAllResults, setShowAllResults] = useState(false);
+  const [preset, setPreset] = useState("us");
+
+  function handleBikeToggle(bikeId) {
+    setSelectedBikeIds((prevIds) => {
+      if (prevIds.includes(bikeId)) {
+        return prevIds.filter((id) => id !== bikeId);
+      }
+
+      if (prevIds.length >= 4) return prevIds;
+
+      return [...prevIds, bikeId];
+    });
+  }
+
+  function clearSelection() {
+    setSelectedBikeIds([]);
+  }
+
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      setDebouncedSearchTerm(searchTerm);
+      setShowAllResults(false);
+    }, 300);
+
+    return () => clearTimeout(timeoutId);
+  }, [searchTerm]);
+
+  const normalizedSearch = normalizeText(debouncedSearchTerm);
+
+  const matchingBikes =
+    normalizedSearch === ""
+      ? []
+      : bikes
+          .map((bike) => ({
+            bike,
+            score: getSearchScore(bike, normalizedSearch),
+          }))
+          .filter((item) => item.score > 0)
+          .sort((a, b) => {
+            if (b.score !== a.score) return b.score - a.score;
+
+            const nameA = `${a.bike.make} ${a.bike.model}`;
+            const nameB = `${b.bike.make} ${b.bike.model}`;
+            return nameA.localeCompare(nameB);
+          })
+          .map((item) => item.bike);
+
+  const visibleBikes = showAllResults
+    ? matchingBikes
+    : matchingBikes.slice(0, 8);
+
+  const selectedBikes = selectedBikeIds.map(id => bikes.find(bike => bike.id === id)).filter(Boolean);
+
+  const hasSearch = searchTerm.trim() !== "";
+  const hasSelected = selectedBikes.length > 0;
+  const example = !hasSelected && !hasSearch;
+  const examples = ["2023-yamaha-tenere-700", "2023-ktm-790-adventure"]
+    .map(slug => bikes.find(bike => bike.slug === slug)).filter(Boolean);
+  const shown = example ? examples : selectedBikes;
+  const search = <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />;
+  const Heading = hasSelected ? "h1" : "h2";
+
+  return (
+    <>
+      <header>
+        <div className="wrap nav">
+          <button className="brand" onClick={() => {clearSelection(); setSearchTerm("");}}><i />MotoSpecs</button>
+          {hasSelected && search}
+          <div className="units" role="group" aria-label="Display units">
+            {["us", "metric"].map(unit => (
+              <button key={unit} aria-pressed={preset === unit} onClick={() => setPreset(unit)}>
+                {unit === "us" ? "US" : "Metric"}
+              </button>
+            ))}
+          </div>
+        </div>
+      </header>
+      <main className="wrap">
+        {!hasSelected && <div className="hero">
+          <h1>Compare motorcycles</h1>
+          <p>Search by make, model or year to compare up to four bikes.</p>
+          {search}
+        </div>}
+        {hasSearch && <div className="results">
+          {debouncedSearchTerm !== searchTerm ? <p role="status">Searching…</p> : <>
+            <ResultsSummary searchTerm={searchTerm} totalResults={matchingBikes.length}
+              visibleCount={visibleBikes.length} showAllResults={showAllResults}
+              setShowAllResults={setShowAllResults} />
+            <BikeSelector bikes={visibleBikes} selectedBikeIds={selectedBikeIds}
+              handleBikeToggle={id => {
+                handleBikeToggle(id);
+                setSearchTerm("");
+                window.scrollTo(0, 0);
+              }} searchTerm={searchTerm} preset={preset} />
+          </>}
+        </div>}
+        {shown.length > 0 && <div style={{ "--count": shown.length }} data-count={shown.length}>
+          <div className="line">
+            <Heading>{example ? "Example comparison" : "Compare bikes"}</Heading>
+            {example ? <button className="action" onClick={() => setSelectedBikeIds(examples.map(b => b.id))}>
+              Use these bikes
+            </button> : <div className="actions">
+              <button onClick={clearSelection}>Clear all</button>
+              {shown.length < 4 && <button className="action" onClick={() => {
+                const input = document.getElementById("bike-search");
+                input.focus();
+                input.select();
+                window.scrollTo(0, 0);
+              }}>+ Add bike</button>}
+            </div>}
+          </div>
+          <SelectedBikesBar selectedBikes={shown} handleBikeToggle={example ? null : handleBikeToggle} />
+          {shown.length >= 2 && <ComparisonCharts selectedBikes={shown} preset={preset} />}
+          <ComparisonTable selectedBikes={shown} preset={preset} />
+        </div>}
+        <footer>Catalog preview · {bikes.length} motorcycles · Specifications under review</footer>
+      </main>
+    </>
+  );
+}

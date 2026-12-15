@@ -53,7 +53,8 @@ export function formatComparisonValue(bike, row, preset = "us") {
     return value === "N/A" ? value : value + suffix;
   }
   const value = readSpec(bike, row.path);
-  if (!row.group) return formatText(value);
+  if (Array.isArray(value)) return value.map(item => typeof item === "number" ? Number(item.toFixed(3)) : item).join(", ") || "N/A";
+  if (!row.group) return formatText(value).replaceAll("_", " ");
   const formatted = formatSpec(value, row.group, { preset });
   const max = row.maxPath ? readSpec(bike, row.maxPath) : null;
   if (formatted !== "N/A" && typeof max === "number" && max > value) {
