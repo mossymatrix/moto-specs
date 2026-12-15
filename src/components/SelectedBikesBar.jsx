@@ -2,8 +2,7 @@ import Image from "next/image";
 import { bikeIdentity } from "../lib/bike-display.mjs";
 
 function BikePhoto({ bike }) {
-  const src = bike.photoFile ? "/bikes/" + bike.photoFile :
-    bike.review ? "/review-bikes/" + bike.review.file : null;
+  const src = (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/bikes/" + bike.photoFile;
   if (!src) return <span className="pending">Photo pending</span>;
 
   return <div className="photo-frame">
@@ -24,7 +23,7 @@ export default function SelectedBikesBar({ selectedBikes, handleBikeToggle }) {
           <p><i />{bike.make} · {bikeIdentity(bike)}</p>
           <h3>{bike.model}</h3>
           {bike.credit && <small>{bike.creditUrl ?
-            <a href={bike.creditUrl} className="underline">{bike.credit}</a> : bike.credit}</small>}
+            <a href={bike.creditUrl} target="_blank" rel="noopener noreferrer" className="underline">{bike.credit}</a> : bike.credit}</small>}
         </div>
       </article>
     ))}

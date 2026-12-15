@@ -1,7 +1,7 @@
 @import "tailwindcss";
-@font-face {font-family:Inter;src:url(/fonts/Inter_400Regular.woff);font-display:swap}
-@font-face {font-family:Inter;src:url(/fonts/Inter_700Bold.woff);font-weight:700;font-display:swap}
-@font-face {font-family:Oswald;src:url(/fonts/Oswald_700Bold.woff);font-weight:700;font-display:swap}
+@font-face {font-family:Inter;src:url(../../public/fonts/Inter_400Regular.woff);font-display:swap}
+@font-face {font-family:Inter;src:url(../../public/fonts/Inter_700Bold.woff);font-weight:700;font-display:swap}
+@font-face {font-family:Oswald;src:url(../../public/fonts/Oswald_700Bold.woff);font-weight:700;font-display:swap}
 :root {--navy:#062448;--line:#cedde6;--bg:#eef4f7;--muted:#405875}
 body {margin:0;background:var(--bg);color:var(--navy);font:15px/1.45 Inter,Arial,sans-serif}
 .wrap {width:min(1160px,94%);margin:auto}
@@ -153,3 +153,4 @@ summary {font-size:17px;padding:8px}
   [data-count="3"] .art:not(:has(.pending)) {height:calc(19vw + 32px);padding-top:27px}
   [data-count="1"] .art:not(:has(.pending)) {height:180px}
 }
+.caption small { display: block; overflow-wrap: anywhere; font-size: .75rem; }

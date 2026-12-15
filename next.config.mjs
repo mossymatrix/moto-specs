@@ -1,18 +1,10 @@
-import { existsSync } from "node:fs";
-import { execFileSync } from "node:child_process";
-
-if (process.env.MOTO_PRIVATE_REVIEW !== "1" && existsSync("public/review-bikes")) {
-  throw Error("Remove the review-bikes directory before building outside private review.");
-}
-
-// A private review build can show placeholders. Public static exports require the full catalog.
-if (process.env.MOTO_EXPORT === "1" && process.env.MOTO_PRIVATE_REVIEW !== "1") {
-  execFileSync(process.execPath, ["scripts/check-photos.mjs"], { stdio: "inherit" });
-}
-
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  ...(process.env.MOTO_EXPORT === "1" ? { output: "export" } : {}),
-};
-
-export default nextConfig;
+import {existsSync, readFileSync} from "node:fs";
+const read = name => JSON.parse(readFileSync("src/data/"+name+".json","utf8"));
+const photos = read("demo-photos");
+const records = read("bikes.verified");
+if (records.length !== 18 || records.some(({slug}) => {
+  const photo = photos[slug];
+  return !photo || !existsSync("public/bikes/"+photo.file) || !photo.source.startsWith("https://");
+})) throw Error("Incomplete portfolio catalog");
+const config = {output: "export", basePath: process.env.NEXT_PUBLIC_BASE_PATH || ""};
+export default config;
