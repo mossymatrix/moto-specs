@@ -78,6 +78,10 @@ function validateDataset(records, schema, categories, {publish=false}={}) {
     const d=bike.dimensions,w=bike.weight_capacity,p=bike.performance,t=bike.transmission,v=bike.verification;
     if(known(d.seat_height_max_mm)&&(!known(d.seat_height_mm)||d.seat_height_max_mm<d.seat_height_mm)) fail("/dimensions/seat_height_max_mm","requires a lower seat height no greater than the upper value");
     if(known(w.dry_weight_kg)&&known(w.wet_weight_kg)&&w.wet_weight_kg<w.dry_weight_kg) fail("/weight_capacity/wet_weight_kg","less than dry weight; reconcile source definitions");
+    if(known(w.weight_without_fuel_kg)) {
+      if(known(w.wet_weight_kg)&&w.weight_without_fuel_kg>w.wet_weight_kg) fail("/weight_capacity/weight_without_fuel_kg","exceeds wet weight");
+      if(known(w.dry_weight_kg)&&w.weight_without_fuel_kg<w.dry_weight_kg) fail("/weight_capacity/weight_without_fuel_kg","less than dry weight");
+    }
     if(known(t.gears)&&known(t.gear_ratios)&&t.gears!==t.gear_ratios.length) fail("/transmission/gear_ratios","number of ratios must match fixed forward gears");
     for(const [prefix,unit] of [["power","kw"],["torque","nm"]]) {
       if(!known(p[`${prefix}_${unit}`])&&known(p[`${prefix}_rpm`])) fail(`/performance/${prefix}_${unit}`,"peak RPM requires a corresponding measurement");

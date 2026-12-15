@@ -82,6 +82,7 @@
   "weight_capacity": {
     "dry_weight_kg": null,
     "wet_weight_kg": null,
+    "weight_without_fuel_kg": null,
     "fuel_capacity_l": null,
     "payload_kg": null,
     "battery_capacity_kwh": null

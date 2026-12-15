@@ -8,7 +8,7 @@ A record represents one make/model/meaningful trim, optional market scope and in
 
 ## Fields and units
 
-The authoritative field/type list is bike.schema.json; bike.template.json illustrates every required key. Every group and key is required; unknown specification values are null. No empty strings, invented values or unit suffixes in numeric values. False means confirmed absent. Standard equipment only unless notes explicitly specify options.
+The authoritative field/type list is bike.schema.json; bike.template.json illustrates every required key. Every group and key is required except the optional weight_without_fuel_kg extension for existing v1 records; unknown specification values are null. No empty strings, invented values or unit suffixes in numeric values. False means confirmed absent. Standard equipment only unless notes explicitly specify options.
 
 | Group | Meaning |
 | --- | --- |
@@ -59,3 +59,5 @@ The initial v1.0.0 contract excludes power_basis, torque_basis, power_location, 
 ## International catalog policy
 
 Use actual model years regardless of US availability. Prefer a country-neutral record and slug; retain existing known market codes when they help identify the sourced variant. Distinguish regional records only when tracked specifications meaningfully differ, and review overlaps across market codes manually (the current validator enforces overlaps within the same market key, not across all market scopes). Do not assume international and US specifications are interchangeable. Public labels omit market and generic Standard trim; source evidence remains internal. Default display is mixed US units independent of market.
+
+Use reported wet or curb weight first. When unavailable, use the published weight without fuel (weight_capacity.weight_without_fuel_kg) in the table, weight chart and power-to-weight calculation. Label this basis “without fuel”. Keep dry weight separate and never estimate fuel mass.

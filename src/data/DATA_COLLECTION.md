@@ -15,3 +15,5 @@ Validate draft arrays with `npm run validate:data -- path/to/records.json`; add 
 Do not require separate measurement-method metadata. Preserve useful reported conditions in evidence notes when available, without inventing missing information. Keep assigned UUIDs unchanged on subsequent edits.
 
 Use MotorcycleSpecs.co.za as a competitor and secondary cross-check, not as a sole authority or bulk-copy source. Preserve internal source evidence; do not display source listings or market labels in the public comparison UI. Generic Standard trim is hidden. Verify that source values match the year and variant even when using international sources. Prefer a manufacturer's explicit canonical kW figure over ambiguous hp/PS conversions. Passing automated checks does not establish factual accuracy.
+
+Use reported wet or curb weight first. When unavailable, use the published weight without fuel (weight_capacity.weight_without_fuel_kg) in the table, weight chart and power-to-weight calculation. Label this basis “without fuel”. Keep dry weight separate and never estimate fuel mass.

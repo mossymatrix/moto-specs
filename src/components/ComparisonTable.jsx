@@ -5,7 +5,7 @@ export default function ComparisonTable({ selectedBikes, preset = "us" }) {
   return (
     <section className="mb-10">
       <h2 className="text-xl font-semibold mb-4">Comparison</h2>
-      <p className="text-sm text-gray-600 mb-3">N/A indicates an unavailable specification. Power-to-weight uses wet weight only.</p>
+      <p className="text-sm text-gray-600 mb-3">N/A indicates an unavailable specification. Weight and power-to-weight use wet or curb weight unless marked “without fuel”.</p>
       <div className="overflow-x-auto border rounded-xl" tabIndex={0} role="region" aria-label="Motorcycle specification comparison">
         <table className="min-w-full text-sm">
           <thead className="bg-gray-100">

@@ -2816,7 +2816,8 @@
       "wet_weight_kg": null,
       "fuel_capacity_l": 20,
       "payload_kg": null,
-      "battery_capacity_kwh": null
+      "battery_capacity_kwh": null,
+      "weight_without_fuel_kg": 203
     },
     "features": {
       "traction_control": true,
@@ -2847,7 +2848,7 @@
           "title": "KTM 790 Adventure 2023 technical specifications",
           "url": "https://www.ktm.com/es-ar/models/adventure/ktm-790-adventure2023/especificaciones-tecnicas.html",
           "locator": "Engine, chassis, suspension and dimensions",
-          "accessed_on": "2026-12-06"
+          "accessed_on": "2026-12-15"
         },
         {
           "id": "s3",
@@ -3377,9 +3378,18 @@
           "original_value": "NGK LMAR9AI-10",
           "original_unit": null,
           "notes": null
+        },
+        {
+          "field": "/weight_capacity/weight_without_fuel_kg",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 203,
+          "original_unit": "kg",
+          "notes": "KTM technical sheet lists 203 kg without fuel. The manual gives approximately 200 kg."
         }
       ],
-      "notes": "International 2023 launch specification replaces retired 2024 US development record de4a3cb6-24c1-4236-8b96-4e595d13b43e. KTM launch torque 88 Nm; Argentina page 87 Nm. Argentina weight 203 kg without fuel is neither confirmed dry nor wet; leave both null. Nordic release explicitly reports 69.9 kW. Manual reports approximately 200 kg without fuel. Use manual tire markings, including radial rear construction."
+      "notes": "International 2023 launch specification replaces retired 2024 US development record de4a3cb6-24c1-4236-8b96-4e595d13b43e. KTM launch torque 88 Nm; Argentina page 87 Nm. Nordic release explicitly reports 69.9 kW. Use manual tire markings, including radial rear construction."
     }
   },
   {
@@ -5636,7 +5646,8 @@
       "wet_weight_kg": null,
       "fuel_capacity_l": 13,
       "payload_kg": null,
-      "battery_capacity_kwh": null
+      "battery_capacity_kwh": null,
+      "weight_without_fuel_kg": 146
     },
     "features": {
       "traction_control": true,
@@ -5667,7 +5678,15 @@
           "kind": "other",
           "locator": "Specifications",
           "id": "s2",
-          "accessed_on": "2026-12-06"
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "id": "s3",
+          "title": "Dirt Rider — 2023 Husqvarna 701 Enduro",
+          "kind": "other",
+          "url": "https://www.dirtrider.com/story/dirt-bikes/husqvarna-701-enduro-first-look-2023/",
+          "locator": "2023 Husqvarna 701 Enduro Specifications",
+          "accessed_on": "2026-12-15"
         }
       ],
       "evidence": [
@@ -5959,6 +5978,16 @@
           "original_value": "240 mm disc, Brembo single-piston caliper",
           "notes": null,
           "original_unit": null
+        },
+        {
+          "field": "/weight_capacity/weight_without_fuel_kg",
+          "source_ids": [
+            "s2",
+            "s3"
+          ],
+          "original_value": 146,
+          "original_unit": "kg",
+          "notes": "Published weight without fuel, also reported by Dirt Rider as 322 lb."
         }
       ],
       "notes": "Street-legal dual sport. Secondary year-specific table supplies additional technical figures. Weight without fuel is not treated as dry or wet weight."
@@ -7564,7 +7593,8 @@
       "wet_weight_kg": null,
       "fuel_capacity_l": 13.7,
       "payload_kg": null,
-      "battery_capacity_kwh": null
+      "battery_capacity_kwh": null,
+      "weight_without_fuel_kg": 158
     },
     "features": {
       "traction_control": null,
@@ -7939,9 +7969,18 @@
           "original_value": "Mechanical PASC slipper clutch",
           "notes": null,
           "original_unit": null
+        },
+        {
+          "field": "/weight_capacity/weight_without_fuel_kg",
+          "source_ids": [
+            "s2"
+          ],
+          "original_value": 158,
+          "original_unit": "kg",
+          "notes": "KTM technical specifications list 158 kg without fuel. The 155 kg dry figure in secondary listings is a different measure."
         }
       ],
-      "notes": "US listing corroborates international specifications. KTM lists 158 kg without fuel, other tables list 155 kg dry. Weight fields withheld. Tank capacity approximate."
+      "notes": "US listing corroborates international specifications. Tank capacity approximate."
     }
   },
   {

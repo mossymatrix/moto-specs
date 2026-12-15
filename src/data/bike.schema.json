@@ -666,6 +666,11 @@
           "minimum": 0,
           "description": "Reported wet or curb weight"
         },
+        "weight_without_fuel_kg": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0,
+          "description": "Reported weight excluding fuel"
+        },
         "fuel_capacity_l": {
           "type": [
             "number",

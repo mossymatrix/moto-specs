@@ -12,15 +12,15 @@ test("replacement catalog contains all 18 unique motorcycle records", () => {
 });
 test("KLR values come from replacement canonical fields", () => {
   assert.equal(formatComparisonValue(klr, row("Displacement")), "652 cc");
-  assert.equal(formatComparisonValue(klr, row("Wet weight")), "456.2 lb");
+  assert.equal(formatComparisonValue(klr, row("Reported weight")), "456.2 lb");
   assert.equal(formatComparisonValue(klr, row("Fuel capacity")), "6.1 US gal");
   assert.equal(formatComparisonValue(klr, row("Power")), "N/A");
-  assert.equal(formatComparisonValue(klr, row("Power / wet weight")), "N/A");
+  assert.equal(formatComparisonValue(klr, row("Power / weight")), "N/A");
 });
 test("preset changes convert canonical values without modifying the record", () => {
-  assert.equal(formatComparisonValue(klr, row("Wet weight"), "metric"), "206.9 kg");
+  assert.equal(formatComparisonValue(klr, row("Reported weight"), "metric"), "206.9 kg");
   assert.equal(formatComparisonValue(klr, row("Fuel capacity"), "metric"), "23.09 L");
-  assert.equal(formatComparisonValue(klr, row("Wet weight")), "456.2 lb");
+  assert.equal(formatComparisonValue(klr, row("Reported weight")), "456.2 lb");
 });
 test("identity hides market and generic trim", () => {
   assert.equal(bikeIdentity(klr), "2023 · Non-ABS");
@@ -58,4 +58,23 @@ test("2023 international KTM replaces the 2024 record", () => {
   assert.equal(ktm[0].slug, "2023-ktm-790-adventure");
   assert.equal(ktm[0].performance.power_kw, 69.9);
   assert.equal(ktm[0].performance.torque_nm, 88);
+});
+
+test("published weights without fuel carry their basis through tables and charts", () => {
+  const spec = chartSpecs.find(item => item.group === "weight");
+  for (const [model, kg] of [["790 Adventure", 203], ["RC 390", 158], ["701 Enduro", 146]]) {
+    const bike = bikes.find(item => item.model === model);
+    assert.equal(formatComparisonValue(bike, row("Reported weight"), "metric"), kg + " kg (without fuel)");
+    assert.match(formatComparisonValue(bike, row("Reported weight")), /lb \(without fuel\)$/);
+    assert.match(formatComparisonValue(bike, row("Power / weight")), /hp\/lb \(without fuel\)$/);
+    const chart = buildChartData([klr, bike], spec, "metric");
+    assert.equal(chart.data[1].value, kg);
+    assert.match(chart.data[1].name, /without fuel/);
+    assert.match(chart.data[1].fullName, /without fuel/);
+    assert.doesNotMatch(chart.data[0].name, /without fuel/);
+  }
+  const both = { ...klr, weight_capacity: { ...klr.weight_capacity, weight_without_fuel_kg: 190 } };
+  assert.equal(formatComparisonValue(both, row("Reported weight")), "456.2 lb");
+  const dry = { ...klr, weight_capacity: { dry_weight_kg: 180 } };
+  assert.equal(formatComparisonValue(dry, row("Reported weight")), "N/A");
 });

@@ -44,3 +44,13 @@ test("all five removed measurement metadata fields are rejected",()=>{for(const 
 test("peak RPM still requires a corresponding power or torque measurement",()=>{const b=draft();b.performance.power_rpm=5000;rejects([b],/peak RPM requires a corresponding measurement/);});
 
 test("international record can be verified without a market code",()=>{const b=verified();b.market=null;b.verification.evidence=b.verification.evidence.filter(e=>e.field!=="/market");assert.deepEqual(validate([b],{publish:true}),[]);});
+
+test("weight without fuel must be positive, consistent and sourced", () => {
+  const b = verified();
+  b.weight_capacity.weight_without_fuel_kg = 0;
+  rejects([b], /weight_without_fuel_kg/);
+  b.weight_capacity.weight_without_fuel_kg = 158;
+  rejects([b], /weight_without_fuel_kg/);
+  b.weight_capacity.wet_weight_kg = 150;
+  rejects([b], /exceeds wet weight/);
+});

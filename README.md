@@ -6,7 +6,7 @@ A search-first motorcycle specification comparison application. The goal is to m
 
 - Search by make or model, with normalized matching and a 300 ms debounce.
 - Compare up to four motorcycles in a side-by-side specification table.
-- View horsepower, torque and wet-weight charts for multiple selections.
+- View horsepower, torque and reported weight charts for multiple selections.
 - Retain selected motorcycles when changing or clearing the search.
 
 The application is an early prototype using 18 replacement v1 records in src/data/bikes.verified.json. The filename and verification flags do not establish factual accuracy; independent source review is incomplete. Missing specifications remain null. The original flat bikes.json is retired from the UI and retained as a historical fixture.
@@ -96,3 +96,5 @@ Run `npm run validate:data -- src/data/bikes.verified.json --publish`, `npm test
 ## International catalog policy
 
 Moto Specs covers motorcycles worldwide, with mixed US display units by default. Use the actual model year, not the first US release year. Market is a required JSON key with an optional value (null for international or unspecified scope); retain country codes when useful for source accuracy. Do not create regional duplicates unless meaningful specifications differ. Prefer country-neutral slugs, adding a distinguishing suffix only when needed. Public labels show model year and meaningful trim, not country or generic Standard trim. Source evidence remains internal, not listed in comparisons. The 2023 international KTM 790 Adventure replaces the 2024 US development record.
+
+Use reported wet or curb weight first. When unavailable, use the published weight without fuel (weight_capacity.weight_without_fuel_kg) in the table, weight chart and power-to-weight calculation. Label this basis “without fuel”. Keep dry weight separate and never estimate fuel mass.

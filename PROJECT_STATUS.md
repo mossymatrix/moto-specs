@@ -24,12 +24,12 @@ Become the premium worldwide motorcycle specification and comparison resource, w
 ## December 15 source review
 
 - 0f267e4 adds 113 previously missing values across Panigale V2 (40), GSX250R ABS (31), RC 390 (19), Multistrada 950 (13), 701 Enduro (5) and 790 Adventure (5). Ninja 400 rear tire corroborated by exact model parts fiche. No identity changes.
-- Use KTM Nordic launch power and torque, manual tire markings and Ducati MY21 base-model trail in mm. Keep KTM weights without fuel out of dry/wet comparisons.
+- Use KTM Nordic launch power and torque, manual tire markings and Ducati MY21 base-model trail in mm. Use the published weight without fuel when wet or curb weight is unavailable. The 790 Adventure uses 203 kg, RC 390 uses 158 kg and 701 Enduro uses 146 kg. Label these values in comparisons, ratios and charts.
 - Reviewed sources across all 18 at varying depth. Field-by-field sign-off remains open. Prioritize remaining secondary evidence, especially the US Tiger 900 GT table, Street Triple S precision, BMW package and speed claims, and the new Panigale figures against a factory archive. Keep unresolved figures unknown.
 
 ## Last verification
 
-GitHub connector file checkout (direct clone unavailable). npm ci, publication validation (18), 35 tests across three retrieved suites, lint and production build passed. Checked comparison formatting for all records in both presets and missing chart values on the three priority bikes. Browser interaction and full repository file inventory unverified.
+GitHub connector file checkout (direct clone unavailable). npm ci, publication validation (18), 37 tests across three retrieved suites, lint and production build passed. Checked comparison formatting for all records in both presets and weight fallback labels on the three affected bikes. Browser interaction and full repository file inventory unverified.
 
 ## Next session — immediate priority
 
