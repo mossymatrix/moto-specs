@@ -35,7 +35,7 @@ Hi,
 
 I'm building Moto Specs, a motorcycle comparison website that I plan to feature in my web development portfolio. Could I use a side-profile photograph of [model, year and trim] on the public comparison page and in screenshots of that page in my portfolio?
 
-I'd like to resize the photo, remove the background and serve it as a WebP file. Could you confirm whether you own those rights, what credit or link you require and whether there are any fees, usage limits or expiration dates? I'd also appreciate confirmation of the exact model year and trim shown.
+I’d like to display the original photograph with only a simple crop around the motorcycle. Could you confirm whether you own those rights, what credit or link you require and whether there are any fees, usage limits or expiration dates? I'd also appreciate confirmation of the exact model year and trim shown.
 
 Thanks,  
 David

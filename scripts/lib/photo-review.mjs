@@ -30,14 +30,16 @@ export async function checkPhotos(bikes, photos, directory = "public/bikes") {
     throw err;
   });
   for (const name of files) {
-    if (!name.endsWith(".webp") || !slugs.has(name.slice(0,-5))) failures.push("Unexpected public asset " + name);
+    if (!/^.+\.(jpe?g|png|webp)$/i.test(name) || !slugs.has(name.slice(0,name.lastIndexOf(".")))) failures.push("Unexpected public asset " + name);
   }
   for (const slug of Object.keys(photos)) if (!slugs.has(slug)) failures.push("Unknown bike " + slug);
   const hashes = new Set();
   for (const slug of slugs) {
     const issues = reviewIssues(photos[slug]);
-    const file = slug + ".webp";
-    if (!files.includes(file)) issues.push("missing WebP");
+    const file = photos[slug]?.file ?? slug + ".webp";
+    const matches = files.filter(name => name.slice(0, name.lastIndexOf(".")) === slug);
+    if (matches.length > 1) issues.push("multiple images for one bike");
+    if (!matches.includes(file)) issues.push("missing photograph");
     else {
       const data = await readFile(join(directory, file));
       const hash = createHash("sha256").update(data).digest("hex");
@@ -47,12 +49,11 @@ export async function checkPhotos(bikes, photos, directory = "public/bikes") {
       try {
         const image = sharp(data, {failOn:"warning"});
         const info = await image.metadata();
-        if (info.format !== "webp" || info.width !== 1200 || info.height !== 700 ||
-            !info.hasAlpha || info.pages > 1) issues.push("expected transparent 1200 × 700 WebP");
-        else {
-          const alpha = (await image.stats()).channels.at(-1);
-          if (alpha.min !== 0 || alpha.max !== 255) issues.push("check transparent background and subject");
-        }
+        const extension = file.split(".").pop().toLowerCase();
+        const format = extension === "jpg" ? "jpeg" : extension;
+        if (info.format !== format || !["jpeg", "png", "webp"].includes(format) || info.pages > 1)
+          issues.push("expected one JPEG, PNG or WebP photograph");
+        await image.stats();
       } catch { issues.push("unreadable photograph"); }
     }
     if (issues.length) failures.push(slug + " — " + issues.join(", "));

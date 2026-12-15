@@ -17,5 +17,5 @@ test("require a reviewed photograph with explicit portfolio use and credit decis
 
 test("metadata alone cannot satisfy release checks", async () => {
   const problems = await checkPhotos([{slug:"test-bike"}], {"test-bike":record}, "tests/no-photos");
-  assert.match(problems[0], /missing WebP/);
+  assert.match(problems[0], /missing photograph/);
 });

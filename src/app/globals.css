@@ -9,7 +9,7 @@ header,.action {background:var(--navy);color:white}
 .nav,.line,.actions,.units,.search,.brand {display:flex;align-items:center}
 .nav,.line {justify-content:space-between;gap:12px}
 .nav {min-height:68px;position:relative}
-.nav:before,.art:before,.brand i {content:"";background:linear-gradient(90deg,#46bbfa 30%,transparent 30% 35%,white 35% 65%,transparent 65% 70%,#ff5700 70%);transform:skew(-28deg)}
+.nav:before,.brand i {content:"";background:linear-gradient(90deg,#46bbfa 30%,transparent 30% 35%,white 35% 65%,transparent 65% 70%,#ff5700 70%);transform:skew(-28deg)}
 .nav:before {position:absolute;left:19%;top:0;width:52px;height:77px;border-radius:0 0 5px 5px}
 .brand,h1,h2,article h3 {text-transform:uppercase;font:700 26px/1.18 Oswald,Impact,sans-serif}
 .brand {transform:skew(-10deg);font-size:24px;gap:10px;padding-left:5px}
@@ -44,7 +44,6 @@ main>div[data-count]>.line :is(h1,h2) {font-size:32px}
 .cards,.charts {display:grid;gap:14px;grid-template-columns:repeat(var(--count),minmax(0,1fr))}
 article,figure,details {background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .art {container-type:inline-size;position:relative;background:var(--tint);height:clamp(125px,13vw,166px);overflow:hidden}
-.art:before {position:absolute;right:12%;width:21px;height:100%;background:linear-gradient(90deg,white 42%,transparent 42% 58%,var(--bike) 58%)}
 .art button {position:absolute;top:5px;right:5px;border-radius:50%;background:white;min-height:36px}
 .caption {padding:12px 16px 14px;overflow-wrap:anywhere}
 .caption p {font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
@@ -126,22 +125,32 @@ summary {font-size:17px;padding:8px}
 }
 .art:has(.pending) {height:64px;display:flex;align-items:center}
 .pending {font-size:12px;font-weight:700;padding:4px 8px;margin:0 8px;background:#fff;border-radius:4px}
-.photo {position:absolute;left:5%;bottom:4%;width:90%;height:90%;object-fit:contain;object-position:center bottom}
 .caption small {display:block;margin-top:6px;color:var(--muted)}
 @media(max-width:700px){
   .art:has(.pending) {height:66px;align-items:flex-end;padding-bottom:5px}
   .pending {font-size:10px;padding:3px;margin:0 3px}
 }
 
-/* Keep handlebars clear of the remove control on compact cards. */
-.art:has(.photo) {height:clamp(148px,14vw,180px)}
-.art:has(.photo) .photo {width:96%;left:2%;height:96%;bottom:1%}
-.art:has(.photo) button {box-shadow:0 1px 5px #06244826}
+.art:not(:has(.pending)) {
+  container-type:size;
+  display:grid;
+  place-items:center;
+  height:clamp(156px,15vw,192px);
+  background:white;
+  border-top:4px solid var(--bike);
+}
+.photo-frame {width:min(96cqw,calc(96cqh * var(--ratio)));aspect-ratio:var(--ratio);overflow:hidden}
+.photo-frame img {display:block;max-width:none;height:auto}
+.art button {box-shadow:0 1px 6px #06244836}
+.all-specs {
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;padding:12px;background:white;border:1px solid var(--line);border-radius:7px;
+}
+.all-specs:hover {background:#e0efff;border-color:#0074d6;text-decoration:none}
+.all-specs[aria-expanded=true] svg {transform:rotate(180deg)}
 @media(max-width:700px){
-  .art:has(.photo) {height:clamp(106px,30vw,154px)}
-  .art:has(.photo) .photo {height:calc(100% - 14px)}
-  .art:has(.photo) button {top:3px;right:3px}
-  [data-count="3"] .art:has(.photo) {height:calc(18vw + 26px)}
-  [data-count="3"] .art:has(.photo) .photo {height:calc(100% - 26px)}
-  [data-count="1"] .art:has(.photo) {height:172px}
+  .art:not(:has(.pending)) {height:clamp(115px,32vw,175px)}
+  .art:has(button) {padding-top:22px}
+  [data-count="3"] .art:not(:has(.pending)) {height:calc(19vw + 32px);padding-top:27px}
+  [data-count="1"] .art:not(:has(.pending)) {height:180px}
 }

@@ -31,12 +31,16 @@ export default function ComparisonTable({ selectedBikes: bikes, preset }) {
   return <section>
     <div className="line">
       <h2>Key specs</h2>
-      <button aria-expanded={expanded} aria-controls="details" onClick={() => setExpanded(!expanded)}>
-        {expanded ? "Key specs only −" : "All specs +"}
-      </button>
     </div>
     <SpecTable bikes={bikes} rows={keyRows(bikes)} title="Specification" preset={preset} />
     <p className="note">— Unreported · ↑ Highest · ↓ Lowest · Power / weight uses wet or curb weight unless marked without fuel.</p>
+    <button className="all-specs" aria-expanded={expanded} aria-controls="details"
+      onClick={() => setExpanded(value => !value)}>
+      All Specs
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+        <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" />
+      </svg>
+    </button>
     <div id="details" hidden={!expanded}>
       {expanded && detailsFor(bikes).map(({ title, rows }) =>
         <details key={title} open>
