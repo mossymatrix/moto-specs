@@ -76,3 +76,7 @@ Keep source references and market metadata internal; do not list them in the com
 ## International catalog and product vision
 
 Moto Specs aims to become the premium worldwide motorcycle specification and comparison resource, with a long-term goal of ranking for 'motorcycle specs'. Cover international production motorcycles regardless of US availability. Use the actual model year, prefer credible year-specific manufacturer documentation, and use MotorcycleSpecs.co.za as a competitor and cross-reference, not as an authority or a bulk-copy source. Market is a required key whose value may be null; keep known market distinctions internally when useful and create regional variants only for meaningful specification differences. Do not silently mix incompatible variants. Use country-neutral slugs by default. Hide market and generic Standard trim in public labels; retain meaningful trims. Do not display per-record source listings. Default to mixed US measurement units. See PROJECT_STATUS.md for the current handoff.
+
+## Photography and release
+
+Only real, licensed photos of the exact year and trim. Follow ENDURANCE.md and PHOTO_SOURCING.md. Keep the site owner-only until all 18 are approved. Run node scripts/check-photos.mjs before a public build. Never use MOTO_PRIVATE_REVIEW for public deployment.

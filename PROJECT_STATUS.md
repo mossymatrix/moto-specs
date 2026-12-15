@@ -33,20 +33,15 @@ Start each data pass with the [collection guide](src/data/DATA_COLLECTION.md) an
 
 ## Endurance implementation
 
-See [Endurance](ENDURANCE.md). The example homepage, one to four bikes, charts, unit switching, grouped specs and comparable highlights are implemented. The private design preview can use labeled illustrative artwork. The default build uses silhouettes pending licensed photos.
+See [Endurance](ENDURANCE.md). The example homepage, one to four bikes, charts, unit switching, grouped specs and comparable highlights are implemented. Only real, licensed photographs are approved. The public launch is on hold until all 18 have been matched, licensed, processed and credited. Keep master unchanged. See [photo sourcing](PHOTO_SOURCING.md) for model-level leads. No outreach sent.
 
-Next, finish the field review above, secure exact-model photo permissions, check actual mobile devices and review the private preview before a public launch.
+## Release review, December 15
 
-## Important limitations
-
-- Existing source audit is incomplete; some references may be inaccessible or mismatched. Automated structural checks do not prove accuracy. Review the 2023 KTM evidence and other records before public release.
-- Some records deliberately contain many nulls; never backfill from the old prototype.
-- Validator detects overlapping year ranges within the same market key; cross-market overlap and equivalent variants require manual review.
-- Public region/source listings intentionally omitted. No source metadata removal from stored data.
-- Preferences are not persisted. Individual bike pages and full SEO are not implemented.
-- Keep master unchanged. Private preview only until public launch is approved.
-- Review installed Next.js guidance and run local tests when making application changes.
+- Compared 447 numeric entries and four sets of transmission ratios against the recorded original measurements. Publication validation covers 18 records. Automated agreement does not establish that the original claim is correct.
+- Added 44 factory corroborations across Street Triple S and Tiger 900 GT without changing user-facing values. Rechecked BMW USA package language and the 125 mph secondary source. Rechecked Multistrada MY21 brochure dimensions and engine figures via the indexed brochure. Keep the later Panigale 890, Bayliss and Final Edition distinct from the 955 base. Exact-year manufacturer verification of all remaining secondary claims is still pending.
+- 44 tests, lint, production build and private export passed. Automated axe checks on the private build at 320, 390 and 1210 CSS pixels found no violations in tested states. Run again with photographs and physical devices before launch. Full screen reader and device testing remains open.
+- Internal evidence is excluded from browser data. Do not publish the private build. See [Endurance](ENDURANCE.md) for the public static build requirements.
 
 ## Resume prompt
 
-"Continue Moto Specs from PROJECT_STATUS.md on core-refinement. Review and improve the 18 existing motorcycle records under our international catalog policy, then review licensed photo coverage and mobile usability."
+Continue Moto Specs on core-refinement. Work through PHOTO_SOURCING.md and the outstanding evidence review. Do not publish until all 18 photographs are cleared.

@@ -4551,8 +4551,8 @@
           "kind": "manufacturer",
           "title": "Triumph Tiger 900 GT MY23",
           "url": "https://www.triumphmotorcycles.com/motorcycles/adventure/tiger-900-2023/gt",
-          "locator": "Indexed manufacturer MY23 specification page",
-          "accessed_on": "2026-12-06"
+          "locator": "Indexed US GT MY23 dimensions and weights table, excluding GT Pro and Low",
+          "accessed_on": "2026-12-15"
         },
         {
           "id": "s3",
@@ -4575,6 +4575,7 @@
         {
           "field": "/make",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": "Triumph",
@@ -4584,6 +4585,7 @@
         {
           "field": "/model",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": "Tiger 900",
@@ -4593,6 +4595,7 @@
         {
           "field": "/trim",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": "GT",
@@ -4611,6 +4614,7 @@
         {
           "field": "/year_start",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 2023,
@@ -4620,6 +4624,7 @@
         {
           "field": "/year_end",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 2023,
@@ -4791,6 +4796,7 @@
         {
           "field": "/chassis/rake_deg",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 24.6,
@@ -4800,6 +4806,7 @@
         {
           "field": "/chassis/trail_mm",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 133.3,
@@ -4809,6 +4816,7 @@
         {
           "field": "/chassis/wheelbase_mm",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 1556,
@@ -4935,6 +4943,7 @@
         {
           "field": "/dimensions/width_mm",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 930,
@@ -4944,6 +4953,7 @@
         {
           "field": "/dimensions/seat_height_mm",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 820,
@@ -4953,6 +4963,7 @@
         {
           "field": "/dimensions/seat_height_max_mm",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 840,
@@ -4962,6 +4973,7 @@
         {
           "field": "/weight_capacity/dry_weight_kg",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 194,
@@ -4971,6 +4983,7 @@
         {
           "field": "/weight_capacity/fuel_capacity_l",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 20,
@@ -10258,6 +10271,7 @@
         {
           "field": "/make",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": "Triumph",
@@ -10267,6 +10281,7 @@
         {
           "field": "/model",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": "Street Triple",
@@ -10276,6 +10291,7 @@
         {
           "field": "/trim",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": "S",
@@ -10321,6 +10337,7 @@
         {
           "field": "/engine/displacement_cc",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 765,
@@ -10330,6 +10347,7 @@
         {
           "field": "/engine/cylinders",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 3,
@@ -10339,6 +10357,7 @@
         {
           "field": "/engine/configuration",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": "inline triple",
@@ -10348,6 +10367,7 @@
         {
           "field": "/engine/cooling",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": "liquid",
@@ -10357,6 +10377,7 @@
         {
           "field": "/engine/valvetrain",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": "DOHC, 12 valves",
@@ -10384,6 +10405,7 @@
         {
           "field": "/engine/compression_ratio",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 12.65,
@@ -10393,6 +10415,7 @@
         {
           "field": "/engine/induction",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": "fuel_injected",
@@ -10411,6 +10434,7 @@
         {
           "field": "/performance/power_rpm",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 11250,
@@ -10420,6 +10444,7 @@
         {
           "field": "/performance/torque_nm",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 73,
@@ -10429,6 +10454,7 @@
         {
           "field": "/performance/torque_rpm",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 9100,
@@ -10438,6 +10464,7 @@
         {
           "field": "/transmission/gears",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 6,
@@ -10447,6 +10474,7 @@
         {
           "field": "/transmission/drive",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": "chain",
@@ -10456,6 +10484,7 @@
         {
           "field": "/transmission/clutch",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": "Wet multiplate",
@@ -10465,6 +10494,7 @@
         {
           "field": "/chassis/frame",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": "Aluminum twin spar",
@@ -10474,6 +10504,7 @@
         {
           "field": "/suspension/front",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": "41 mm Showa separate-function fork",
@@ -10483,6 +10514,7 @@
         {
           "field": "/suspension/rear",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": "Showa piggyback shock",
@@ -10492,6 +10524,7 @@
         {
           "field": "/suspension/front_travel_mm",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 110,
@@ -10501,6 +10534,7 @@
         {
           "field": "/suspension/rear_travel_mm",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 124,
@@ -10510,6 +10544,7 @@
         {
           "field": "/brakes/front",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": "Dual 310 mm discs",
@@ -10519,6 +10554,7 @@
         {
           "field": "/brakes/rear",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": "220 mm disc",
@@ -10546,6 +10582,7 @@
         {
           "field": "/wheels/front_tire",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": "120/70ZR17",
@@ -10555,6 +10592,7 @@
         {
           "field": "/wheels/rear_tire",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": "180/55ZR17",
@@ -10564,6 +10602,7 @@
         {
           "field": "/chassis/wheelbase_mm",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 1410,
@@ -10573,6 +10612,7 @@
         {
           "field": "/chassis/rake_deg",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 24.8,
@@ -10582,6 +10622,7 @@
         {
           "field": "/chassis/trail_mm",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 104.3,
@@ -10591,6 +10632,7 @@
         {
           "field": "/dimensions/seat_height_mm",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 810,
@@ -10600,6 +10642,7 @@
         {
           "field": "/weight_capacity/dry_weight_kg",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 166,
@@ -10609,6 +10652,7 @@
         {
           "field": "/weight_capacity/fuel_capacity_l",
           "source_ids": [
+            "s2",
             "s1"
           ],
           "original_value": 17.4,

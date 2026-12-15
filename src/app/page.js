@@ -7,7 +7,9 @@ export default function Home() {
     const bike = { ...record };
     delete bike.verification;
     delete bike.market;
-    return { ...bike, hasPhoto: Boolean(photos[bike.slug]?.approved) };
+    const photo = photos[bike.slug];
+    if (!photo?.approved || photo.kind !== "photograph") return bike;
+    return { ...bike, hasPhoto: true, credit: photo.credit ?? null, creditUrl: photo.creditUrl ?? null };
   });
   return <Comparison bikes={bikes} />;
 }

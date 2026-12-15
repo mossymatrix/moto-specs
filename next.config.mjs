@@ -1,3 +1,10 @@
+import { execFileSync } from "node:child_process";
+
+// A private review build can show placeholders. Public static exports require the full catalog.
+if (process.env.MOTO_EXPORT === "1" && process.env.MOTO_PRIVATE_REVIEW !== "1") {
+  execFileSync(process.execPath, ["scripts/check-photos.mjs"], { stdio: "inherit" });
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   ...(process.env.MOTO_EXPORT === "1" ? { output: "export" } : {}),
