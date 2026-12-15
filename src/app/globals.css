@@ -139,8 +139,7 @@ summary {font-size:17px;padding:8px}
   background:white;
   border-top:4px solid var(--bike);
 }
-.photo-frame {width:min(96cqw,calc(96cqh * var(--ratio)));aspect-ratio:var(--ratio);overflow:hidden}
-.photo-frame img {display:block;max-width:none;height:auto}
+.photo-frame {position:relative;width:96cqw;height:96cqh}
 .art button {box-shadow:0 1px 6px #06244836}
 .all-specs {
   display:flex;align-items:center;justify-content:center;gap:10px;

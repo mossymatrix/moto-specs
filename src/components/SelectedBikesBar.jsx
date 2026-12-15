@@ -2,17 +2,12 @@ import Image from "next/image";
 import { bikeIdentity } from "../lib/bike-display.mjs";
 
 function BikePhoto({ bike }) {
-  if (bike.photoFile) return <Image src={"/bikes/" + bike.photoFile} fill unoptimized
-    style={{ objectFit: "contain" }} alt="" />;
-  if (!bike.review) return <span className="pending">Photo pending</span>;
+  const src = bike.photoFile ? "/bikes/" + bike.photoFile :
+    bike.review ? "/review-bikes/" + bike.review.file : null;
+  if (!src) return <span className="pending">Photo pending</span>;
 
-  const { file, width, height, crop } = bike.review;
-  const [left, top, right, bottom] = crop;
-  const ratio = width * (right - left) / (height * (bottom - top));
-  return <div className="photo-frame" style={{ "--ratio": ratio }}>
-    <Image src={"/review-bikes/" + file} width={width} height={height} unoptimized
-      alt="" loading="eager" style={{ width: 10000 / (right - left) + "%",
-        transform: "translate(-" + left + "%, -" + top + "%)" }} />
+  return <div className="photo-frame">
+    <Image src={src} fill unoptimized alt="" loading="eager" style={{ objectFit: "contain" }} />
   </div>;
 }
 

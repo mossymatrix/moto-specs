@@ -8,7 +8,13 @@ Highlight the highest power, torque, ground clearance, fuel capacity and compara
 
 ## Photography
 
-Prefer exact-year manufacturer media with documented web reuse rights, licensed photography or original photos. Check model, trim, attribution, permission for edits and commercial use. Do not hotlink or mirror asymmetric motorcycles. Choose a consistent side profile, preferably facing right. Only simple cropping is allowed. Keep the original aspect ratio, background, shadows and colors. Do not remove backgrounds, retouch, mirror, re-encode or generate replacements. Keep both wheels and mirrors visible. Test tall and long bikes at all card widths.
+**Proportional resizing is the only permitted visual change.** Apply this rule to private previews, public pages, thumbnails and portfolio images. It supersedes all previous cropping instructions.
+
+- Preserve the original file and its JPEG, PNG or WebP format. Keep the full composition, margins, aspect ratio, background, transparency, shadows, colors, orientation and markings.
+- Do not crop, stretch, flip, rotate, retouch, recolor, sharpen, filter, remove backgrounds, add overlays or reconstruct any portion of a photograph. This applies both to file processing and on-screen framing.
+- Center the complete image with `object-fit: contain`. Use consistent card dimensions and allow empty space when aspect ratios differ. Avoid `cover`, clipping, zoom and per-bike crop offsets.
+- Prefer licensed side profiles of the correct year and trim, facing right when available. Choose another source if the original framing is unsuitable. Never hotlink.
+- Check the full image against the original at desktop and phone widths with one to four bikes. Confirm that controls do not cover the motorcycle and no edges are lost.
 
 Only real licensed photographs are eligible. Do not publish AI imagery, renders or silhouettes. Private review may display unapproved candidate photos with a review notice. Missing candidates show “Photo pending”. See [photo sourcing](PHOTO_SOURCING.md) for leads and outreach.
 
@@ -20,6 +26,6 @@ Run npm test, npm run lint, npm run validate:data -- src/data/bikes.verified.jso
 
 ### Private candidate review
 
-Use the extracted original image folder from Moto-Specs-Photo-Originals.zip. Run `node scripts/prepare-review.mjs /absolute/path/to/images` to copy originals unchanged and generate frames.json. Each crop uses percentage edges in the card viewport only. Review crop settings whenever a source changes. Keep the full motorcycle visible.
+Use the extracted original image folder from Moto-Specs-Photo-Originals.zip. Run `node scripts/prepare-review.mjs /absolute/path/to/images` to copy originals unchanged and generate frames.json. The manifest records filenames only. The browser resizes each original proportionally to fit the available space.
 
 Keep public/review-bikes out of GitHub. These assets are only for the owner-only staging site. Run with MOTO_PRIVATE_REVIEW=1 locally while this folder exists. Approved assets take priority. The default configuration rejects the entire folder outside private review, including static exports. Remove the folder for normal builds. The photo manifest and license gate remain separate.
