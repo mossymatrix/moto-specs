@@ -27,6 +27,8 @@ Run npm test, npm run lint, npm run validate:data -- src/data/bikes.verified.jso
 
 ### Private candidate review
 
-Use the extracted original image folder from Moto-Specs-Photo-Originals.zip. Run `node scripts/prepare-review.mjs /absolute/path/to/images` to copy originals unchanged and generate frames.json. The manifest records filenames only. The browser resizes each original proportionally to fit the available space.
+Use the extracted original image folder from Moto-Specs-Photo-Originals.zip. Run `node scripts/prepare-review.mjs /absolute/path/to/images` with an empty `public/review-bikes` folder. The importer writes a separate delivery copy per motorcycle and maps each slug to its filename in `frames.json`. Keep the source archive outside the web root.
+
+The importer applies small, manually reviewed margin trims only to matching source fingerprints. A different source starts with its full frame. It scales down proportionally to a maximum width of 1200 pixels for WebP delivery, keeping the original instead if the uncropped source is smaller in bytes. It preserves the actual background and existing transparency. Inspect the results before replacing the previous review set. Remove obsolete delivery files only after verifying that all 18 originals remain available and the new manifest resolves every slug.
 
 Keep public/review-bikes out of GitHub. These assets are only for the owner-only staging site. Run with MOTO_PRIVATE_REVIEW=1 locally while this folder exists. Approved assets take priority. The default configuration rejects the entire folder outside private review, including static exports. Remove the folder for normal builds. The photo manifest and license gate remain separate.
