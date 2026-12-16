@@ -9,8 +9,10 @@ import SelectedBikesBar from "./SelectedBikesBar";
 import ResultsSummary from "./ResultsSummary";
 import { normalizeText, getSearchScore } from "../lib/search";
 
-export default function Comparison({ bikes }) {
-  const [selectedBikeIds, setSelectedBikeIds] = useState([]);
+import { comparisonSlug, label, pathFor } from "../lib/comparison-routes.mjs";
+
+export default function Comparison({ bikes, initialIds = [] }) {
+  const [selectedBikeIds, setSelectedBikeIds] = useState(initialIds);
   const [searchTerm, setSearchTerm] = useState("");
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [showAllResults, setShowAllResults] = useState(false);
@@ -67,6 +69,18 @@ export default function Comparison({ bikes }) {
 
   const selectedBikes = selectedBikeIds.map(id => bikes.find(bike => bike.id === id)).filter(Boolean);
 
+  const slug = comparisonSlug(selectedBikes);
+  const title = slug ? selectedBikes.map(label).join(" vs ") : "";
+  useEffect(() => {
+    const path = pathFor(slug);
+    if (location.pathname !== path) {
+      window.history.replaceState(null, "", path);
+      document.title = title ? title + " | Moto Specs" : "Moto Specs | Compare motorcycles";
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.href = path;
+    }
+  }, [slug, title]);
+
   const hasSearch = searchTerm.trim() !== "";
   const hasSelected = selectedBikes.length > 0;
   const example = !hasSelected && !hasSearch;
@@ -111,8 +125,8 @@ export default function Comparison({ bikes }) {
           </>}
         </div>}
         {shown.length > 0 && <div style={{ "--count": shown.length }} data-count={shown.length}>
-          <div className="line">
-            <Heading>{example ? "Example comparison" : "Compare bikes"}</Heading>
+          <div className="line matchup">
+            <Heading>{example ? "Example comparison" : title || "Compare bikes"}</Heading>
             {example ? <button className="action" onClick={() => setSelectedBikeIds(examples.map(b => b.id))}>
               Use these bikes
             </button> : <div className="actions">
@@ -125,10 +139,22 @@ export default function Comparison({ bikes }) {
               }}>+ Add bike</button>}
             </div>}
           </div>
+          {slug && <a className="match-link" href={pathFor(slug)}>Permalink to this comparison</a>}
           <SelectedBikesBar selectedBikes={shown} handleBikeToggle={example ? null : handleBikeToggle} />
           {shown.length >= 2 && <ComparisonCharts selectedBikes={shown} preset={preset} />}
           <ComparisonTable selectedBikes={shown} preset={preset} />
         </div>}
+        {example && <nav className="match-links" aria-label="Example comparisons">
+          <h2>More comparisons</h2>
+          {[
+            examples,
+            ["2023-kawasaki-ninja-400-non-abs", "2023-yamaha-yzf-r3"].map(key => bikes.find(b => b.slug === key)),
+            ["2023-aprilia-tuareg-660", ...examples.map(b => b.slug)].map(key => bikes.find(b => b.slug === key)),
+          ].map(group => group.every(Boolean) && group.length >= 2 &&
+            <a className="match-link" key={comparisonSlug(group)} href={pathFor(comparisonSlug(group))}>
+              {group.map(label).join(" vs ")}
+            </a>)}
+        </nav>}
         <footer><a href="https://david-hale.dev/#work">David Hale</a> · Portfolio demo · {bikes.length} motorcycles · Specs and photos under review</footer>
       </main>
     </>

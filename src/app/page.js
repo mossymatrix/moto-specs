@@ -1,14 +1,9 @@
-import photos from "../data/demo-photos.json";
-import records from "../data/bikes.verified.json";
 import Comparison from "../components/Comparison";
+import { bikes, pageMeta } from "../lib/catalog.mjs";
+
+export const metadata = pageMeta("", "Moto Specs | Compare motorcycles",
+  "Compare up to four motorcycles by power, weight, dimensions and equipment in US or metric units.");
 
 export default function Home() {
-  const bikes = records.map(record => {
-    const bike = { ...record };
-    delete bike.verification;
-    delete bike.market;
-    const photo = photos[bike.slug];
-    return { ...bike, photoFile: photo.file, credit: "Photo · " + photo.credit, creditUrl: photo.source };
-  });
   return <Comparison bikes={bikes} />;
 }

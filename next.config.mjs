@@ -6,5 +6,5 @@ if (records.length !== 18 || records.some(({slug}) => {
   const photo = photos[slug];
   return !photo || !existsSync("public/bikes/"+photo.file) || !photo.source.startsWith("https://");
 })) throw Error("Incomplete portfolio catalog");
-const config = {output: "export", basePath: process.env.NEXT_PUBLIC_BASE_PATH || ""};
+const config = {output: "export", trailingSlash: true, basePath: process.env.NEXT_PUBLIC_BASE_PATH || ""};
 export default config;

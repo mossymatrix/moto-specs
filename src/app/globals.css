@@ -154,3 +154,7 @@ summary {font-size:17px;padding:8px}
   [data-count="1"] .art:not(:has(.pending)) {height:180px}
 }
 .caption small { display: block; overflow-wrap: anywhere; font-size: .75rem; }
+.matchup {flex-wrap:wrap}
+.matchup h1 {flex:1 1 460px;overflow-wrap:anywhere}
+.match-link {display:block;width:fit-content;text-decoration:underline;color:#064d98;padding:8px 0;margin-bottom:8px}
+.match-links {margin-top:24px}
