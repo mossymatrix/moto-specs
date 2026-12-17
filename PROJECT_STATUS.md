@@ -1,8 +1,17 @@
 # Moto Specs — project handoff
 
-Checkpoint: December 15, 2026
-Development branch: core-refinement
+Checkpoint: December 16, 2026
+Development branch: integration/comparison-ui-and-slugs
 Repository: https://github.com/mossymatrix/moto-specs
+
+## Current checkpoint
+
+**Next step** — Mock up the individual 2023 Yamaha Ténéré 700 page in the Endurance design for desktop and mobile before implementing it. Proposed route `/motorcycles/yamaha/tenere-700/2023/`. Plan for a large photo, key specs, power-to-weight, collapsed detail groups, related models and an Add to Comparison button.
+
+- Merge `217fd1d` combines the mobile UI and comparison slug branches. Continue development here. The deployment branch and live portfolio were left unchanged by the merge.
+- The [portfolio prototype](https://david-hale.dev/moto-specs/) already has alphabetical browsing, make/model/year filtering, Title Case buttons, collapsed All Specs categories, responsive four-bike layouts and ratio charts. Credits are in the footer. Only rank ratios with comparable weight definitions.
+- The integration branch adds shareable, canonical comparison URLs and a sitemap. These changes are not live. All 48 tests, lint, catalog validation and the production build passed. Verified the homepage and 4,029 comparison pages locally, including refresh and selection checks at 320 and 1280 px.
+- Before expanding the catalog, revisit the roughly 630 MiB static export. See [deployment notes](DEPLOYMENT.md). Keep previews noindex. Photo permissions, exact variants and field-level evidence still need review before full release.
 
 ## Vision
 
@@ -44,4 +53,4 @@ See [Endurance](ENDURANCE.md). The example homepage, one to four bikes, charts, 
 
 ## Resume prompt
 
-Continue Moto Specs on core-refinement. Work through PHOTO_SOURCING.md and the outstanding evidence review. Do not publish until all 18 photographs are cleared.
+Resume Moto Specs on integration/comparison-ui-and-slugs. Start with the individual Yamaha Ténéré 700 page mockup described above.
