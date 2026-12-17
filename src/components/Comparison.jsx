@@ -80,7 +80,13 @@ export default function Comparison({ bikes }) {
   const examples = ["2023-yamaha-tenere-700", "2023-ktm-790-adventure"]
     .map(slug => bikes.find(bike => bike.slug === slug)).filter(Boolean);
   const shown = example ? examples : selectedBikes;
-  const search = <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} close={closeSearch} />;
+  const catalog = browse
+    ? [...(searchTerm.trim() ? matchingBikes : bikes)].sort((a, b) =>
+        a.make.localeCompare(b.make, "en") ||
+        a.model.localeCompare(b.model, "en", { numeric: true }) ||
+        b.year_start - a.year_start)
+    : visibleBikes;
+  const search = <SearchBar browse={browse} searchTerm={searchTerm} setSearchTerm={setSearchTerm} close={closeSearch} />;
   const Heading = hasSelected ? "h1" : "h2";
 
   return (
@@ -107,16 +113,16 @@ export default function Comparison({ bikes }) {
           {selectedBikes.length < 4 && <div className="finder">
             {search}
             <button className="action" onClick={() => hasSearch ? closeSearch() : setBrowse(true)}>
-              {hasSearch ? "Close" : "Browse all " + bikes.length + " bikes"}
+              {hasSearch ? "Close" : "Browse All " + bikes.length + " Bikes"}
             </button>
           </div>}
         </div>
         {hasSearch && <div className="results">
           {searchTerm.trim() && debouncedSearchTerm !== searchTerm ? <p role="status">Searching…</p> : <>
-            {searchTerm.trim() && <ResultsSummary searchTerm={searchTerm} totalResults={matchingBikes.length}
+            {browse ? <p className="mb-3 text-sm" role="status">{catalog.length} of {bikes.length} bikes · Make and model (A–Z)</p> : <ResultsSummary searchTerm={searchTerm} totalResults={matchingBikes.length}
               visibleCount={visibleBikes.length} showAllResults={showAllResults}
               setShowAllResults={setShowAllResults} />}
-            <BikeSelector bikes={searchTerm.trim() ? visibleBikes : bikes} selectedBikeIds={selectedBikeIds}
+            <BikeSelector bikes={catalog} selectedBikeIds={selectedBikeIds}
               handleBikeToggle={id => {
                 handleBikeToggle(id);
                 closeSearch();
@@ -129,9 +135,9 @@ export default function Comparison({ bikes }) {
           <div className="line">
             <Heading>{example ? "Example comparison" : "Compare bikes"}</Heading>
             {example ? <button className="action" onClick={() => setSelectedBikeIds(examples.map(b => b.id))}>
-              Use these bikes
+              Use These Bikes
             </button> : <div className="actions">
-              <button onClick={clearSelection}>Clear all</button>
+              <button onClick={clearSelection}>Clear All</button>
             </div>}
           </div>
           <SelectedBikesBar selectedBikes={shown} handleBikeToggle={example ? null : handleBikeToggle} />
@@ -140,7 +146,7 @@ export default function Comparison({ bikes }) {
         </div>}
         <footer>
           {shown.some(b => b.credit) && <details className="credits">
-            <summary>Photo credits</summary>
+            <summary>Photo Credits</summary>
             {shown.map(b => b.credit && <p key={b.id}>{b.make} {b.model} · <a href={b.creditUrl} target="_blank" rel="noopener noreferrer" className="underline">{b.credit}</a></p>)}
           </details>}
           <a href="https://david-hale.dev/#work">David Hale</a> · Portfolio demo · {bikes.length} motorcycles · Specs and photos under review</footer>

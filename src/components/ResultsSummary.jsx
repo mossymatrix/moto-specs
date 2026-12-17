@@ -25,7 +25,7 @@ export default function ResultsSummary({
           onClick={() => setShowAllResults(!showAllResults)}
           className="w-fit border rounded-lg px-3 py-2 text-sm font-medium hover:bg-gray-100 transition"
         >
-          {showAllResults ? "Show less" : "Show all"}
+          {showAllResults ? "Show Less" : "Show All"}
         </button>
       )}
     </section>

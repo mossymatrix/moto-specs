@@ -49,7 +49,7 @@ export default function ComparisonTable({ selectedBikes: bikes, preset }) {
     </button>
     <div id="details" hidden={!expanded}>
       {expanded && detailsFor(bikes).map(({ title, rows }) =>
-        <details key={title} open>
+        <details key={title}>
           <summary>{titleCase(title)}</summary>
           <SpecTable bikes={bikes} rows={rows} title={title} preset={preset} />
         </details>)}
