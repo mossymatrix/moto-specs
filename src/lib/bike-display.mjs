@@ -35,7 +35,7 @@ export function readSpec(bike, path) {
   return path.split(".").reduce((value, key) => value?.[key], bike);
 }
 
-function reportedWeight(bike) {
+export function reportedWeight(bike) {
   const { wet_weight_kg: wet, weight_without_fuel_kg: withoutFuel } = bike.weight_capacity;
   if (Number.isFinite(wet) && wet > 0) return { kg: wet, suffix: "" };
   if (Number.isFinite(withoutFuel) && withoutFuel > 0) {

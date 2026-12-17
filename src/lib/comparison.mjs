@@ -1,5 +1,5 @@
-import { comparisonRows, readSpec } from "./bike-display.mjs";
-import { powerToWeight } from "./units.mjs";
+import { comparisonRows, readSpec, reportedWeight } from "./bike-display.mjs";
+import { powerToWeight, getPowerToWeight } from "./units.mjs";
 
 export function keyRows(bikes) {
   const rows = comparisonRows.filter(row => !row.reportedWeight);
@@ -12,6 +12,13 @@ export function keyRows(bikes) {
     { label: "Final drive", path: "transmission.final_drive" },
     { label: "Ground clearance", path: "dimensions.ground_clearance_mm", group: "chassis_dimensions" });
   return rows;
+}
+
+export function ratiosFor(bikes, preset) {
+  return bikes.map(bike => {
+    const { kg, suffix } = reportedWeight(bike);
+    return { ...getPowerToWeight(bike.performance.power_kw, kg, { preset }), fuelFree: Boolean(suffix) };
+  });
 }
 
 export function leaders(bikes, row) {
@@ -28,9 +35,10 @@ export function leaders(bikes, row) {
     "weight_capacity.fuel_capacity_l",
   ].includes(row.path);
   if (!low && !high) return [];
-  // Only ratios with a wet/curb denominator participate in ranking.
-  const values = bikes.map(b => row.derived
-    ? powerToWeight(b.performance.power_kw, b.weight_capacity.wet_weight_kg)
+  const weights = bikes.map(reportedWeight);
+  if (row.derived && weights.some(w => w.suffix !== weights[0].suffix)) return [];
+  const values = bikes.map((b, i) => row.derived
+    ? powerToWeight(b.performance.power_kw, weights[i].kg)
     : readSpec(b, row.path));
   if (values.some(v => !Number.isFinite(v) || v <= 0)) return [];
   const target = low ? Math.min(...values) : Math.max(...values);

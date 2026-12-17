@@ -43,3 +43,12 @@ test("compare only matching weight definitions", () => {
     [null, "Lowest"]);
   assert.deepEqual(leaders([ktm, find("701 Enduro"), yamaha], row("Without fuel")), []);
 });
+
+test("rank power ratios within a shared weight definition only", () => {
+  const ratio = row("Power / weight");
+  const rc = bikes.find(b => b.model === "RC 390");
+  assert.deepEqual(leaders([ktm, rc], ratio), ["Highest", null]);
+  assert.deepEqual(leaders([yamaha, honda], ratio), [null, "Highest"]);
+  assert.deepEqual(leaders([yamaha, ktm], ratio), []);
+  assert.deepEqual(leaders([yamaha, klr], ratio), []);
+});

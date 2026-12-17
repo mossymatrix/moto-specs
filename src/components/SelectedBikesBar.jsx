@@ -21,9 +21,7 @@ export default function SelectedBikesBar({ selectedBikes, handleBikeToggle }) {
         </div>
         <div className="caption">
           <p><i />{bike.make} · {bikeIdentity(bike)}</p>
-          <h3>{bike.model}</h3>
-          {bike.credit && <small>{bike.creditUrl ?
-            <a href={bike.creditUrl} target="_blank" rel="noopener noreferrer" className="underline">{bike.credit}</a> : bike.credit}</small>}
+          {handleBikeToggle ? <h2>{bike.model}</h2> : <h3>{bike.model}</h3>}
         </div>
       </article>
     ))}

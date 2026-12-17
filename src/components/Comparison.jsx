@@ -11,6 +11,7 @@ import { normalizeText, getSearchScore } from "../lib/search";
 
 export default function Comparison({ bikes }) {
   const [selectedBikeIds, setSelectedBikeIds] = useState([]);
+  const [browse, setBrowse] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [showAllResults, setShowAllResults] = useState(false);
@@ -28,7 +29,13 @@ export default function Comparison({ bikes }) {
     });
   }
 
+  function closeSearch() {
+    setBrowse(false);
+    setSearchTerm("");
+  }
+
   function clearSelection() {
+    closeSearch();
     setSelectedBikeIds([]);
   }
 
@@ -67,13 +74,13 @@ export default function Comparison({ bikes }) {
 
   const selectedBikes = selectedBikeIds.map(id => bikes.find(bike => bike.id === id)).filter(Boolean);
 
-  const hasSearch = searchTerm.trim() !== "";
+  const hasSearch = browse || searchTerm.trim() !== "";
   const hasSelected = selectedBikes.length > 0;
   const example = !hasSelected && !hasSearch;
   const examples = ["2023-yamaha-tenere-700", "2023-ktm-790-adventure"]
     .map(slug => bikes.find(bike => bike.slug === slug)).filter(Boolean);
   const shown = example ? examples : selectedBikes;
-  const search = <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />;
+  const search = <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} close={closeSearch} />;
   const Heading = hasSelected ? "h1" : "h2";
 
   return (
@@ -81,7 +88,6 @@ export default function Comparison({ bikes }) {
       <header>
         <div className="wrap nav">
           <button className="brand" onClick={() => {clearSelection(); setSearchTerm("");}}><i />MotoSpecs</button>
-          {hasSelected && search}
           <div className="units" role="group" aria-label="Display units">
             {["us", "metric"].map(unit => (
               <button key={unit} aria-pressed={preset === unit} onClick={() => setPreset(unit)}>
@@ -92,20 +98,29 @@ export default function Comparison({ bikes }) {
         </div>
       </header>
       <main className="wrap">
-        {!hasSelected && <div className="hero">
-          <h1>Compare motorcycles</h1>
-          <p>Search by make, model or year to compare up to four bikes.</p>
-          {search}
-        </div>}
+        <div className={hasSelected ? "picker" : "hero"}>
+          {!hasSelected && <h1>Compare motorcycles</h1>}
+          <p role="status">{!hasSelected ? "Choose your first bike, then add up to three more to compare specs." :
+            selectedBikes.length === 4 ? "4 of 4 bikes selected. Remove a bike to add another." :
+            selectedBikes.length === 1 ? "1 of 4 bikes selected. Add a second bike to compare." :
+            selectedBikes.length + " of 4 bikes selected. Add another bike or compare below."}</p>
+          {selectedBikes.length < 4 && <div className="finder">
+            {search}
+            <button className="action" onClick={() => hasSearch ? closeSearch() : setBrowse(true)}>
+              {hasSearch ? "Close" : "Browse all " + bikes.length + " bikes"}
+            </button>
+          </div>}
+        </div>
         {hasSearch && <div className="results">
-          {debouncedSearchTerm !== searchTerm ? <p role="status">Searching…</p> : <>
-            <ResultsSummary searchTerm={searchTerm} totalResults={matchingBikes.length}
+          {searchTerm.trim() && debouncedSearchTerm !== searchTerm ? <p role="status">Searching…</p> : <>
+            {searchTerm.trim() && <ResultsSummary searchTerm={searchTerm} totalResults={matchingBikes.length}
               visibleCount={visibleBikes.length} showAllResults={showAllResults}
-              setShowAllResults={setShowAllResults} />
-            <BikeSelector bikes={visibleBikes} selectedBikeIds={selectedBikeIds}
+              setShowAllResults={setShowAllResults} />}
+            <BikeSelector bikes={searchTerm.trim() ? visibleBikes : bikes} selectedBikeIds={selectedBikeIds}
               handleBikeToggle={id => {
                 handleBikeToggle(id);
-                setSearchTerm("");
+                closeSearch();
+                if (window.matchMedia("(pointer:fine)").matches) requestAnimationFrame(() => document.getElementById("bike-search")?.focus({preventScroll:true}));
                 window.scrollTo(0, 0);
               }} searchTerm={searchTerm} preset={preset} />
           </>}
@@ -117,19 +132,18 @@ export default function Comparison({ bikes }) {
               Use these bikes
             </button> : <div className="actions">
               <button onClick={clearSelection}>Clear all</button>
-              {shown.length < 4 && <button className="action" onClick={() => {
-                const input = document.getElementById("bike-search");
-                input.focus();
-                input.select();
-                window.scrollTo(0, 0);
-              }}>+ Add bike</button>}
             </div>}
           </div>
           <SelectedBikesBar selectedBikes={shown} handleBikeToggle={example ? null : handleBikeToggle} />
           {shown.length >= 2 && <ComparisonCharts selectedBikes={shown} preset={preset} />}
           <ComparisonTable selectedBikes={shown} preset={preset} />
         </div>}
-        <footer><a href="https://david-hale.dev/#work">David Hale</a> · Portfolio demo · {bikes.length} motorcycles · Specs and photos under review</footer>
+        <footer>
+          {shown.some(b => b.credit) && <details className="credits">
+            <summary>Photo credits</summary>
+            {shown.map(b => b.credit && <p key={b.id}>{b.make} {b.model} · <a href={b.creditUrl} target="_blank" rel="noopener noreferrer" className="underline">{b.credit}</a></p>)}
+          </details>}
+          <a href="https://david-hale.dev/#work">David Hale</a> · Portfolio demo · {bikes.length} motorcycles · Specs and photos under review</footer>
       </main>
     </>
   );
