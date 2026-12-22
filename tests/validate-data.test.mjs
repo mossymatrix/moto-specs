@@ -31,6 +31,7 @@ test("verified structure and evidence coverage",()=>assert.deepEqual(validate([v
 test("publication rejects draft and empty dataset",()=>{rejects([draft()],/draft cannot be published/,{publish:true});rejects([],/must not be empty/,{publish:true});});
 test("malformed records and missing fields",()=>{rejects({},/expected an array/);rejects([null],/expected object/);const b=draft();delete b.engine.cooling;rejects([b],/required field missing/);});
 test("duplicate UUID and slug",()=>{const errors=validate([draft(),draft()]).join("\n");assert.match(errors,/id: duplicate/);assert.match(errors,/slug: duplicate/);});
+test("comparison separator is reserved in motorcycle slugs",()=>{const b=draft();b.slug="2023-test-vs-1400";rejects([b],/comparison separator is reserved/);});
 test("invalid UUID and unknown property",()=>{const b=draft();b.id="1";b.unexpected=true;rejects([b],/invalid UUID/);rejects([b],/unexpected field/);});
 test("category and subcategory membership",()=>{const b=draft();b.category="off_road";b.subcategory="enduro";assert.deepEqual(validate([b]),[]);b.subcategory="bobber";rejects([b],/not allowed/);b.category="unknown";rejects([b],/unknown category/);});
 test("numeric type and positive physical values",()=>{const b=draft();b.engine.displacement_cc="650";rejects([b],/expected number/);b.engine.displacement_cc=650;b.weight_capacity.wet_weight_kg=0;rejects([b],/must be positive/);});

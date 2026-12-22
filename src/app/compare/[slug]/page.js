@@ -1,12 +1,16 @@
 import { notFound } from "next/navigation";
 import Comparison from "../../../components/Comparison";
 import { bikes, resolveGroup, pageMeta } from "../../../lib/catalog.mjs";
-import { allSlugs, label } from "../../../lib/comparison-routes.mjs";
+import { label } from "../../../lib/comparison-routes.mjs";
+import { curatedSlugs, prebuiltSlugs } from "../../../lib/route-planning.mjs";
 
-export const dynamicParams = false;
+// Next's default permits request-time params with a Node server. With a
+// static export only paths returned below will physically exist on Pages.
+const mode = process.env.MOTO_RENDER_MODE || "static";
+const curated = new Set(curatedSlugs(bikes));
 
 export function generateStaticParams() {
-  return allSlugs(bikes).map(slug => ({ slug }));
+  return prebuiltSlugs(bikes, mode).map(slug => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -15,7 +19,8 @@ export async function generateMetadata({ params }) {
   if (!group) notFound();
   const names = group.map(label).join(" vs ");
   return pageMeta(slug, names + " | Moto Specs",
-    "Compare " + names + " side by side, including power, torque, weight, seat height and fuel capacity.");
+    "Compare " + names + " side by side, including power, torque, weight, seat height and fuel capacity.",
+    mode !== "server" || curated.has(slug));
 }
 
 export default async function Matchup({ params }) {

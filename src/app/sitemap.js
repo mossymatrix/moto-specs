@@ -1,9 +1,9 @@
 import { bikes, canonical } from "../lib/catalog.mjs";
-import { allSlugs } from "../lib/comparison-routes.mjs";
+import { discoverableSlugs } from "../lib/route-planning.mjs";
 
 export const dynamic = "force-static";
 
 export default function sitemap() {
   if (!canonical("")) return [];
-  return ["", ...allSlugs(bikes)].map(slug => ({ url: canonical(slug) }));
+  return ["", ...discoverableSlugs(bikes, process.env.MOTO_RENDER_MODE || "static")].map(slug => ({ url: canonical(slug) }));
 }

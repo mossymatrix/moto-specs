@@ -25,3 +25,18 @@ At 18 bikes the static export contains 4,029 comparisons and takes about
 630 MiB on disk. Before growing the catalog, switch to on-demand rendering
 or a curated set of prebuilt comparisons with a working fallback for other
 selections. Check build size and indexing quality before enabling discovery.
+
+## Server rendering experiment (review only)
+
+The default `npm run build` remains a GitHub Pages static export. For an isolated Node-hosted comparison experiment, set `MOTO_RENDER_MODE=server` when building **and** starting; it writes `.next-server/` rather than changing `out/`. Example (Bash):
+
+```bash
+MOTO_RENDER_MODE=server NEXT_PUBLIC_BASE_PATH=/moto-specs npm run build
+MOTO_RENDER_MODE=server NEXT_PUBLIC_BASE_PATH=/moto-specs npm start
+```
+
+PowerShell uses `$env:MOTO_RENDER_MODE = "server"` and `$env:NEXT_PUBLIC_BASE_PATH = "/moto-specs"` before both commands. Leave `MOTO_SITE_ORIGIN` unset for preview; preview pages remain noindex. The server experiment requires a compatible Node.js host and cannot be uploaded to GitHub Pages. Do not deploy or switch hosting without approval.
+
+Server mode prebuilds zero comparison routes. Next renders valid canonical paths on first request, with its default on-demand static caching; unknown/loading-invalid groups return 404. The existing preview URLs, group order, selection limit, data and UI are unchanged. When an approved primary origin is configured, only the three existing homepage example matchups and the homepage appear in the server sitemap; all other comparisons are valid share links but marked noindex. The default static build still includes every existing comparison. It fails fast if the static route budget of 4,029 paths is exceeded.
+
+See [scalability proof](SCALABILITY.md) for measurements, limitations, and the hosting decision.
