@@ -9,7 +9,7 @@ import SelectedBikesBar from "./SelectedBikesBar";
 import ResultsSummary from "./ResultsSummary";
 import { normalizeText, getSearchScore } from "../lib/search";
 
-import { comparisonSlug, label, pathFor } from "../lib/comparison-routes.mjs";
+import { comparisonSlug, exampleComparisons, label, pathFor } from "../lib/comparison-routes.mjs";
 
 export default function Comparison({ bikes, initialIds = [] }) {
   const [selectedBikeIds, setSelectedBikeIds] = useState(initialIds);
@@ -161,11 +161,7 @@ export default function Comparison({ bikes, initialIds = [] }) {
         </div>}
         {example && <nav className="match-links" aria-label="Example comparisons">
           <h2>More comparisons</h2>
-          {[
-            examples,
-            ["2023-kawasaki-ninja-400-non-abs", "2023-yamaha-yzf-r3"].map(key => bikes.find(b => b.slug === key)),
-            ["2023-aprilia-tuareg-660", ...examples.map(b => b.slug)].map(key => bikes.find(b => b.slug === key)),
-          ].map(group => group.every(Boolean) && group.length >= 2 &&
+          {exampleComparisons(bikes).map(group =>
             <a className="match-link" key={comparisonSlug(group)} href={pathFor(comparisonSlug(group))}>
               {group.map(label).join(" vs ")}
             </a>)}
